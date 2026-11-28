@@ -12,21 +12,20 @@
  * Lab 1 - Exercise 1: Simultaneous blinking of both onboard LEDs.
  * Red LED (LED1) is connected to P1.0 and Green LED (LED2) is connected to P4.7.
  * Both LEDs initialize in phase and toggle together at 1 Hz (50% duty cycle)
- * assuming the default MSP430F5529 MCLK frequency of ~1.048576 MHz after reset.
+ * with the default MSP430F5529 MCLK frequency of ~1.048576 MHz after reset.
  */
 
 #include <msp430.h>
 
-/* Default MSP430F5529 MCLK after reset (FLL locked to 32768 Hz x 32 = 1.048576 MHz). */
 #define MCLK_FREQ_HZ            1048576UL
-#define HALF_PERIOD_1HZ_CYCLES  (MCLK_FREQ_HZ / 2UL)  /* 500 ms half-period for 1 Hz blink. */
+#define HALF_PERIOD_1HZ_CYCLES  (MCLK_FREQ_HZ / 2UL)  /* 500 ms half-period for 1 Hz blink.*/
 
 static void configureGpio(void){
-    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) to output
-    P4DIR |= BIT7;              // Set 0x80 P4.7 (Green LED2) to output
+    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) 
+    P4DIR |= BIT7;              // Set 0x80 P4.7 (Green LED2) 
 
-    P1OUT &= ~BIT0;             // Clear 0x01 P1.0 (Red LED1) to LOW for synchronized start
-    P4OUT &= ~BIT7;             // Clear 0x80 P4.7 (Green LED2) to LOW for synchronized start
+    P1OUT &= ~BIT0;             // Clear 0x01 P1.0 (Red LED1) 
+    P4OUT &= ~BIT7;             // Clear 0x80 P4.7 (Green LED2) 
 }
 
 int main(void){
@@ -46,8 +45,7 @@ int main(void){
         P1OUT ^= BIT0;          // Toggle 0x01 P1.0 (Red LED1)
         P4OUT ^= BIT7;          // Toggle 0x80 P4.7 (Green LED2)
 
-        __delay_cycles(HALF_PERIOD_1HZ_CYCLES);  // Hold state for 500 ms (1 Hz full period)
-    }
+        __delay_cycles(HALF_PERIOD_1HZ_CYCLES);  
 
     return 0;
 }

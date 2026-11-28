@@ -18,16 +18,15 @@
 
 #include <msp430.h>
 
-/* Default MSP430F5529 MCLK after reset (FLL locked to 32768 Hz x 32 = 1.048576 MHz). */
 #define MCLK_FREQ_HZ            1048576UL
-#define HALF_PERIOD_2HZ_CYCLES  (MCLK_FREQ_HZ / 4UL)  /* 250 ms half-period for 2 Hz blink. */
+#define HALF_PERIOD_2HZ_CYCLES  (MCLK_FREQ_HZ / 4UL)  /* 250 ms half-period for 2 Hz blink.*/
 
 static void configureGpio(void){
-    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) to output
-    P4DIR |= BIT7;              // Set 0x80 P4.7 (Green LED2) to output
+    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) 
+    P4DIR |= BIT7;              // Set 0x80 P4.7 (Green LED2)
 
-    P1OUT |= BIT0;              // Set 0x01 P1.0 (Red LED1) to HIGH for 180-degree phase offset
-    P4OUT &= ~BIT7;             // Clear 0x80 P4.7 (Green LED2) to LOW for 180-degree phase offset
+    P1OUT |= BIT0;              // Set 0x01 P1.0 (Red LED1)
+    P4OUT &= ~BIT7;             // Clear 0x80 P4.7 (Green LED2)
 }
 
 int main(void){
@@ -44,7 +43,7 @@ int main(void){
     configureGpio();
 
     while (1){
-        __delay_cycles(HALF_PERIOD_2HZ_CYCLES);  // Hold opposite states for 250 ms (2 Hz period)
+        __delay_cycles(HALF_PERIOD_2HZ_CYCLES); 
 
         P1OUT ^= BIT0;          // Toggle 0x01 P1.0 (Red LED1)
         P4OUT ^= BIT7;          // Toggle 0x80 P4.7 (Green LED2)

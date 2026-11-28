@@ -18,19 +18,18 @@
 
 #include <msp430.h>
 
-/* Default MSP430F5529 MCLK after reset (FLL locked to 32768 Hz x 32 = 1.048576 MHz). */
 #define MCLK_FREQ_HZ            1048576UL
 #define TICK_10MS_CYCLES        (MCLK_FREQ_HZ / 100UL)  /* ~10 ms polling and timing slice. */
 #define HALF_PERIOD_1HZ_TICKS   50U                     /* 50 x 10 ms = 500 ms (1 Hz, 50% duty). */
 #define DEBOUNCE_TICKS          2U                      /* 2 x 10 ms = 20 ms switch debounce. */
 
 static void configureGpio(void){
-    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) to output
-    P1OUT &= ~BIT0;             // Clear 0x01 P1.0 (Red LED1) to LOW (initial OFF state)
+    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) 
+    P1OUT &= ~BIT0;             // Clear 0x01 P1.0 (Red LED1) - LOW (initial OFF state)
 
-    P2DIR &= ~BIT1;             // Clear 0x02 P2.1 (Button S1) to input
-    P2REN |= BIT1;              // Enable 0x02 P2.1 internal pull-up/pull-down resistor
-    P2OUT |= BIT1;              // Select 0x02 P2.1 internal pull-up resistor (idle HIGH)
+    P2DIR &= ~BIT1;             // Clear 0x02 P2.1 (Button S1)
+    P2REN |= BIT1;              // Enable 0x02 P2.1 
+    P2OUT |= BIT1;              // Select 0x02 P2.1 
 }
 
 int main(void){
@@ -56,7 +55,7 @@ int main(void){
         /* Sample active-low button state on P2.1 (0x02) with non-blocking debounce. */
         if (button_armed != 0U){
             if ((P2IN & BIT1) == 0U){
-                // Read 0x02 P2.1 (Button S1): LOW when pressed
+                // Read 0x02 P2.1 (Button S1): low when pressed
                 stable_ticks++;
 
                 if (stable_ticks >= DEBOUNCE_TICKS){
@@ -66,10 +65,10 @@ int main(void){
                     blink_tick_count = 0U;
 
                     if (is_blinking != 0U){
-                        P1OUT |= BIT0;      // Set 0x01 P1.0 (Red LED1) to HIGH to start blink cycle
+                        P1OUT |= BIT0;      // Set 0x01 P1.0 to HIGH & start blink cycle
                     }
                     else{
-                        P1OUT &= ~BIT0;     // Clear 0x01 P1.0 (Red LED1) to LOW for permanent OFF
+                        P1OUT &= ~BIT0;     // Clear 0x01 P1.0 to LOW for permanent OFF
                     }
                 }
             }
@@ -95,13 +94,12 @@ int main(void){
         if (is_blinking != 0U){
             blink_tick_count++;
             if (blink_tick_count >= HALF_PERIOD_1HZ_TICKS){
-                P1OUT ^= BIT0;              // Toggle 0x01 P1.0 (Red LED1) every 500 ms (1 Hz)
+                P1OUT ^= BIT0;              // Toggle 0x01 P1.0 every 500ms 
                 blink_tick_count = 0U;
             }
         }
 
-        __delay_cycles(TICK_10MS_CYCLES);   // Wait 10 ms before next sample and tick update
-    }
+        __delay_cycles(TICK_10MS_CYCLES);   // Wait 10ms
 
     return 0;
 }

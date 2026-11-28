@@ -17,18 +17,17 @@
 
 #include <msp430.h>
 
-/* Default MSP430F5529 MCLK after reset (FLL locked to 32768 Hz x 32 = 1.048576 MHz). */
 #define MCLK_FREQ_HZ            1048576UL
 #define DEBOUNCE_DELAY_CYCLES   (MCLK_FREQ_HZ / 50UL)  /* ~20 ms mechanical switch debounce. */
 
 static void configureGpio(void)
 {
-    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) to output
-    P1OUT &= ~BIT0;             // Clear 0x01 P1.0 (Red LED1) to LOW (initial OFF state)
+    P1DIR |= BIT0;              // Set 0x01 P1.0 (Red LED1) 
+    P1OUT &= ~BIT0;             // Clear 0x01 P1.0 (Red LED1) 
 
-    P2DIR &= ~BIT1;             // Clear 0x02 P2.1 (Button S1) to input
-    P2REN |= BIT1;              // Enable 0x02 P2.1 internal pull-up/pull-down resistor
-    P2OUT |= BIT1;              // Select 0x02 P2.1 internal pull-up resistor (idle HIGH)
+    P2DIR &= ~BIT1;             // Clear 0x02 P2.1 (Button S1) 
+    P2REN |= BIT1;              // Enable 0x02 P2.1 
+    P2OUT |= BIT1;              // Select 0x02 P2.1 
 }
 
 int main(void){
@@ -38,7 +37,7 @@ int main(void){
      * Args:
      *     None.
      *
-     * Returns: Returns: int(Never returns)
+     * Returns: int(Never returns)
      */
     WDTCTL = WDTPW | WDTHOLD;
 
@@ -46,17 +45,16 @@ int main(void){
 
     while (1){
         if ((P2IN & BIT1) == 0U){
-            __delay_cycles(DEBOUNCE_DELAY_CYCLES);  // Wait 20 ms for contact bounce to settle
+            __delay_cycles(DEBOUNCE_DELAY_CYCLES);  
 
+             // Confirm 0x02 P2.1 remains LOW after debounce
             if ((P2IN & BIT1) == 0U){
-                 // Confirm 0x02 P2.1 remains LOW after debounce
                 P1OUT ^= BIT0;              // Toggle 0x01 P1.0 (Red LED1) between ON and OFF
 
                 while ((P2IN & BIT1) == 0U){
-                    /* Spin until button release. */
+                    /* Wait until button release. */
                 }
-
-                __delay_cycles(DEBOUNCE_DELAY_CYCLES);  // Debounce mechanical release bounce
+                __delay_cycles(DEBOUNCE_DELAY_CYCLES); 
             }
         }
     }
