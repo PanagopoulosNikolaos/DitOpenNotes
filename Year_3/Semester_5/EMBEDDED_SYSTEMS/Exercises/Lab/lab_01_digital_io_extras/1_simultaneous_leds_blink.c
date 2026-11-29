@@ -46,6 +46,6 @@ int main(void){
         P4OUT ^= BIT7;          // Toggle 0x80 P4.7 (Green LED2)
 
         __delay_cycles(HALF_PERIOD_1HZ_CYCLES);  
-
+    }
     return 0;
 }

@@ -100,6 +100,6 @@ int main(void){
         }
 
         __delay_cycles(TICK_10MS_CYCLES);   // Wait 10ms
-
+    }
     return 0;
 }

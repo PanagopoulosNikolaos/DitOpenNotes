@@ -36,7 +36,7 @@ int main(void){
      * Args:
      *     None.
      *
-     * Returns:Returns: int(Never returns)
+     * Returns: int(Never returns)
      */
     WDTCTL = WDTPW | WDTHOLD;
 
