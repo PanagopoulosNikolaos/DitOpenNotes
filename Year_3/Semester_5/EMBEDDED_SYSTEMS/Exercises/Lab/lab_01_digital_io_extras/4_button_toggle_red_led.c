@@ -52,7 +52,7 @@ int main(void){
                 P1OUT ^= BIT0;              // Toggle 0x01 P1.0 (Red LED1) between ON and OFF
 
                 while ((P2IN & BIT1) == 0U){
-                    /* Wait until button release. */
+                    /* Waits until button release. */
                 }
                 __delay_cycles(DEBOUNCE_DELAY_CYCLES); 
             }
