@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Visual Lab — Διαλέξεις & Ασκήσεις</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand">AI Visual<span> / </span>Lab</div>
+      <span class="eyebrow">Τεχνητή Νοημοσύνη · 4 Sprints & Εξάσκηση</span>
+    </div>
+
+    <div class="view-tabs" role="tablist" aria-label="Κύριες ενότητες">
+      <button type="button" class="view-tab" id="tabLectures" role="tab" aria-selected="true" data-view="lectures">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Διαλέξεις (01–12)
+      </button>
+      <button type="button" class="view-tab" id="tabExercises" role="tab" aria-selected="false" data-view="exercises">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Ασκήσεις & Πρόοδος
+      </button>
+    </div>
+
+    <div class="kbd-hints" id="kbdHints">
+      <kbd>←</kbd> προηγ. &nbsp; <kbd>→</kbd> επόμ. &nbsp; <kbd>Home</kbd> / <kbd>End</kbd>
+    </div>
+  </header>
+
+  <!-- LECTURES VIEW -->
+  <div id="lecturesView" class="shell">
+    <aside class="sidebar" aria-label="Διαλέξεις ανά Sprint">
+      <div id="sprintMenu"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="intro-block">
+        <div class="eyebrow" id="lecEyebrow"></div>
+        <h1 id="lecTitle"></h1>
+        <p id="lecSubtitle"></p>
+      </div>
+
+      <div class="mode-bar" id="lecModeBar"></div>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="canvashead">
+            <span class="phase" id="lecPhase"></span>
+            <div class="legend" id="lecLegend"></div>
+          </div>
+
+          <div class="viewport" id="lecViewport">
+            <svg id="lecSvg" viewBox="0 0 1000 400" role="img" aria-label="Οπτικοποίηση διάλεξης"></svg>
+          </div>
+
+          <!-- Static Theory Cards (shown only for pure theory lectures) -->
+          <div class="theory-cards hidden" id="lecTheoryCards"></div>
+
+          <!-- Interactive Stepping Rows (shown only for algorithmic/tree lectures) -->
+          <div class="sequence" id="lecRow1Wrap">
+            <div class="sectionlabel" id="lecRow1Label"></div>
+            <div class="chips" id="lecRow1Chips"></div>
+          </div>
+
+          <div class="sequence" id="lecRow2Wrap">
+            <div class="sectionlabel" id="lecRow2Label"></div>
+            <div class="chips" id="lecRow2Chips"></div>
+          </div>
+
+          <div class="explanation" id="lecExplainWrap" aria-live="polite" aria-atomic="true">
+            <div class="eyebrow" id="lecStepTag"></div>
+            <p id="lecExplain"></p>
+          </div>
+
+          <div class="transport" id="lecTransportWrap">
+            <div class="row">
+              <button type="button" id="lecFirst" aria-label="Πρώτο βήμα">|←</button>
+              <button type="button" id="lecPrev" aria-label="Προηγούμενο βήμα">←</button>
+              <button type="button" id="lecPlay">Play</button>
+              <button type="button" id="lecNext" class="primary" aria-label="Επόμενο βήμα">→</button>
+              <button type="button" id="lecLast" aria-label="Τελευταίο βήμα">→|</button>
+              <strong id="lecCounter"></strong>
+            </div>
+            <input id="lecScrub" type="range" min="0" max="0" value="0" aria-label="Μπάρα προόδου βημάτων">
+            <div class="row sub-row">
+              <span class="help" id="lecPhaseCount"></span>
+              <select id="lecJump" class="jump" aria-label="Μετάβαση σε φάση"></select>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <section class="card" id="lecCodeCard">
+            <h2 id="lecCodeTitle">Algorithm Sketch</h2>
+            <div class="code" id="lecCode"></div>
+          </section>
+
+          <section class="card">
+            <h2>Τι να προσέξεις (The Juice)</h2>
+            <p id="lecNotice"></p>
+            <p id="lecComplexity" class="badge"></p>
+            <div id="lecStatusWrap">
+              <div class="sectionlabel" style="margin-top:16px">Τρέχουσα κατάσταση</div>
+              <div id="lecStatus" class="status-text"></div>
+            </div>
+            <details class="juice-details" open>
+              <summary>Βασικοί όροι & σύνοψη</summary>
+              <div id="lecTakeaways" class="takeaways"></div>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- EXERCISES VIEW (Chat-Style Vertical Reveal) -->
+  <div id="exercisesView" class="shell hidden">
+    <aside class="sidebar" aria-label="Λίστα Ασκήσεων">
+      <div class="filter-group" id="exFilters"></div>
+      <div id="exMenu"></div>
+    </aside>
+
+    <main class="main-content ex-main">
+      <div class="ex-feed-wrap">
+        <!-- Full Exercise Statement & Original Image Header -->
+        <article class="card ex-header-card" id="exHeaderCard">
+          <div class="ex-header-meta">
+            <div class="eyebrow" id="exEyebrow"></div>
+            <h1 id="exTitle"></h1>
+          </div>
+          <div class="ex-header-body" id="exHeaderBody"></div>
+        </article>
+
+        <!-- Chat-Style Revealed Solutions Feed -->
+        <div class="ex-chat-feed" id="exChatFeed" aria-live="polite"></div>
+
+        <!-- Sticky Action Bar -->
+        <div class="card ex-chat-dock" id="exChatDock">
+          <button type="button" id="exStepPrev">← Προηγούμενο</button>
+          <button type="button" id="exStepNext" class="primary">Επόμενη Λύση →</button>
+          <button type="button" id="exStepAll">Εμφάνιση Όλων</button>
+          <button type="button" id="exStepReset">Επαναφορά</button>
+          <strong id="exStepCounter" class="step-badge"></strong>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/engines/search-engine.js"></script>
+  <script src="js/engines/games-csp-engine.js"></script>
+  <script src="js/engines/logic-engine.js"></script>
+  <script src="js/renderers/svg-graph.js"></script>
+  <script src="js/renderers/svg-concepts.js"></script>
+  <script src="js/data/lectures.js"></script>
+  <script src="js/data/exercises.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
