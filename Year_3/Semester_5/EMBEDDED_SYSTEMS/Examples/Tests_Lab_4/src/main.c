@@ -1,18 +1,34 @@
-#include <Arduino.h>
+#include <intrinsics.h>
+#include <msp430.h>
 
-// put function declarations here:
-int myFunction(int, int);
+#define MCLK_FREQ_HZ            1048576UL
 
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+#pragma vector = TIMER0_A0_VECTOR
+__interrupt void Timer_A(void) {
+
+    P1OUT ^= BIT0;
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
+static void configureGpio(void) {
+
+    P1OUT &= ~BIT0;             // Ensures LED1 starts off before direction is set.
+    P1DIR |= BIT0;              // Configures P1.0 (Red LED1) as output.
+    TA0CCR0 = 62500;
+    TA0CCTL0 = CCIE;            // Enables CCR0 compare interrupt in TA0CCTL0, not TA0CCR0.
+    TA0CTL = TASSEL_2 | ID_3 | MC_1 | TACLR;  // Clocks Timer0_A from SMCLK/8 in Up mode.
 }
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+int main(void) {
+
+    WDTCTL = WDTPW | WDTHOLD;   // Stops watchdog timer to prevent unintended resets.
+
+    configureGpio();
+    __enable_interrupt();       // Sets GIE in SR so Timer0_A0 interrupts can fire.
+    // _BIS_SR(GIE);
+    // _bis_SR_register(LPM3_bits + GIE);
+     __bis_SR_register(LPM0_bits | GIE);
+    
+    while (1) {}
+
+    return 0;
 }
