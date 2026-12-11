@@ -1,4 +1,4 @@
-# Βοηθητικά Scripts: Ευρυζωνικά Δίκτυα (506)
+# Helper Scripts: Broadband Networks (506)
 
-## Περίληψη Καταλόγου
-Περιέχει scripts αυτοματισμού (Python, Bash κ.λπ.) για τη μεταγλώττιση σημειώσεων, επεξεργασία δεδομένων και δημιουργία εκπαιδευτικών γραφημάτων.
+## Directory Summary
+Contains automation scripts (Python, Bash, etc.) for compiling notes, processing data, and generating educational plots.
