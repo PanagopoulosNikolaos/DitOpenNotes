@@ -66,10 +66,15 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Compute Standard Error.**
+
   $$\sigma_{\bar{T}} = \frac{12}{\sqrt{36}} = \frac{12}{6} = 2\text{ ms}$$
+
 - **Step 2: Calculate z-score.**
+
   $$z = \frac{48 - 45}{2} = 1.50$$
+
 - **Step 3: WIP State and Final Result.**
+
   $$P(\bar{T} > 48) = 1 - \Phi(1.50) = 1 - 0.9332 = 0.0668 \text{ (6.68\%)}$$
 
 ---
@@ -79,11 +84,16 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Determine mean and standard deviation of $S_{100}$.**
+
   $$E[S_{100}] = 100 \times 5 = 500\text{ seconds}$$
   $$SD(S_{100}) = \sqrt{100} \times 1.5 = 10 \times 1.5 = 15\text{ seconds}$$
+
 - **Step 2: Calculate z-score.**
+
   $$z = \frac{520 - 500}{15} = \frac{20}{15} = 1.333$$
+
 - **Step 3: WIP State and Final Result.**
+
   $$P(S_{100} \le 520) = \Phi(1.333) \approx 0.9088 \text{ (90.88\%)}$$
 
 ---
@@ -93,10 +103,15 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Compute Standard Error.**
+
   $$\sigma_{\bar{T}} = \frac{10}{\sqrt{100}} = \frac{10}{10} = 1\text{ s}$$
+
 - **Step 2: Calculate z-scores.**
+
   $$z_1 = \frac{9 - 10}{1} = -1.00, \quad z_2 = \frac{11 - 10}{1} = +1.00$$
+
 - **Step 3: WIP State and Final Result.**
+
   $$P(9 \le \bar{T} \le 11) = \Phi(1.00) - \Phi(-1.00) = 0.8413 - 0.1587 = 0.6826 \text{ (68.26\%)}$$
 
 ---
@@ -106,10 +121,14 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Identify margin of error formula $E = z_{0.975} \cdot \frac{\sigma_T}{\sqrt{n}}$.**
+
   $$3 = 1.96 \cdot \frac{30}{\sqrt{n}}$$
+
 - **Step 2: Solve for $\sqrt{n}$ and $n$.**
+
   $$\sqrt{n} = \frac{1.96 \times 30}{3} = 1.96 \times 10 = 19.6$$
   $$n = (19.6)^2 = 384.16$$
+
 - **Step 3: Final Result.**
   Round up to $n = 385$ pings.
 
@@ -120,10 +139,15 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Compute Standard Error.**
+
   $$\sigma_{\bar{T}} = \sqrt{\frac{33.333}{40}} = \sqrt{0.8333} \approx 0.9129\text{ ms}$$
+
 - **Step 2: Calculate z-score.**
+
   $$z = \frac{11 - 10}{0.9129} = 1.095 \approx 1.10$$
+
 - **Step 3: WIP State and Final Result.**
+
   $$P(\bar{T} \ge 11) = 1 - \Phi(1.10) = 1 - 0.8643 = 0.1357 \text{ (13.57\%)}$$
 
 ---
@@ -133,10 +157,15 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Compute Standard Error and find $z_{0.995}$.**
+
   $$\sigma_{\bar{T}} = \frac{50}{\sqrt{100}} = 5\text{ ms}, \quad z_{0.995} = 2.576$$
+
 - **Step 2: Compute margin $c$.**
+
   $$c = 2.576 \times 5 = 12.88\text{ ms}$$
+
 - **Step 3: Final Result.**
+
   $$\text{Interval} = [200 - 12.88, 200 + 12.88] = [187.12\text{ ms}, 212.88\text{ ms}]$$
 
 ---
@@ -146,10 +175,14 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Single request $P(T > 110)$.**
+
   $$z_1 = \frac{110 - 100}{20} = 0.50 \implies P(T > 110) = 1 - \Phi(0.50) = 0.3085 \text{ (30.85\%)}$$
+
 - **Step 2: Sample mean $P(\bar{T} > 110)$ with $n = 25$.**
+
   $$\sigma_{\bar{T}} = 20 / \sqrt{25} = 4\text{ ms}$$
   $$z_{25} = \frac{110 - 100}{4} = 2.50 \implies P(\bar{T} > 110) = 1 - \Phi(2.50) = 0.0062 \text{ (0.62\%)}$$
+
 - **Step 3: Final Result.**
   Single request has $30.85\%$ chance of exceeding $110\text{ ms}$, whereas the sample average of $25$ requests has only $0.62\%$ chance.
 
@@ -160,13 +193,18 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: Compute mean and variance of difference.**
+
   $$E[\bar{T}_1 - \bar{T}_2] = 80 - 75 = 5\text{ ms}$$
   $$V(\bar{T}_1 - \bar{T}_2) = \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2} = \frac{225}{36} + \frac{400}{64} = 6.25 + 6.25 = 12.5\text{ ms}^2$$
   $$SD = \sqrt{12.5} \approx 3.5355\text{ ms}$$
+
 - **Step 2: WIP State.**
+
   $$z = \frac{10 - 5}{3.5355} = \frac{5}{3.5355} = 1.414 \approx 1.41$$
   $$P(\bar{T}_1 - \bar{T}_2 > 10) = 1 - \Phi(1.41) = 1 - 0.9207 = 0.0793$$
+
 - **Step 3: Final Result.**
+
   $$P(\bar{T}_1 - \bar{T}_2 > 10) = 0.0793 \text{ (7.93\%)}$$
 
 ---
@@ -176,6 +214,7 @@ Raw individual latency metrics are typically right-skewed (Exponential or Gamma)
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(123)
 N <- 100000
@@ -191,6 +230,7 @@ cat("n = 50 Sample Mean SD:", round(sd(means_n50), 3), "(Theoretical:", round(10
 p_emp <- mean(means_n50 >= 9 & means_n50 <= 11)
 cat("n = 50 P(9 <= T_bar <= 11):", round(p_emp, 4), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `n = 5  Sample Mean SD: 4.471 (Theoretical: 4.472)`
   `n = 50 Sample Mean SD: 1.413 (Theoretical: 1.414)`

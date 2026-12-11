@@ -158,7 +158,9 @@ These functions are primarily used to find critical values (using `q*`) and p-va
 
 **Solution:**
 - **Step 1: Recall two-tailed p-value formula.**
+
   $$\text{p-value} = 2 \cdot P(T \le -|t|)$$
+
 - **Step 2: WIP State.**
   Since $t = -2.15$ is negative, the left tail probability is `pt(-2.15, df = 18)`.
   Multiply this by 2 to get both tails:
@@ -190,7 +192,9 @@ These functions are primarily used to find critical values (using `q*`) and p-va
 
 **Solution:**
 - **Step 1: Relate $S^2$ to the Chi-square distribution.**
+
   $$P(S^2 > 35) = P\left(\frac{15 S^2}{25} > \frac{15 \cdot 35}{25}\right) = P\left(\chi^2_{15} > 21\right)$$
+
 - **Step 2: WIP State.**
   Compute the right tail of $\chi^2_{15}$ at 21:
   `pchisq(q = 21, df = 15, lower.tail = ?)`

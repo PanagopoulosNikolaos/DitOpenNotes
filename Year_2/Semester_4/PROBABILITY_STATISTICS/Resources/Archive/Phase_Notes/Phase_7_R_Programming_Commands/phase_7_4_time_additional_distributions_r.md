@@ -35,6 +35,7 @@ R's `pweibull(q, shape, scale)` defines the scale parameter as $\lambda$ (where 
 **Problem:** Server time-to-crash $T \sim \text{Exp}(\text{rate} = 0.002\text{ h}^{-1})$. Compute the probability of server failure within the first $500$ hours.
 
 **Solution:**
+
 ```r
 rate_val <- 0.002
 
@@ -49,6 +50,7 @@ cat("P(T <= 500 h):", round(p_fail_500, 4), "\n")
 **Problem:** Calculate the survival probability $P(T > 1000\text{ hours})$ for the server in Exercise 1.
 
 **Solution:**
+
 ```r
 p_surv_1000 <- pexp(q = 1000, rate = 0.002, lower.tail = FALSE)
 cat("P(T > 1000 h):", round(p_surv_1000, 4), "\n")
@@ -60,6 +62,7 @@ cat("P(T > 1000 h):", round(p_surv_1000, 4), "\n")
 **Problem:** API requests arrive at rate $\beta = 0.5$ per second. Calculate the probability that the cumulative waiting time for the 4th request ($T \sim \text{Gamma}(\text{shape}=4, \text{rate}=0.5)$) is $\le 10$ seconds.
 
 **Solution:**
+
 ```r
 p_gamma_10 <- pgamma(q = 10, shape = 4, rate = 0.5)
 cat("P(T_4 <= 10 s):", round(p_gamma_10, 4), "\n")
@@ -71,6 +74,7 @@ cat("P(T_4 <= 10 s):", round(p_gamma_10, 4), "\n")
 **Problem:** Hardware component failure time $T \sim \text{Weibull}(\text{shape}=2.5, \text{scale}=2000\text{ hours})$. Compute survival probability beyond $1500$ hours.
 
 **Solution:**
+
 ```r
 p_weibull_surv <- pweibull(q = 1500, shape = 2.5, scale = 2000, lower.tail = FALSE)
 cat("Weibull P(T > 1500 h):", round(p_weibull_surv, 4), "\n")
@@ -82,6 +86,7 @@ cat("Weibull P(T > 1500 h):", round(p_weibull_surv, 4), "\n")
 **Problem:** Network backoff delay $T \sim U(10\text{ ms}, 60\text{ ms})$. Calculate $P(T > 45\text{ ms})$ and the 90th percentile backoff duration.
 
 **Solution:**
+
 ```r
 p_unif_45 <- punif(q = 45, min = 10, max = 60, lower.tail = FALSE)
 q_90 <- qunif(p = 0.90, min = 10, max = 60)
@@ -96,6 +101,7 @@ cat("90th percentile backoff:", q_90, "ms\n")
 **Problem:** Calculate upper $5\%$ critical value $\chi_{0.05, 20}^2$ and p-value for test statistic $\chi^2 = 32.5$ ($df = 20$).
 
 **Solution:**
+
 ```r
 crit_val_chi <- qchisq(p = 0.05, df = 20, lower.tail = FALSE)
 p_val_chi    <- pchisq(q = 32.5, df = 20, lower.tail = FALSE)
@@ -110,6 +116,7 @@ cat("Chi-Square p-value:", round(p_val_chi, 4), "\n")
 **Problem:** Calculate critical value $F_{0.05, 15, 20}$ and p-value for sample variance ratio $F = 2.80$.
 
 **Solution:**
+
 ```r
 crit_val_f <- qf(p = 0.05, df1 = 15, df2 = 20, lower.tail = FALSE)
 p_val_f    <- pf(q = 2.80, df1 = 15, df2 = 20, lower.tail = FALSE)
@@ -124,6 +131,7 @@ cat("F-test p-value:", round(p_val_f, 4), "\n")
 **Problem:** Find two-tailed critical value $t_{0.025, 15}$ and calculate $P(t_{15} \le -2.15)$.
 
 **Solution:**
+
 ```r
 crit_t <- qt(p = 0.025, df = 15, lower.tail = FALSE)
 p_left <- pt(q = -2.15, df = 15)
@@ -138,6 +146,7 @@ cat("P(t_15 <= -2.15):", round(p_left, 4), "\n")
 **Problem:** Generate $5$ random samples each from Exponential, Gamma, Weibull, and Uniform time models in R.
 
 **Solution:**
+
 ```r
 set.seed(42)
 
@@ -158,6 +167,7 @@ print(data.frame(Exponential = round(exp_samples, 2),
 **Problem:** Write R code to evaluate Exponential vs Gamma density curves for time-to-event metrics.
 
 **Solution:**
+
 ```r
 t_grid <- seq(0, 20, by = 0.1)
 

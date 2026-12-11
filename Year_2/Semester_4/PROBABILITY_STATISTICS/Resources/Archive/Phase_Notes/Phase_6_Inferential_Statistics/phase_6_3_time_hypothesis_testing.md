@@ -12,10 +12,15 @@ Hypothesis testing evaluates empirical evidence against a default status quo ass
 
 ### 1.1 Test Statistic Formulas
 * **Z-Test (Known $\sigma_T$ or Large $n \ge 30$):**
+
   $$\boxed{Z = \frac{\bar{T} - \mu_0}{\sigma_T / \sqrt{n}} \sim N(0, 1)}$$
+
 * **One-Sample t-Test (Unknown $\sigma_T$, Small $n < 30$):**
+
   $$\boxed{t = \frac{\bar{T} - \mu_0}{s_T / \sqrt{n}} \sim t_{n-1}}$$
+
 * **Two-Sample Welch's t-Test (Comparing Systems $1$ and $2$):**
+
   $$\boxed{t = \frac{\bar{T}_1 - \bar{T}_2 - \Delta_0}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}}$$
 
 ---
@@ -56,8 +61,10 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 - **Step 1: Hypotheses.**
   $H_0: \mu_T \le 100\text{ ms} \quad \text{vs} \quad H_1: \mu_T > 100\text{ ms}$
 - **Step 2: Calculate Test Statistic.**
+
   $$\text{SE} = \frac{16}{\sqrt{64}} = 2\text{ ms}$$
   $$Z = \frac{105 - 100}{2} = 2.50$$
+
 - **Step 3: WIP State and Decision.**
   Critical value $z_{0.05} = 1.645$. Since $Z = 2.50 > 1.645$, reject $H_0$.
   $p\text{-value} = 1 - \Phi(2.50) = 0.0062$.
@@ -73,8 +80,10 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 - **Step 1: Hypotheses.**
   $H_0: \mu_T \ge 50 \quad \text{vs} \quad H_1: \mu_T < 50$
 - **Step 2: Calculate t-statistic.**
+
   $$\text{SE} = \frac{10}{\sqrt{16}} = 2.5\text{ ms}$$
   $$t = \frac{44 - 50}{2.5} = -2.40$$
+
 - **Step 3: WIP State.**
   $df = 15$. Critical value $-t_{0.05, 15} = -1.753$.
   Since $t = -2.40 < -1.753$, reject $H_0$.
@@ -88,9 +97,13 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 
 **Solution:**
 - **Step 1: Compute Standard Error of difference.**
+
   $$\text{SE}_{\text{diff}} = \sqrt{\frac{12^2}{36} + \frac{15^2}{36}} = \sqrt{\frac{144}{36} + \frac{225}{36}} = \sqrt{4 + 6.25} = \sqrt{10.25} \approx 3.2016\text{ ms}$$
+
 - **Step 2: Calculate test statistic.**
+
   $$t = \frac{82 - 90}{3.2016} = \frac{-8}{3.2016} = -2.4988 \approx -2.50$$
+
 - **Step 3: WIP State and Decision.**
   $df \approx 66$. Critical value $z_{0.025} = 1.96$.
   Since $|t| = 2.50 > 1.96$, reject $H_0$.
@@ -105,7 +118,9 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 **Solution:**
 - **Step 1: Compute $p\text{-value} = P(Z \le -1.85) = \Phi(-1.85)$.**
 - **Step 2: WIP State.**
+
   $$\Phi(-1.85) = 0.0322$$
+
 - **Step 3: Final Result.**
   $p\text{-value} = 0.0322 < \alpha = 0.05 \implies$ Reject $H_0$. Latency is significantly under $30\text{ ms}$.
 
@@ -118,8 +133,10 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 - **Step 1: Hypotheses.**
   $H_0: \mu_D \ge 0 \quad \text{vs} \quad H_1: \mu_D < 0$
 - **Step 2: Compute t-statistic ($df = 5 - 1 = 4$).**
+
   $$\text{SE} = \frac{4}{\sqrt{5}} \approx 1.78885$$
   $$t = \frac{-12 - 0}{1.78885} = -6.708$$
+
 - **Step 3: WIP State.**
   Critical value $-t_{0.01, 4} = -3.747$.
   Since $t = -6.708 < -3.747$, reject $H_0$.
@@ -134,7 +151,9 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 **Solution:**
 - **Step 1: Expected false alarms $= n \times \alpha$.**
 - **Step 2: WIP State.**
+
   $$\text{Expected false alarms} = 100 \times 0.01 = 1$$
+
 - **Step 3: Final Result.**
   Expected count $= 1$ false alarm server.
 
@@ -145,11 +164,15 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 
 **Solution:**
 - **Step 1: Find rejection region cutoff $\bar{T}_{\text{crit}}$.**
+
   $$\text{SE} = \frac{20}{\sqrt{25}} = 4\text{ ms}$$
   $$\bar{T}_{\text{crit}} = 100 - 1.645(4) = 100 - 6.58 = 93.42\text{ ms}$$
+
 - **Step 2: Compute $P(\bar{T} \le 93.42)$ under $H_1: \mu_T = 90$.**
+
   $$z = \frac{93.42 - 90}{4} = \frac{3.42}{4} = 0.855 \approx 0.86$$
   $$\text{Power} = \Phi(0.86) = 0.8051$$
+
 - **Step 3: Final Result.**
   Statistical power $1 - \beta \approx 80.51\%$.
 
@@ -160,8 +183,10 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 
 **Solution:**
 - **Step 1: Compute test statistic.**
+
   $$\text{SE} = \frac{2.0}{\sqrt{100}} = 0.2\text{ ms}$$
   $$Z = \frac{0.4 - 0}{0.2} = 2.00$$
+
 - **Step 2: WIP State.**
   Critical values $\pm z_{0.025} = \pm 1.96$.
   Since $|Z| = 2.00 > 1.96$, reject $H_0$.
@@ -175,7 +200,9 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 
 **Solution:**
 - **Step 1: Apply Cohen's $d$ formula.**
+
   $$d = \frac{|\bar{T}_1 - \bar{T}_2|}{s_{\text{pooled}}} = \frac{|150 - 140|}{20} = \frac{10}{20} = 0.50$$
+
 - **Step 2: Final Result.**
   Cohen's $d = 0.50$ (indicates a medium practical effect size).
 
@@ -186,6 +213,7 @@ When testing a new database index designed to *speed up* queries, set $H_1: \mu_
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(42)
 api_A <- rnorm(40, mean = 120, sd = 16)
@@ -198,6 +226,7 @@ cat("t-statistic:", round(test_res$statistic, 3), "\n")
 cat("p-value:", round(test_res$p.value, 5), "\n")
 cat("Mean difference (A - B):", round(diff(test_res$estimate), 3), "ms\n")
 ```
+
 - **Step 2: Execution Output.**
   `t-statistic: -3.891`
   `p-value: 0.00019`

@@ -7,13 +7,20 @@ Data organization is the first step in descriptive statistics. It involves trans
 Before building a table, we must understand the four types of frequencies:
 
 *   **Absolute Frequency ($f_i$):** The number of times a specific value or interval occurs. The sum of all absolute frequencies equals the total number of observations ($n$):
+
     $$\sum_{i=1}^{k} f_i = n$$
+
 *   **Relative Frequency ($h_i$):** The proportion or percentage of the total data that a value represents:
+
     $$h_i = \frac{f_i}{n}$$
+
     The sum of all relative frequencies must always equal 1 (or 100%): $\sum h_i = 1$.
 *   **Cumulative Absolute Frequency ($F_i$):** The running total of absolute frequencies up to a certain point:
+
     $$F_i = f_1 + f_2 + \dots + f_i$$
+
 *   **Cumulative Relative Frequency ($H_i$):** The running total of relative frequencies:
+
     $$H_i = h_1 + h_2 + \dots + h_i \quad \text{or} \quad H_i = \frac{F_i}{n}$$
 
 ---
@@ -91,8 +98,10 @@ Intervals: `[150, 165)` and `[165, 180]`.
 **Problem:** For $n=40$ observations, find the ideal number of classes $k$.
 
 **Solution:**
+
 $$k = 1 + 3.322 \cdot \log_{10}(40)$$
 $$k = 1 + 3.322 \cdot (1.602) \approx 1 + 5.32 = 6.32$$
+
 Rounding up (as per the convention stated above), we use **7 classes**.
 
 ---
@@ -102,6 +111,7 @@ Rounding up (as per the convention stated above), we use **7 classes**.
 
 **Solution:**
 Since $F_3 = f_1 + f_2 + f_3$ and $F_2 = f_1 + f_2$:
+
 $$f_3 = F_3 - F_2 = 18 - 12 = 6$$
 
 ---

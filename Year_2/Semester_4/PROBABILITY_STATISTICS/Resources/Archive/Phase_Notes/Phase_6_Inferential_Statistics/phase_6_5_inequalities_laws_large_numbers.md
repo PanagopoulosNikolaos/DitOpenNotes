@@ -54,8 +54,11 @@ $$P\left( \lim_{n \to \infty} \bar{X}_n = \mu \right) = 1$$
   The number of letters $X \ge 0$, and we are given $E[X] = 10,000$.
 - **Step 2: WIP State.**
   Apply Markov's Inequality with $a = 15,000$:
+
   $$P(X \ge 15,000) \le \frac{E[X]}{15,000} = \frac{10,000}{15,000} = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X \ge 15,000) \le \frac{2}{3} \approx 0.6667.$$
 
 ---
@@ -70,8 +73,11 @@ $$P\left( \lim_{n \to \infty} \bar{X}_n = \mu \right) = 1$$
   - The range $(154, 186)$ is $(170 - 16, 170 + 16)$, which corresponds to $\epsilon = 16$.
 - **Step 2: WIP State.**
   Apply Chebyshev's Inequality:
+
   $$P(|X - 170| \ge 16) \le \frac{Var(X)}{16^2} = \frac{64}{256} = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(|X - 170| \ge 16) \le \frac{1}{4} = 0.25.$$
 
 ---
@@ -85,7 +91,9 @@ $$P\left( \lim_{n \to \infty} \bar{X}_n = \mu \right) = 1$$
   - Upper bound Z-score: $z_2 = \frac{186 - 170}{8} = 2$
 - **Step 2: WIP State.**
   Calculate the exact probability:
+
   $$P(|Z| \ge 2) = 2 \cdot P(Z < -2) = 2(1 - \Phi(2)) = 2(1 - 0.9772) = 2 \cdot ?$$
+
 - **Step 3: Final Calculation.**
   - $2 \cdot 0.0228 = 0.0456$.
   **Comparison:** Chebyshev's bound is $0.25$, which is much wider than the exact probability $0.0456$. This illustrates that while Chebyshev's inequality is guaranteed to hold for *any* distribution, it can be very conservative for specific distributions like the normal distribution.
@@ -102,14 +110,23 @@ $$P\left( \lim_{n \to \infty} \bar{X}_n = \mu \right) = 1$$
   - $Var(\hat{p}_n) = \frac{p(1-p)}{n}$.
 - **Step 2: WIP State.**
   We want to find $n$ such that:
+
   $$P(|\hat{p}_n - p| < 0.05) \ge 0.95 \implies P(|\hat{p}_n - p| \ge 0.05) \le 0.05$$
+
   Apply Chebyshev's Inequality:
+
   $$P(|\hat{p}_n - p| \ge 0.05) \le \frac{Var(\hat{p}_n)}{0.05^2} = \frac{p(1-p)}{n \cdot 0.0025}$$
+
   Since we don't know $p$, we use the worst-case variance value, which occurs at $p = 0.5 \implies p(1-p) = 0.25$.
+
   $$P(|\hat{p}_n - p| \ge 0.05) \le \frac{0.25}{n \cdot 0.0025} = \frac{100}{n}$$
+
   We set this upper bound $\le 0.05$:
+
   $$\frac{100}{n} \le 0.05 \implies n \ge ?$$
+
 - **Step 3: Final Calculation.**
+
   $$n \ge \frac{100}{0.05} = 2000 \text{ flips}.$$
 
 ---
@@ -123,10 +140,14 @@ $$P\left( \lim_{n \to \infty} \bar{X}_n = \mu \right) = 1$$
   - Exact probability: $P(X \ge 3) = e^{-3} \approx 0.0498$.
 - **Step 2: WIP State.**
   - **Markov's Bound:**
+
     $$P(X \ge 3) \le \frac{E[X]}{3} = \frac{1}{3} \approx 0.3333$$
+
   - **Chebyshev's Bound:**
     Note that $P(X \ge 3) = P(X - 1 \ge 2)$. Since $X \ge 0$:
+
     $$P(X \ge 3) \le P(|X - 1| \ge 2) \le \frac{Var(X)}{2^2} = \frac{1}{4} = ?$$
+
 - **Step 3: Final Calculation.**
   - Chebyshev's bound $= 0.25$.
   - **Comparison:** The exact value is $0.0498$. Chebyshev's bound ($0.25$) is tighter than Markov's bound ($0.3333$), but both are much larger than the true value.
@@ -135,7 +156,9 @@ $$P\left( \lim_{n \to \infty} \bar{X}_n = \mu \right) = 1$$
 
 ### Exercise 6: One-Sided Chebyshev Inequality (Cantelli's Inequality)
 **Problem:** Let $X$ have mean $\mu$ and variance $\sigma^2$. Cantelli's inequality states that for any $a > 0$:
+
 $$P(X - \mu \ge a) \le \frac{\sigma^2}{\sigma^2 + a^2}$$
+
 If the test scores have a mean of 70 and variance of 25, find the upper bound for the probability that a student scores at least 85.
 
 **Solution:**
@@ -145,7 +168,9 @@ If the test scores have a mean of 70 and variance of 25, find the upper bound fo
   - We want $P(X \ge 85) = P(X - 70 \ge 15)$, so $a = 15$.
 - **Step 2: WIP State.**
   Apply Cantelli's inequality:
+
   $$P(X - 70 \ge 15) \le \frac{25}{25 + 15^2} = \frac{25}{25 + 225} = \frac{25}{?}$$
+
 - **Step 3: Final Calculation.**
   - Denominator $= 250$.
   - $P(X - 70 \ge 15) \le \frac{25}{250} = 0.1$.
@@ -157,14 +182,19 @@ If the test scores have a mean of 70 and variance of 25, find the upper bound fo
 
 **Solution:**
 - **Step 1: Write the expansion of $S_n^2$.**
+
   $$S_n^2 = \frac{1}{n-1} \sum_{i=1}^{n} (X_i - \bar{X}_n)^2 = \frac{n}{n-1} \left( \frac{1}{n}\sum_{i=1}^{n} X_i^2 - \bar{X}_n^2 \right)$$
+
 - **Step 2: WIP State.**
   - As $n \to \infty$, $\frac{n}{n-1} \to 1$.
   - Let $Y_i = X_i^2$. Since $X_i$ are i.i.d., $Y_i$ are also i.i.d. with mean $E[Y_i] = E[X_i^2]$. By WLLN:
+
     $$\frac{1}{n}\sum_{i=1}^{n} X_i^2 \xrightarrow{P} E[X^2]$$
+
   - By WLLN, $\bar{X}_n \xrightarrow{P} \mu$. Since the square function is continuous, $\bar{X}_n^2 \xrightarrow{P} \mu^2$.
 - **Step 3: Final Calculation.**
   Using the properties of convergence in probability:
+
   $$S_n^2 \xrightarrow{P} 1 \cdot \left( E[X^2] - \mu^2 \right) = \sigma^2.$$
 
 ---
@@ -178,10 +208,14 @@ If the test scores have a mean of 70 and variance of 25, find the upper bound fo
   - $Var(\bar{X}_n) = \frac{\sigma^2}{n}$
 - **Step 2: WIP State.**
   Apply Chebyshev's Inequality:
+
   $$P(|\bar{X}_n - \mu| \ge \epsilon) \le \frac{Var(\bar{X}_n)}{\epsilon^2} = \frac{\sigma^2}{n\epsilon^2}$$
+
 - **Step 3: Final Calculation.**
   Take the limit as $n \to \infty$:
+
   $$\lim_{n \to \infty} P(|\bar{X}_n - \mu| \ge \epsilon) \le \lim_{n \to \infty} \frac{\sigma^2}{n\epsilon^2} = 0$$
+
   Since probability is non-negative, the limit must be exactly 0, proving WLLN.
 
 ---
@@ -192,11 +226,15 @@ If the test scores have a mean of 70 and variance of 25, find the upper bound fo
 **Solution:**
 - **Step 1: Relate the integral to an expectation.**
   Let $U \sim U(0, 1)$. The expected value of $g(U)$ is:
+
   $$E[g(U)] = \int_{0}^{1} g(x) \cdot f_U(x) \, dx = \int_{0}^{1} g(x) \cdot 1 \, dx = I$$
+
 - **Step 2: WIP State.**
   Generate $n$ independent random variables $U_1, U_2, \dots, U_n$ from $U(0, 1)$.
   Let $Y_i = g(U_i)$. The variables $Y_i$ are i.i.d. with mean $E[Y_i] = I$.
 - **Step 3: Final Calculation.**
   By the Law of Large Numbers, the sample mean converges to the expected value:
+
   $$\frac{1}{n} \sum_{i=1}^{n} g(U_i) \xrightarrow{a.s.} E[g(U)] = I$$
+
   This justifies approximating the integral by the average value of the function evaluated at random points.

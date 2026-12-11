@@ -28,17 +28,21 @@
 
 Σε αντίθεση με τη μέση και τη διάμεσο, το R **δεν ** έχει μια ενσωματωμένη λειτουργία για την εύρεση της λειτουργίας (η πιο συχνά εμφανιζόμενη τιμή). Μια κοινή εφαρμογή του συνδυασμού της συνάρτησης `table()` (η οποία δημιουργεί έναν αριθμό συχνοτήτων) και της συνάρτησης `max()`.
 
-* **Μοτίβο υλοποίησης:**```R
+* **Μοτίβο υλοποίησης:**
+
+```R
     get_mode <- function(v) {
       uniqv <- unique(v)
       uniqv[which.max(tabulate(match(v, uniqv)))]
     }
-    ```
+```
+
     Alternatively, for a quick console check:
-    ```R
+
+```R
     freq_table <- table(x)
     names(freq_table)[freq_table == max(freq_table)]
-    ```
+```
 
 ---
 
@@ -48,81 +52,108 @@
 Calculate the mean and median for the dataset: 12, 15, 18, 20, 22, 25.
 
 **Step 1: Create the vector in R**
+
 ```R
-data_vec <- c(12, 15, 18, 20, 22, 25)```
+data_vec <- c(12, 15, 18, 20, 22, 25)
+```
 
 **Step 2: Calculate Mean**
+
 ```R
 avg_val <- mean(data_vec)
-# Αποτέλεσμα: 18,66667```
+# Αποτέλεσμα: 18,66667
+```
 
 **Step 3: Calculate Median**
+
 ```R
 med_val <- διάμεσος(data_vec)
-# Αποτέλεσμα: 19```
+# Αποτέλεσμα: 19
+```
 
 ### Example 2: Variance and Standard Deviation
 Find the sample variance and standard deviation for: 4, 8, 6, 5, 3, 2, 8, 9, 2, 5.
 
 **Step 1: Create the vector**
+
 ```R
-x <- c(4, 8, 6, 5, 3, 2, 8, 9, 2, 5)```
+x <- c(4, 8, 6, 5, 3, 2, 8, 9, 2, 5)
+```
 
 **Step 2: Calculate Variance ($s^2$)**
+
 ```R
 variance_val <- var(x)
-# Αποτέλεσμα: 6.4```
+# Αποτέλεσμα: 6.4
+```
 
 **Step 3: Calculate Standard Deviation ($s$)**
+
 ```R
 sd_val <- sd(x)
-# Αποτέλεσμα: 2,529822```
+# Αποτέλεσμα: 2,529822
+```
+
 *(Notice that `sd(x)` is precisely equal to `sqrt(var(x))`)*.
 
 ### Example 3: Extracting Specific Quartiles
 From a random sample of 100 observations generated from a normal distribution, extract the 25th, 50th, and 75th percentiles.
 
 **Step 1: Generate Data**
+
 ```R
 set.seed(123)
-obs <- rnorm(100, μέσος όρος = 50, sd = 10)```
+obs <- rnorm(100, μέσος όρος = 50, sd = 10)
+```
 
 **Step 2: Use quantile function**
+
 ```R
 target_probs <- c(0,25, 0,5, 0,75)
 τεταρτημόρια <- quantile(obs, probs = target_probs)
-εκτύπωση (τεταρτημόρια)```
+εκτύπωση (τεταρτημόρια)
+```
+
 **Output:**
+
 ```R
       25% 50% 75% 
-45.06014 50.61868 56.55173```
+45.06014 50.61868 56.55173
+```
 
 ### Example 4: Finding the Interquartile Range (IQR)
 Using the `quantile()` function, compute the IQR for `x <- c(10, 20, 30, 40, 50, 60, 70, 80, 90)`.
 
 **Step 1: Calculate $Q_1$ and $Q_3$**
+
 ```R
 x <- c(10, 20, 30, 40, 50, 60, 70, 80, 90)
-q_vals <- quantile(x, probs = c(0,25, 0,75))```
+q_vals <- quantile(x, probs = c(0,25, 0,75))
+```
 
 **Step 2: Subtract $Q_1$ from $Q_3$**
+
 ```R
 iqr_val <- q_vals[2] - q_vals[1]
-# Σημείωση: Το R έχει επίσης μια ενσωματωμένη συνάρτηση IQR() που κάνει ακριβώς αυτό: IQR(x)```
+# Σημείωση: Το R έχει επίσης μια ενσωματωμένη συνάρτηση IQR() που κάνει ακριβώς αυτό: IQR(x)
+```
 
 ### Example 5: Creating a Mode Function
 You are given a categorical numeric vector `votes <- c(1, 2, 2, 3, 1, 2, 4, 5, 2, 1)`. Find the mode.
 
 **Step 1: Create frequency table**
+
 ```R
 ψήφοι <- γ(1, 2, 2, 3, 1, 2, 4, 5, 2, 1)
 συχνότητα <- πίνακας(ψήφοι)
 εκτύπωση (συχνότητα)
 # ψήφοι
 # 1 2 3 4 5 
-# 3 4 1 1 1```
+# 3 4 1 1 1
+```
 
 **Step 2: Extract the mode**
+
 ```R
 # Βρείτε τη μέγιστη συχνότητα
 max_freq <- max(freq)
@@ -130,24 +161,31 @@ max_freq <- max(freq)
 # Προσδιορίστε το όνομα (την πραγματική τιμή) που αντιστοιχεί στη μέγιστη συχνότητα
 mode_val <- names(freq)[freq == max_freq]
 εκτύπωση (mode_val) 
-# Αποτέλεσμα: "2"```
+# Αποτέλεσμα: "2"
+```
 
 ### Example 6: Coefficient of Variation (CV)
 Calculate the Coefficient of Variation ($CV = \frac{SD}{Mean}$) for a given sample `y <- c(100, 110, 95, 105, 120, 90)`.
 
 **Step 1: Assign variable**
+
 ```R
-y <- c(100, 110, 95, 105, 120, 90)```
+y <- c(100, 110, 95, 105, 120, 90)
+```
 
 **Step 2: Calculate Mean and SD**
+
 ```R
 m_y <- mean(y)
-sd_y <- sd(y)```
+sd_y <- sd(y)
+```
 
 **Step 3: Compute CV**
+
 ```R
 cv_y <- sd_y / m_y
-# Αποτέλεσμα: 0,1045261 (ή περίπου 10,45%)```
+# Αποτέλεσμα: 0,1045261 (ή περίπου 10,45%)
+```
 
 ---
 
@@ -158,16 +196,21 @@ You receive a dataset of student test scores, but one student was absent, result
 A very common trap in R is forgetting how statistical functions handle missing values. By default, if there is even a single `NA` in a vector, functions like `mean()`, `median()`, `sd()`, and `var()` will return `NA` for the entire dataset, because mathematically, the average of a known set plus an unknown value is unknown.
 
 **Step 1: The Incorrect Approach**
+
 ```R
 βαθμολογίες <- c(85, 90, 78, NA, 92, 88)
 μέσος όρος (βαθμολογίες)
-# Αποτέλεσμα: ΝΑ```
+# Αποτέλεσμα: ΝΑ
+```
 
 **Step 2: The Correct Approach (Using na.rm)**
 You must explicitly tell R to remove the `NA` values before performing the calculation by using the `na.rm = TRUE` argument.
+
 ```R
 μέσος όρος (βαθμολογίες, na.rm = TRUE)
-# Αποτέλεσμα: 86,6```
+# Αποτέλεσμα: 86,6
+```
+
 *(Always check your datasets for NAs or preemptively use `na.rm = TRUE` during exploratory analysis!)*
 
 ---
@@ -179,29 +222,35 @@ A problem explicitly asks you to calculate the **population** variance ($\sigma^
 The R `var()` and `sd()` functions are strictly designed for **sample** statistics. They divide the sum of squared differences by $n - 1$ (degrees of freedom). If you are working with an entire population, dividing by $n - 1$ is statistically incorrect; you must divide by $n$. R does not have a built-in `pop.var()` function.
 
 **Step 1: The Incorrect Approach (Sample Variance)**
+
 ```R
 pop_ages <- c(25, 30, 35, 40, 45)
 var (pop_ages)
 # R υπολογίζει: άθροισμα ((x - μέσος όρος)^2) / 4
-# Αποτέλεσμα: 62,5```
+# Αποτέλεσμα: 62,5
+```
 
 **Step 2: The Correct Approach (Manual Adjustment)**
 To get the population variance, you must either calculate it manually, or multiply the sample variance by $\frac{n-1}{n}$.
 
 *Manual Calculation:*
+
 ```R
 n <- μήκος (pop_ages)
 mu <- mean(pop_ages)
 pop_var_manual <- sum((pop_ages - mu)^2) / n
-# Αποτέλεσμα: 50```
+# Αποτέλεσμα: 50
+```
 
 *Adjustment Method:*
+
 ```R
 n <- μήκος (pop_ages)
 pop_var_adjusted <- var(pop_ages) * ((n - 1) / n)
-# Αποτέλεσμα: 62,5 * (4 / 5) = 50```
-*(Whenever a question specifies "Population Variance" or "Population Standard Deviation", never use `var()` or `sd()` directly without making this adjustment!)*
+# Αποτέλεσμα: 62,5 * (4 / 5) = 50
+```
 
+*(Whenever a question specifies "Population Variance" or "Population Standard Deviation", never use `var()` or `sd()` directly without making this adjustment!)*
 
 # Phase 7: R Programming Commands - Binomial Distribution
 
@@ -243,9 +292,11 @@ A biased coin has a 60% chance of landing on Heads. If you flip it 10 times, wha
 *   $p = 0.60$ (Probability of success)
 
 **Step 2: Use `dbinom`**
+
 ```R
 ans <- dbinom(x = 7, μέγεθος = 10, prob = 0,6)
-# Αποτέλεσμα: 0,2149908```
+# Αποτέλεσμα: 0,2149908
+```
 
 ### Example 2: Cumulative Probability ($P(X \le k)$)
 Using the same coin ($n=10, p=0.6$), what is the probability of getting 4 or fewer Heads?
@@ -254,9 +305,11 @@ Using the same coin ($n=10, p=0.6$), what is the probability of getting 4 or few
 We want $P(X \le 4)$.
 
 **Step 2: Use `pbinom`**
+
 ```R
 ans <- pbinom(q = 4, μέγεθος = 10, prob = 0,6)
-# Αποτέλεσμα: 0,1662386```
+# Αποτέλεσμα: 0,1662386
+```
 
 ### Example 3: Probability of a Range ($P(a \le X \le b)$)
 A pharmaceutical drug has an 80% success rate. If given to 20 patients, what is the probability that between 12 and 16 patients (inclusive) recover?
@@ -266,25 +319,32 @@ We want $P(12 \le X \le 16)$.
 Mathematically, this is $P(X \le 16) - P(X \le 11)$. *(Notice we subtract $P(X \le 11)$, not 12, so we don't accidentally remove 12 from the interval).*
 
 **Step 2: Use `pbinom` difference**
+
 ```R
 upper_bound <- pbinom(16, μέγεθος = 20, prob = 0,8)
 χαμηλότερο_όριο <- pbinom(11, μέγεθος = 20, prob = 0,8)
 και <- upper_bound - down_bound
-# Αποτέλεσμα: 0,5785692```
+# Αποτέλεσμα: 0,5785692
+```
 
 ### Example 4: Range Probability (Alternative method)
 Solve Example 3 using `dbinom` and `sum`.
 
 **Step 1: Generate a vector of target successes**
 We want exactly 12, 13, 14, 15, and 16 successes.
+
 ```R
-στόχοι <- 12:16```
+στόχοι <- 12:16
+```
 
 **Step 2: Calculate all exact probabilities and sum them**
+
 ```R
 probs <- dbinom(στόχοι, μέγεθος = 20, prob = 0,8)
 ans <- sum(probs)
-# Αποτέλεσμα: 0,5785692```
+# Αποτέλεσμα: 0,5785692
+```
+
 *(This is often easier to read and less prone to the "off-by-one" error seen in cumulative subtraction).*
 
 ### Example 5: Generating Random Binomial Variables
@@ -294,8 +354,11 @@ Simulate flipping a fair coin 5 times, and record the number of heads. Repeat th
 *   `n = 100` (Number of experiments)
 *   `size = 5` (Trials per experiment)
 *   `prob = 0.5`
+
 ```R
-προσομοιώσεις <- rbinom(n = 100, μέγεθος = 5, prob = 0,5)```
+προσομοιώσεις <- rbinom(n = 100, μέγεθος = 5, prob = 0,5)
+```
+
 *(This will output a vector of 100 numbers, where each number is between 0 and 5, representing the number of heads in that specific experiment).*
 
 ---
@@ -308,16 +371,21 @@ A quality control manager uses $X \sim B(20, 0.15)$ to model the number of defec
 
 **Step 2: Use `qbinom`**
 `qbinom()` is the inverse of `pbinom`. Given a cumulative probability, it returns the smallest integer $k$ satisfying $P(X \leq k) \geq p$.
+
 ```R
 όριο <- qbinom(p = 0,90, μέγεθος = 20, prob = 0,15)
-# Αποτέλεσμα: 5```
+# Αποτέλεσμα: 5
+```
 
 **Step 3: Verify the result**
+
 ```R
 pbinom(4, μέγεθος = 20, prob = 0,15) # P(X <= 4)
 # Αποτέλεσμα: 0,8298 (λιγότερο από 0,90, άρα το k=4 είναι ανεπαρκείς)
 pbinom(5, μέγεθος = 20, prob = 0,15) # P(X <= 5)
-# Αποτέλεσμα: 0,9327 (>= 0,90, άρα k=5 είναι η απάντηση)```
+# Αποτέλεσμα: 0,9327 (>= 0,90, άρα k=5 είναι η απάντηση)
+```
+
 The manager can be 90% confident that no more than **5** units in a batch of 20 will be defective.
 
 ---
@@ -329,15 +397,19 @@ A multiple-choice test has 50 questions, each with 4 options (meaning the chance
 Students often see "less than 15" and instinctively type `pbinom(15, size=50, prob=0.25)`. However, `pbinom(q)` calculates $P(X \le q)$, meaning it includes 15! Because the binomial distribution is discrete, "strictly less than 15" ($X < 15$) is mathematically equivalent to "less than or equal to 14" ($X \le 14$).
 
 **Step 1: The Incorrect Approach**
+
 ```R
 wrong_ans <- pbinom(15, μέγεθος = 50, prob = 0,25)
-# Αυτό υπολογίζει το P(X <= 15)```
+# Αυτό υπολογίζει το P(X <= 15)
+```
 
 **Step 2: The Correct Approach**
 Adjust the quantile down by 1.
+
 ```R
 correct_ans <- pbinom(14, μέγεθος = 50, prob = 0,25)
-# Αυτό υπολογίζει το P(X <= 14), το οποίο είναι P(X < 15).```
+# Αυτό υπολογίζει το P(X <= 14), το οποίο είναι P(X < 15).
+```
 
 ---
 
@@ -352,15 +424,19 @@ There are two common traps here:
 
 **Step 1: Formulate the correct Complement**
 $P(X \ge 15) = 1 - P(X \le 14)$.
+
 ```R
-ans_complement <- 1 - pbinom(14, μέγεθος = 200, prob = 0,05)```
+ans_complement <- 1 - pbinom(14, μέγεθος = 200, prob = 0,05)
+```
 
 **Step 2: The `lower.tail` Method**
 If you want to use the built-in R feature to avoid subtracting from 1, you must pass 14 as the quantile, because `lower.tail = FALSE` computes $P(X > q)$. So, $P(X > 14)$ is equivalent to $P(X \ge 15)$.
-```R
-ans_lower_tail <- pbinom(14, μέγεθος = 200, prob = 0,05, low.tail = FALSE)```
-*(Both `ans_complement` and `ans_lower_tail` will yield the correct result. Never pass 15 into `pbinom` for an "at least 15" question!)*
 
+```R
+ans_lower_tail <- pbinom(14, μέγεθος = 200, prob = 0,05, low.tail = FALSE)
+```
+
+*(Both `ans_complement` and `ans_lower_tail` will yield the correct result. Never pass 15 into `pbinom` for an "at least 15" question!)*
 
 # Phase 7: R Programming Commands - Normal Distribution
 
@@ -401,9 +477,11 @@ Human heights are normally distributed with $\mu = 170$ cm and $\sigma = 10$ cm.
 *   $\sigma = 10$
 
 **Step 2: Use `pnorm`**
+
 ```R
 ans <- pnorm(q = 185, μέσος όρος = 170, sd = 10)
-# Αποτέλεσμα: 0,9331928```
+# Αποτέλεσμα: 0,9331928
+```
 
 ### Example 2: Right-Tail Probability ($P(X > x)$)
 Using the same height distribution ($\mu = 170, \sigma = 10$), what is the probability a person is taller than 190 cm?
@@ -413,13 +491,15 @@ We want $P(X > 190)$.
 
 **Step 2: Calculate in R**
 You can use the complement rule or `lower.tail = FALSE`.
+
 ```R
 # Μέθοδος 1 (Συμπλήρωμα)
 ans_comp <- 1 - pnorm(190, μέσος όρος = 170, sd = 10)
 
 # Μέθοδος 2 (lower.tail)
 ans_tail <- pnorm(190, μέσος όρος = 170, sd = 10, χαμηλότερος. ουρά = FALSE)
-# Αποτέλεσμα: 0,02275013```
+# Αποτέλεσμα: 0,02275013
+```
 
 ### Example 3: Probability Between Two Values ($P(a < X < b)$)
 What is the probability a person's height is between 160 cm and 180 cm?
@@ -428,9 +508,12 @@ What is the probability a person's height is between 160 cm and 180 cm?
 $P(160 < X < 180) = P(X < 180) - P(X < 160)$.
 
 **Step 2: Use `pnorm` subtraction**
+
 ```R
 ans <- pnorm(180, μέσος όρος = 170, sd = 10) - pnorm(160, μέσος όρος = 170, sd = 10)
-# Αποτέλεσμα: 0,6826895```
+# Αποτέλεσμα: 0,6826895
+```
+
 *(Notice this matches the empirical rule: approximately 68% of data falls within 1 standard deviation of the mean).*
 
 ### Example 4: Using the Standard Normal Distribution (Z)
@@ -440,9 +523,11 @@ If you have a Z-score of $Z = 1.96$, what is the cumulative probability?
 For the standard normal distribution, $\mu = 0$ and $\sigma = 1$. R uses these as defaults, so you don't need to explicitly declare them.
 
 **Step 2: Use `pnorm`**
+
 ```R
 ans <- pnorm(1.96)
-# Αποτέλεσμα: 0,9750021```
+# Αποτέλεσμα: 0,9750021
+```
 
 ### Example 5: Finding a Percentile with `qnorm()`
 Scores on a test are normally distributed with $\mu = 500$ and $\sigma = 100$. What score marks the 90th percentile?
@@ -451,16 +536,21 @@ Scores on a test are normally distributed with $\mu = 500$ and $\sigma = 100$. W
 *   We want the bottom 90%, so probability $p = 0.90$.
 
 **Step 2: Use `qnorm`**
+
 ```R
 ans <- qnorm(p = 0,90, μέσος όρος = 500, sd = 100)
-# Αποτέλεσμα: 628,1552```
+# Αποτέλεσμα: 628,1552
+```
 
 ### Example 6: Generating Random Data
 Simulate the grades of a classroom of 30 students, where the class average is 75 with a standard deviation of 8.
 
 **Step 1: Use `rnorm`**
+
 ```R
-βαθμοί <- rnorm(n = 30, μέσος όρος = 75, sd = 8)```
+βαθμοί <- rnorm(n = 30, μέσος όρος = 75, sd = 8)
+```
+
 *(This returns a vector of 30 randomized grades based on the distribution).*
 
 ---
@@ -472,16 +562,20 @@ A problem states: "The weights of boxes are normally distributed, $X \sim N(50, 
 The standard mathematical notation for a normal distribution is $X \sim N(\mu, \sigma^2)$, where the second parameter is the **Variance**. However, the R function `pnorm(q, mean, sd)` strictly requires the **Standard Deviation**. A very common mistake is plugging the number 16 directly into the `sd` argument.
 
 **Step 1: The Incorrect Approach**
+
 ```R
 wrong_ans <- pnorm(55, μέσος όρος = 50, sd = 16)
-# Αυτό υπολογίζει με βάση την τυπική απόκλιση = 16.```
+# Αυτό υπολογίζει με βάση την τυπική απόκλιση = 16.
+```
 
 **Step 2: The Correct Approach**
 You must extract the standard deviation by taking the square root of the variance given in the problem statement.
 $\sigma = \sqrt{16} = 4$.
+
 ```R
 correct_ans <- pnorm(55, μέσος όρος = 50, sd = 4)
-# Αποτέλεσμα: 0,8943502```
+# Αποτέλεσμα: 0,8943502
+```
 
 ---
 
@@ -492,24 +586,29 @@ A university accepts only the top 5% of applicants based on an entrance exam ($\
 The phrase "top 5%" naturally leads students to type `qnorm(0.05, ...)`. However, `qnorm(p)` expects the cumulative area from the *left* tail. The "top 5%" corresponds to the upper tail. If you put 0.05 into `qnorm`, you will find the score separating the *bottom* 5% (the worst scores!).
 
 **Step 1: The Incorrect Approach**
+
 ```R
 λάθος_βαθμολογία <- qnorm(0,05, μέσος όρος = 100, sd = 15)
-# Αποτέλεσμα: 75.32 (Αυτό είναι τρομερό σκορ!)```
+# Αποτέλεσμα: 75.32 (Αυτό είναι τρομερό σκορ!)
+```
 
 **Step 2: The Correct Approach (Using Complement Probability)**
 If you are in the top 5%, you scored higher than 95% of people. Therefore, the area to the left is 0.95.
+
 ```R
 correct_score_1 <- qnorm(0,95, μέσος όρος = 100, sd = 15)
-# Αποτέλεσμα: 124.6728```
+# Αποτέλεσμα: 124.6728
+```
 
 **Step 3: The Alternative Correct Approach (Using lower.tail)**
 You can use the `lower.tail = FALSE` argument to tell `qnorm` you are providing the upper area.
+
 ```R
 correct_score_2 <- qnorm(0,05, μέσος όρος = 100, sd = 15, χαμηλότερος. ουρά = FALSE)
 # Αποτέλεσμα: 124.6728
 ```
-*(Σχεδιάζετε πάντα ένα γρήγορο σκίτσο της καμπύλης του κουδουνιού για να δείτε οπτικά εάν η απάντηση έχει λογική λογική!)*
 
+*(Σχεδιάζετε πάντα ένα γρήγορο σκίτσο της καμπύλης του κουδουνιού για να δείτε οπτικά εάν η απάντηση έχει λογική λογική!)*
 
 # Φάση 7.4: Εντολές προγραμματισμός R - Πρόσθετες κατανομές και στατιστικές συναρτήσεις
 
@@ -665,7 +764,9 @@ correct_score_2 <- qnorm(0,05, μέσος όρος = 100, sd = 15, χαμηλό�
 
 **Λύση:**
 - **Βήμα 1: Ανάκληση του τύπου p-value με δύο ουρές.**
+
   $$\text{p-value} = 2 \cdot P(T \le -|t|)$$
+
 - **Βήμα 2: Κατάσταση WIP.**
   Εφόσον το $t = -2.15$ είναι αρνητικό, η πιθανότητα αριστερής ουράς είναι `pt(-2.15, df = 18)`.
   Πολλαπλασιάστε το επί 2 για να λάβετε και τις δύο ουρές:
@@ -676,7 +777,9 @@ correct_score_2 <- qnorm(0,05, μέσος όρος = 100, sd = 15, χαμηλό�
 
 ---
 
-### Παράδειγμα 8: F-Distribution Quantiles για ANOVA**Πρόβλημα:** Σε μια δοκιμή ANOVA, οι βαθμοί ελευθερίας του αριθμού είναι 3 και οι βαθμοί ελευθερίας του παρονομαστή είναι 20. Βρείτε την κρίσιμη τιμή F για ένα επίπεδο σημασίας $\alpha = 0.01$.
+### Παράδειγμα 8: F-Distribution Quantiles για ANOVA
+
+**Πρόβλημα:** Σε μια δοκιμή ANOVA, οι βαθμοί ελευθερίας του αριθμού είναι 3 και οι βαθμοί ελευθερίας του παρονομαστή είναι 20. Βρείτε την κρίσιμη τιμή F για ένα επίπεδο σημασίας $\alpha = 0.01$.
 
 **Λύση:**
 - **Βήμα 1: Παράμετροι χάρτη.**
@@ -691,11 +794,15 @@ correct_score_2 <- qnorm(0,05, μέσος όρος = 100, sd = 15, χαμηλό�
 
 ---
 
-### Παράδειγμα 9: Υπολογισμός πιθανότητας διακύμανσης δείγματος**Πρόβλημα:** Για ένα δείγμα μεγέθους $n = 16$ από έναν κανονικό πληθυσμό με $\sigma^2 = 25$, γράψτε την εντολή R για να βρείτε την πιθανότητα η απόκλιση δείγματος $S^2$ να υπερβαίνει το 35.
+### Παράδειγμα 9: Υπολογισμός πιθανότητας διακύμανσης δείγματος
+
+**Πρόβλημα:** Για ένα δείγμα μεγέθους $n = 16$ από έναν κανονικό πληθυσμό με $\sigma^2 = 25$, γράψτε την εντολή R για να βρείτε την πιθανότητα η απόκλιση δείγματος $S^2$ να υπερβαίνει το 35.
 
 **Λύση:**
 - **Βήμα 1: Συσχετίστε το $S^2$ με τη διανομή Chi-square.**
+
   $$P(S^2 > 35) = P\left(\frac{15 S^2}{25} > \frac{15 \cdot 35}{25}\right) = P\left(\chi^2_{15} > 21\right)$$
+
 - **Βήμα 2: Κατάσταση WIP.**
   Υπολογίστε τη δεξιά ουρά του $\chi^2_{15}$ στο 21:
   `pchisq(q = 21, df = 15, lower.tail = ?)`

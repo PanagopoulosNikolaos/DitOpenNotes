@@ -23,10 +23,12 @@ Consider $n$ components with independent lifetimes $T_1, T_2, \dots, T_n$:
 
 1. **Series System (Requires all components to run):**
    The overall system lifetime is $T_{\text{sys}} = \min(T_1, T_2, \dots, T_n)$. The system survives past time $t$ only if *every* component survives past $t$:
+
    $$P(T_{\text{sys}} > t) = P(T_1 > t \cap T_2 > t \cap \dots \cap T_n > t) = \prod_{i=1}^{n} P(T_i > t)$$
 
 2. **Parallel System (Requires at least one component to run):**
    The overall system lifetime is $T_{\text{sys}} = \max(T_1, T_2, \dots, T_n)$. The system fails at or before time $t$ only if *every* component fails at or before $t$:
+
    $$P(T_{\text{sys}} \le t) = P(T_1 \le t \cap T_2 \le t \cap \dots \cap T_n \le t) = \prod_{i=1}^{n} P(T_i \le t)$$
 
 ### Independence vs. Mutually Exclusive Time Slots
@@ -56,10 +58,15 @@ Two timers or network calls running on separate virtual machines may appear inde
 **Solution:**
 - **Step 1: Apply product rule.**
   Since $S_1$ and $S_2$ are independent:
+
   $$P(T_1 \cap T_2) = P(T_1) \cdot P(T_2)$$
+
 - **Step 2: WIP State.**
+
   $$P(T_1 \cap T_2) = 0.04 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T_1 \cap T_2) = 0.04 \cdot 0.05 = 0.0020 \text{ (0.2\%)}$$
 
 ---
@@ -70,10 +77,13 @@ Two timers or network calls running on separate virtual machines may appear inde
 **Solution:**
 - **Step 1: Identify failure conditions.**
   System fails only if both timers fail at or before 24 hours:
+
   $$P(\text{System Fails}) = P(F_1 \cap F_2) = P(F_1) \cdot P(F_2) = 0.02 \cdot 0.02 = 0.0004$$
+
 - **Step 2: WIP State.**
   $P(\text{System Works}) = 1 - P(\text{System Fails}) = 1 - ?$.
 - **Step 3: Final Calculation.**
+
   $$P(\text{System Works}) = 1 - 0.0004 = 0.9996 \text{ (99.96\%)}$$
 
 ---
@@ -83,10 +93,15 @@ Two timers or network calls running on separate virtual machines may appear inde
 
 **Solution:**
 - **Step 1: Apply series survival product.**
+
   $$P(T_{\text{sys}} > 8) = P(T_1 > 8) \cdot P(T_2 > 8) \cdot P(T_3 > 8)$$
+
 - **Step 2: WIP State.**
+
   $$P(T_{\text{sys}} > 8) = 0.95 \cdot 0.90 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T_{\text{sys}} > 8) = 0.95 \cdot 0.90 \cdot 0.98 = 0.8379$$
 
 ---
@@ -100,12 +115,18 @@ Are latency spikes in Service A and Service B independent?
 
 **Solution:**
 - **Step 1: Compute product of marginal probabilities.**
+
   $$P(A) \cdot P(B) = 0.10 \cdot 0.15 = 0.015$$
+
 - **Step 2: WIP State.**
   Compare $P(A \cap B)$ with $P(A) \cdot P(B)$:
+
   $$0.030 \neq ?$$
+
 - **Step 3: Final Calculation.**
+
   $$0.030 \neq 0.015$$
+
   Since $P(A \cap B) > P(A)P(B)$, the events are **dependent** (positively coupled, likely due to shared load).
 
 ---
@@ -120,6 +141,7 @@ Are latency spikes in Service A and Service B independent?
   For 1 hour, $P(\text{No glitch}) = 1 - 0.10 = 0.90$.
   For 4 independent hours, $P(\text{No glitches}) = (0.90)^4 = ?$.
 - **Step 3: Final Calculation.**
+
   $$(0.90)^4 = 0.6561$$
   $$P(\text{At least 1 glitch}) = 1 - 0.6561 = 0.3439 \text{ (34.39\%)}$$
 
@@ -134,8 +156,11 @@ Are latency spikes in Service A and Service B independent?
   Since $B_1$ and $B_2$ are independent, $B_1 \le 30$ and $B_2 > 30$ are also independent.
 - **Step 2: WIP State.**
   $P(B_2 > 30) = 1 - 0.70 = 0.30$.
+
   $$P(B_1 \le 30 \cap B_2 > 30) = 0.80 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(B_1 \le 30 \cap B_2 > 30) = 0.80 \cdot 0.30 = 0.24$$
 
 ---
@@ -147,8 +172,11 @@ Are latency spikes in Service A and Service B independent?
 - **Step 1: Identify probabilities.**
   $P(J_1) = 0.99$, $P(J_2) = 0.95$.
 - **Step 2: WIP State.**
+
   $$P(J_1 \cap J_2) = 0.99 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(J_1 \cap J_2) = 0.99 \cdot 0.95 = 0.9405 \text{ (94.05\%)}$$
 
 ---
@@ -163,8 +191,11 @@ Are latency spikes in Service A and Service B independent?
 - **Step 2: WIP State.**
   $P(T_A \cap T_B^c) = 0.15 \cdot (1 - 0.10) = 0.15 \cdot 0.90 = 0.135$.
   $P(T_B \cap T_A^c) = 0.10 \cdot (1 - 0.15) = 0.10 \cdot 0.85 = 0.085$.
+
   $$P(\text{Exactly one}) = 0.135 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(\text{Exactly one}) = 0.135 + 0.085 = 0.220 \text{ (22.0\%)}$$
 
 ---
@@ -180,8 +211,11 @@ Are latency spikes in Service A and Service B independent?
   4. $C_2, C_3$ synced, $C_1$ failed: $0.01 \cdot 0.98 \cdot 0.96 = 0.009408$
 - **Step 2: WIP State.**
   Sum the four mutually exclusive probabilities:
+
   $$P(\ge 2 \text{ synced}) = 0.931392 + 0.038808 + 0.019008 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(\ge 2 \text{ synced}) = 0.931392 + 0.038808 + 0.019008 + 0.009408 = 0.998616 \approx 0.9986$$
 
 ---

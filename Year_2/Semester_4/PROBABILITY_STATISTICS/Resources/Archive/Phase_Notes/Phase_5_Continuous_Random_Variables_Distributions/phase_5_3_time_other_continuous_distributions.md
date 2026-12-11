@@ -9,6 +9,7 @@ Continuous Uniform and Exponential distributions are fundamental continuous mode
 A random variable $T$ follows a Continuous Uniform distribution on time interval $[a, b]$ (denoted $T \sim U(a, b)$) if all equal-length sub-intervals have equal probability.
 
 ### 1.1 PDF, CDF, Mean, and Variance
+
 $$\text{PDF: } f_T(t) = \begin{cases} \frac{1}{b - a}, & a \le t \le b \\ 0, & \text{otherwise} \end{cases}$$
 
 $$\text{CDF: } F_T(t) = P(T \le t) = \begin{cases} 0, & t < a \\ \frac{t - a}{b - a}, & a \le t \le b \\ 1, & t > b \end{cases}$$
@@ -22,6 +23,7 @@ $$\boxed{E[T] = \frac{a + b}{2}}, \quad \boxed{V(T) = \frac{(b - a)^2}{12}}, \qu
 A random variable $T$ follows an Exponential distribution with rate parameter $\lambda > 0$ (denoted $T \sim \text{Exp}(\lambda)$) if it models the time elapsed until the first event of a Poisson process with rate $\lambda$.
 
 ### 2.1 PDF, CDF, Mean, and Variance
+
 $$\text{PDF: } f_T(t) = \begin{cases} \lambda e^{-\lambda t}, & t \ge 0 \\ 0, & t < 0 \end{cases}$$
 
 $$\text{CDF: } F_T(t) = P(T \le t) = \begin{cases} 1 - e^{-\lambda t}, & t \ge 0 \\ 0, & t < 0 \end{cases}$$
@@ -59,11 +61,16 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Compute Mean and Variance.**
+
   $$E[T] = \frac{10 + 50}{2} = 30\text{ ms}$$
   $$V(T) = \frac{(50 - 10)^2}{12} = \frac{1600}{12} = 133.33\text{ ms}^2$$
+
 - **Step 2: WIP State for $P(T > 35)$.**
+
   $$P(T > 35) = 1 - F_T(35) = 1 - \frac{35 - 10}{50 - 10} = 1 - \frac{25}{40}$$
+
 - **Step 3: Final Result.**
+
   $$P(T > 35) = 1 - 0.625 = 0.375 \text{ (37.5\%)}$$
 
 ---
@@ -73,11 +80,16 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Identify CDF formula.**
+
   $$P(T \le 2000) = 1 - e^{-\lambda t} = 1 - e^{-(0.0001)(2000)}$$
+
 - **Step 2: WIP State.**
+
   $$\lambda t = 0.2, \quad e^{-0.2} \approx 0.81873$$
   $$P(T \le 2000) = 1 - 0.81873 = ?$$
+
 - **Step 3: Final Result.**
+
   $$P(T \le 2000) = 0.1813 \text{ (18.13\%)}$$
 
 ---
@@ -87,10 +99,15 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Apply survival function.**
+
   $$P(T > 5000) = e^{-\lambda t} = e^{-(0.0001)(5000)} = e^{-0.5}$$
+
 - **Step 2: WIP State.**
+
   $$e^{-0.5} \approx 0.60653$$
+
 - **Step 3: Final Result.**
+
   $$P(T > 5000) = 0.6065 \text{ (60.65\%)}$$
 
 ---
@@ -100,12 +117,17 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Determine $\lambda$ and set up conditional probability.**
+
   $$\text{Mean } E[T] = 1/\lambda = 10 \implies \lambda = 0.1\text{ min}^{-1}$$
   $$P(T > 15 + 5 \mid T > 15) = P(T > 5) \text{ (by Memorylessness)}$$
+
 - **Step 2: WIP State.**
+
   $$P(T > 5) = e^{-\lambda (5)} = e^{-(0.1)(5)} = e^{-0.5}$$
   $$e^{-0.5} \approx 0.6065$$
+
 - **Step 3: Final Result.**
+
   $$P(T > 20 \mid T > 15) = 0.6065 \text{ (60.65\%)}$$
 
 ---
@@ -115,10 +137,15 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Set CDF equal to 0.5.**
+
   $$F_T(t_{0.5}) = 1 - e^{-\lambda t_{0.5}} = 0.5 \implies e^{-\lambda t_{0.5}} = 0.5$$
+
 - **Step 2: Solve for $t_{0.5}$.**
+
   $$-\lambda t_{0.5} = \ln(0.5) = -\ln(2) \implies t_{0.5} = \frac{\ln(2)}{\lambda} = \mu_T \cdot \ln(2)$$
+
 - **Step 3: WIP State and Final Calculation.**
+
   $$t_{0.5} = 100 \times 0.69315 = 69.315\text{ hours}$$
 
 ---
@@ -128,12 +155,17 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Set up conditional probability.**
+
   $$P(T \le 40 \mid T > 20) = \frac{P(20 < T \le 40)}{P(T > 20)}$$
+
 - **Step 2: WIP State.**
+
   $$P(20 < T \le 40) = \frac{40 - 20}{60 - 0} = \frac{20}{60} = \frac{1}{3}$$
   $$P(T > 20) = \frac{60 - 20}{60 - 0} = \frac{40}{60} = \frac{2}{3}$$
   $$P(T \le 40 \mid T > 20) = \frac{1/3}{2/3} = ?$$
+
 - **Step 3: Final Result.**
+
   $$P(T \le 40 \mid T > 20) = 0.5 \text{ (50\%)}$$
 
 ---
@@ -143,10 +175,14 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Combine independent survival functions.**
+
   $$P(T_{\text{min}} > t) = P(T_1 > t \text{ and } T_2 > t) = e^{-\lambda_1 t} \cdot e^{-\lambda_2 t} = e^{-(\lambda_1 + \lambda_2)t}$$
   $$T_{\text{min}} \sim \text{Exp}(\lambda_1 + \lambda_2) = \text{Exp}(0.02 + 0.03) = \text{Exp}(0.05\text{ h}^{-1})$$
+
 - **Step 2: WIP State.**
+
   $$E[T_{\text{min}}] = \frac{1}{0.05} = 20\text{ hours}$$
+
 - **Step 3: Final Result.**
   Mean time to first failure is $20\text{ hours}$.
 
@@ -159,9 +195,12 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 - **Step 1: Identify Exponential parameter.**
   Inter-arrival time $T \sim \text{Exp}(\lambda = 12\text{ min}^{-1})$.
 - **Step 2: WIP State.**
+
   $$P(T \le 1/12) = 1 - e^{-12 \times (1/12)} = 1 - e^{-1}$$
   $$e^{-1} \approx 0.36788$$
+
 - **Step 3: Final Result.**
+
   $$P(T \le 5\text{ s}) = 1 - 0.36788 = 0.6321 \text{ (63.21\%)}$$
 
 ---
@@ -171,11 +210,16 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: Exploit Exponential property $E[T] = SD(T) = 1/\lambda$.**
+
   $$SD(T) = 15 \implies \lambda = 1/15\text{ s}^{-1}$$
+
 - **Step 2: WIP State.**
+
   $$P(T > 30) = e^{-\lambda t} = e^{-(1/15)(30)} = e^{-2}$$
   $$e^{-2} \approx 0.135335$$
+
 - **Step 3: Final Result.**
+
   $$P(T > 30\text{ s}) = 0.1353 \text{ (13.53\%)}$$
 
 ---
@@ -185,6 +229,7 @@ The CDF calculates $P(T \le t) = 1 - e^{-\lambda t}$ (probability component HAS 
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 # Uniform Backoff T ~ U(10, 50) ms
 p_unif <- punif(q = 35, min = 10, max = 50, lower.tail = FALSE)
@@ -198,6 +243,7 @@ cat("P(T_exp <= 2000 h):", round(p_exp_fail, 4), "\n")
 p_exp_surv <- pexp(q = 5000, rate = 0.0001, lower.tail = FALSE)
 cat("P(T_exp > 5000 h):", round(p_exp_surv, 4), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `P(T_unif > 35 ms): 0.375`
   `P(T_exp <= 2000 h): 0.1813`

@@ -80,6 +80,7 @@ Values 2 and 4 both appear twice. This dataset is **bimodal**. Modes are **2 and
 **Problem:** Modal class is [30, 40). $L=30, w=10, f_i=20, f_{i-1}=12, f_{i+1}=10$.
 
 **Solution:**
+
 $$M_o = 30 + \left( \frac{20 - 12}{(20-12) + (20-10)} \right) \cdot 10$$
 $$M_o = 30 + \left( \frac{8}{8 + 10} \right) \cdot 10 = 30 + 4.44 = \mathbf{34.44}$$
 
@@ -100,6 +101,7 @@ $$M_o = 30 + \left( \frac{8}{8 + 10} \right) \cdot 10 = 30 + 4.44 = \mathbf{34.4
 
 **Solution:**
 For relative frequencies, the mean formula is $\bar{x} = \sum x_i \cdot h_i$.
+
 $$\bar{x} = (1 \cdot 0.2) + (2 \cdot 0.5) + (3 \cdot 0.3)$$
 $$\bar{x} = 0.2 + 1.0 + 0.9 = \mathbf{2.1}$$
 

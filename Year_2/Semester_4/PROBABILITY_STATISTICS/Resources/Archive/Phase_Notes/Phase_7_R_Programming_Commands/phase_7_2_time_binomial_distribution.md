@@ -19,6 +19,7 @@ In performance engineering, discrete event counts within time windows—such as 
 
 ### Gotcha 1: `lower.tail = FALSE` Calculates $P(X > q)$, NOT $P(X \ge q)$
 In R, `pbinom(q, size, prob, lower.tail = FALSE)` evaluates $P(X > q)$. If you need "at least $k$ failures" ($P(X \ge k)$), you must pass `q = k - 1`:
+
 $$\boxed{P(X \ge k) = \text{pbinom}(k - 1, \text{size}, \text{prob}, \text{lower.tail = FALSE})}$$
 
 ### Gotcha 2: Confusing Binomial Trials $n$ with Time Interval Length $t$
@@ -32,6 +33,7 @@ In a Binomial time-window setup, $n$ is the fixed number of discrete trials (e.g
 **Problem:** A network request has timeout probability $p = 0.05$. Out of $n = 20$ requests in a 10-second window, calculate $P(X = 2)$ timeouts.
 
 **Solution:**
+
 ```r
 # Parameters: n = 20 requests, p = 0.05 timeout probability
 n_req <- 20
@@ -49,6 +51,7 @@ cat("P(X = 2 timeouts):", round(prob_exact, 4), "\n")
 **Problem:** Calculate the probability of observing at most 1 timeout ($P(X \le 1)$) out of $n = 50$ requests in a time window where $p = 0.02$.
 
 **Solution:**
+
 ```r
 prob_le_1 <- pbinom(q = 1, size = 50, prob = 0.02)
 cat("P(X <= 1 timeout):", round(prob_le_1, 4), "\n")
@@ -60,6 +63,7 @@ cat("P(X <= 1 timeout):", round(prob_le_1, 4), "\n")
 **Problem:** Find the probability of observing at least 3 timeouts ($P(X \ge 3)$) out of $n = 100$ requests with $p = 0.01$.
 
 **Solution:**
+
 ```r
 # P(X >= 3) = P(X > 2) -> pass q = 2
 prob_ge_3 <- pbinom(q = 2, size = 100, prob = 0.01, lower.tail = FALSE)
@@ -72,6 +76,7 @@ cat("P(X >= 3 timeouts):", round(prob_ge_3, 4), "\n")
 **Problem:** Determine the 95th percentile upper bound for the number of timeout failures in $n = 500$ requests when $p = 0.03$.
 
 **Solution:**
+
 ```r
 p95_failures <- qbinom(p = 0.95, size = 500, prob = 0.03)
 cat("95th percentile failure cap:", p95_failures, "failures\n")
@@ -83,6 +88,7 @@ cat("95th percentile failure cap:", p95_failures, "failures\n")
 **Problem:** Generate and plot the complete PMF vector for $0 \le k \le 10$ timeouts out of $n = 100$ requests with $p = 0.04$.
 
 **Solution:**
+
 ```r
 k_vals <- 0:10
 pmf_vals <- dbinom(k_vals, size = 100, prob = 0.04)
@@ -98,6 +104,7 @@ print(pmf_df)
 **Problem:** Simulate timeout counts across $1{,}000$ independent 1-minute time windows ($n = 200$ requests per window, $p = 0.02$). Compute empirical mean and variance.
 
 **Solution:**
+
 ```r
 set.seed(123)
 
@@ -119,6 +126,7 @@ cat("Empirical Variance:", round(emp_var, 3), "(Theoretical:", theo_var, ")\n")
 **Problem:** An SLA allows at most 5 timeouts per 1,000 requests. If $p = 0.008$, calculate the probability that a time window violates the SLA ($P(X > 5)$).
 
 **Solution:**
+
 ```r
 prob_sla_violation <- pbinom(q = 5, size = 1000, prob = 0.008, lower.tail = FALSE)
 cat("SLA Violation Probability:", round(prob_sla_violation, 4), "\n")
@@ -130,6 +138,7 @@ cat("SLA Violation Probability:", round(prob_sla_violation, 4), "\n")
 **Problem:** Calculate the probability of getting between 2 and 5 timeouts (inclusive) out of $n = 150$ requests with $p = 0.02$.
 
 **Solution:**
+
 ```r
 # P(2 <= X <= 5) = P(X <= 5) - P(X <= 1)
 prob_range <- pbinom(5, size = 150, prob = 0.02) - pbinom(1, size = 150, prob = 0.02)
@@ -142,6 +151,7 @@ cat("P(2 <= X <= 5):", round(prob_range, 4), "\n")
 **Problem:** Compare exact `pbinom(60, size = 1000, prob = 0.05)` vs Normal approximation with continuity correction `pnorm(60.5, mean = np, sd = sqrt(npq))`.
 
 **Solution:**
+
 ```r
 n <- 1000
 p <- 0.05
@@ -161,6 +171,7 @@ cat("Normal Approx P(X <= 60):", round(prob_approx, 5), "\n")
 **Problem:** Find the maximum number of requests $n$ that can be sent in a time window such that $P(\text{at least 1 failure}) \le 0.10$ when $p = 0.001$.
 
 **Solution:**
+
 ```r
 # P(X >= 1) = 1 - (1-p)^n <= 0.10 -> (0.999)^n >= 0.90
 # n <= ln(0.90) / ln(0.999)

@@ -51,8 +51,11 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 **Solution:**
 - **Step 1: Identify degrees of freedom $df = 21 - 1 = 20$.**
 - **Step 2: Apply formula.**
+
   $$\chi^2 = \frac{(21 - 1) \times 150}{100} = \frac{20 \times 150}{100} = \frac{3000}{100} = 30.0$$
+
 - **Step 3: Final Result.**
+
   $$\chi^2 = 30.0$$
 
 ---
@@ -76,10 +79,14 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: Find critical values for $df = 24$ at $\alpha = 0.05$.**
+
   $$\chi_{0.025, 24}^2 = 39.36, \quad \chi_{0.975, 24}^2 = 12.40$$
+
 - **Step 2: Compute lower and upper variance bounds.**
+
   $$\text{Lower} = \frac{24 \times 16}{39.36} = \frac{384}{39.36} \approx 9.756\text{ ms}^2$$
   $$\text{Upper} = \frac{24 \times 16}{12.40} = \frac{384}{12.40} \approx 30.968\text{ ms}^2$$
+
 - **Step 3: Final Result.**
   $95\%$ CI for $\sigma_T^2 = [9.76\text{ ms}^2, 30.97\text{ ms}^2]$.
 
@@ -90,8 +97,10 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: Take square root of variance endpoints.**
+
   $$\text{Lower } \sigma_T = \sqrt{9.756} \approx 3.123\text{ ms}$$
   $$\text{Upper } \sigma_T = \sqrt{30.968} \approx 5.565\text{ ms}$$
+
 - **Step 2: Final Result.**
   $95\%$ CI for $\sigma_T = [3.12\text{ ms}, 5.56\text{ ms}]$.
 
@@ -102,10 +111,15 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: Place larger sample variance in numerator.**
+
   $$F = \frac{s_1^2}{s_2^2} = \frac{64}{25} = 2.56$$
+
 - **Step 2: Determine degrees of freedom.**
+
   $$df_1 = 16 - 1 = 15, \quad df_2 = 21 - 1 = 20$$
+
 - **Step 3: Final Result.**
+
   $$F = 2.56 \text{ with } df_1 = 15, df_2 = 20$$
 
 ---
@@ -129,10 +143,14 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: Recall properties of $\chi_k^2$ distribution.**
+
   $$E[\chi_k^2] = k, \quad V(\chi_k^2) = 2k$$
+
 - **Step 2: Substitute $k = 30$.**
+
   $$E[\chi_{30}^2] = 30$$
   $$V(\chi_{30}^2) = 2 \times 30 = 60 \implies SD = \sqrt{60} \approx 7.746$$
+
 - **Step 3: Final Result.**
   Mean $= 30$, Variance $= 60$.
 
@@ -143,10 +161,14 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: Apply reciprocal property formula.**
+
   $$F_{1-\alpha, df_1, df_2} = \frac{1}{F_{\alpha, df_2, df_1}}$$
+
 - **Step 2: WIP State.**
   Need $F_{0.05, 20, 10} = 2.77$.
+
   $$F_{0.95, 10, 20} = \frac{1}{2.77} \approx 0.361$$
+
 - **Step 3: Final Result.**
   $F_{0.95, 10, 20} = 0.361$.
 
@@ -157,9 +179,13 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: Ratio for $df = 9$.**
+
   $$\chi_{0.025, 9}^2 = 19.02, \quad \chi_{0.975, 9}^2 = 2.70 \implies \text{Ratio} = \frac{19.02}{2.70} \approx 7.04$$
+
 - **Step 2: Ratio for $df = 99$.**
+
   $$\chi_{0.025, 99}^2 = 128.4, \quad \chi_{0.975, 99}^2 = 73.4 \implies \text{Ratio} = \frac{128.4}{73.4} \approx 1.75$$
+
 - **Step 3: Final Result.**
   Larger sample size dramatically narrows the relative uncertainty ratio from $7.04\times$ to $1.75\times$.
 
@@ -170,6 +196,7 @@ Notice that the lower confidence bound uses the LARGER critical value $\chi_{\al
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(42)
 lat_A <- rnorm(25, mean = 100, sd = 4) # s^2 approx 16
@@ -183,6 +210,7 @@ cat("Sample Variance B:", round(var(lat_B), 3), "\n")
 cat("F-statistic:", round(f_res$statistic, 3), "\n")
 cat("F-test p-value:", round(f_res$p.value, 5), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `Sample Variance A: 17.842`
   `Sample Variance B: 3.914`

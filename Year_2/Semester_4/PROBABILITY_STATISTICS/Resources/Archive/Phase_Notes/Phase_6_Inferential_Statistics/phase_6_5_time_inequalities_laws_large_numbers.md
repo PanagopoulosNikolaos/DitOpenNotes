@@ -61,9 +61,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Apply Markov's inequality with $a = 200$.**
+
   $$P(T \ge 200) \le \frac{E[T]}{200} = \frac{50}{200}$$
+
 - **Step 2: WIP State.**
+
   $$P(T \ge 200) \le 0.25$$
+
 - **Step 3: Final Result.**
   At most $25\%$ of requests take $200\text{ ms}$ or longer.
 
@@ -74,7 +78,9 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Set $a = 5 E[T]$ in Markov's formula.**
+
   $$P(T \ge 5 E[T]) \le \frac{E[T]}{5 E[T]} = \frac{1}{5}$$
+
 - **Step 2: Final Result.**
   At most $20\%$ of requests exceed $5\times$ the mean duration.
 
@@ -85,10 +91,14 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Express interval in terms of $k\sigma_T$.**
+
   $$|75 - 120| = 45 = 3(15) = 3\sigma_T$$
   $$P(|T - 120| \ge 45) \le \frac{1}{3^2}$$
+
 - **Step 2: WIP State.**
+
   $$\frac{1}{3^2} = \frac{1}{9} \approx 0.1111$$
+
 - **Step 3: Final Result.**
   At most $11.11\%$ of execution times fall outside $[75\text{ ms}, 165\text{ ms}]$.
 
@@ -99,9 +109,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Compute Variance of sample mean $V(\bar{T}) = \frac{\sigma_T^2}{n}$.**
+
   $$V(\bar{T}) = \frac{40^2}{100} = \frac{1600}{100} = 16\text{ ms}^2$$
+
 - **Step 2: Apply Chebyshev to $\bar{T}$ with $\epsilon = 10$.**
+
   $$P(|\bar{T} - 200| \ge 10) \le \frac{V(\bar{T})}{\epsilon^2} = \frac{16}{10^2} = \frac{16}{100} = 0.16$$
+
 - **Step 3: Final Result.**
   $P(|\bar{T} - 200| \ge 10) \le 0.16 \text{ (16\%)}$.
 
@@ -112,9 +126,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Set up Chebyshev bound for $\bar{T}_n$.**
+
   $$P(|\bar{T}_n - \mu_T| \ge 5) \le \frac{\sigma_T^2}{n \epsilon^2} = \frac{400}{n (25)} = \frac{16}{n}$$
+
 - **Step 2: Set bound $\le 0.05$ and solve for $n$.**
+
   $$\frac{16}{n} \le 0.05 \implies n \ge \frac{16}{0.05} = 320$$
+
 - **Step 3: Final Result.**
   At least $n = 320$ samples are required.
 
@@ -125,9 +143,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Express $160$ in standard deviations.**
+
   $$k = \frac{160 - 100}{20} = \frac{60}{20} = 3$$
+
 - **Step 2: Apply Cantelli's formula.**
+
   $$P(T - 100 \ge 60) \le \frac{1}{1 + 3^2} = \frac{1}{1 + 9} = \frac{1}{10} = 0.10$$
+
 - **Step 3: Final Result.**
   $P(T \ge 160\text{ ms}) \le 0.10 \text{ (10\%)}$. (Sharper than standard Chebyshev two-sided bound $1/9 = 11.11\%$).
 
@@ -138,9 +160,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Part (a) Markov Bound.**
+
   $$P(T \ge 150) \le \frac{50}{150} = \frac{1}{3} \approx 0.3333$$
+
 - **Step 2: Part (b) Exact Exponential Probability.**
+
   $$P(T \ge 150) = e^{-\lambda t} = e^{-0.02 \times 150} = e^{-3} \approx 0.0498$$
+
 - **Step 3: Final Result.**
   Markov bound $= 33.33\%$, Exact $= 4.98\%$. Markov bound is valid but conservative.
 
@@ -151,9 +177,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Chebyshev Bound ($k = 40/20 = 2$).**
+
   $$P(|T - 100| \ge 40) \le \frac{1}{2^2} = 0.25 \text{ (25\%)}$$
+
 - **Step 2: Exact Normal Probability.**
+
   $$z = 2.0 \implies P(|Z| \ge 2.0) = 2(1 - \Phi(2.0)) = 2(1 - 0.9772) = 0.0456 \text{ (4.56\%)}$$
+
 - **Step 3: Final Result.**
   Chebyshev bound $= 25\%$, Exact Normal $= 4.56\%$.
 
@@ -164,9 +194,13 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: Write Chebyshev's inequality for $\bar{T}_n$.**
+
   $$P(|\bar{T}_n - \mu_T| \ge \epsilon) \le \frac{V(\bar{T}_n)}{\epsilon^2} = \frac{\sigma_T^2}{n \epsilon^2}$$
+
 - **Step 2: Take limit as $n \to \infty$.**
+
   $$\lim_{n \to \infty} \frac{\sigma_T^2}{n \epsilon^2} = 0$$
+
 - **Step 3: Final Result.**
   By Squeeze Theorem, $P(|\bar{T}_n - \mu_T| \ge \epsilon) \to 0$, proving WLLN.
 
@@ -177,6 +211,7 @@ Chebyshev bounds are non-parametric and hold for *any* distribution, making them
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(42)
 N <- 10000
@@ -192,6 +227,7 @@ cat("Sample mean at n = 100:", round(cum_means[100], 3), "\n")
 cat("Sample mean at n = 1000:", round(cum_means[1000], 3), "\n")
 cat("Sample mean at n = 10000:", round(cum_means[10000], 3), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `Sample mean at n = 10: 11.412`
   `Sample mean at n = 100: 9.874`

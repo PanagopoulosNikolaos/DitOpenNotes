@@ -29,6 +29,7 @@ $$\chi^2_\nu = \sum_{i=1}^{\nu} Z_i^2, \quad \text{where } Z_i \sim N(0, 1) \tex
 *   **Mean:** $E[\chi^2_\nu] = \nu$
 *   **Variance:** $Var(\chi^2_\nu) = 2\nu$
 *   **Additivity:** If $U \sim \chi^2_{\nu_1}$ and $V \sim \chi^2_{\nu_2}$ are independent, then:
+
     $$U + V \sim \chi^2_{\nu_1 + \nu_2}$$
 
 ---
@@ -64,6 +65,7 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
 ### Properties
 *   **Domain:** $x > 0$
 *   **Reciprocal Property:** If $F \sim F_{d_1, d_2}$, then:
+
     $$\frac{1}{F} \sim F_{d_2, d_1}$$
 
 ---
@@ -77,12 +79,18 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
 - **Step 1: Set up the Chi-square transformation.**
   We know that $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.
   Substitute $n = 10$ and $\sigma^2 = 4$:
+
   $$\frac{9 S^2}{4} \sim \chi^2_9$$
+
 - **Step 2: WIP State.**
   We want to find $P(S^2 < 5.25)$:
+
   $$P(S^2 < 5.25) = P\left(\frac{9 S^2}{4} < \frac{9 \cdot 5.25}{4}\right) = P\left(\chi^2_9 < \frac{47.25}{4}\right)$$
+
   Compute the fraction:
+
   $$\frac{47.25}{4} = ?$$
+
 - **Step 3: Final Calculation.**
   - $\frac{47.25}{4} = 11.8125 \approx 11.81$.
   - $P(S^2 < 5.25) \approx P(\chi^2_9 < 11.81) = 0.77$.
@@ -98,13 +106,21 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
   So, $S^2 = \frac{\sigma^2}{n-1} Y$.
 - **Step 2: WIP State.**
   Compute the mean:
+
   $$E[S^2] = E\left[ \frac{\sigma^2}{n-1} Y \right] = \frac{\sigma^2}{n-1} E[Y]$$
+
   Since $Y \sim \chi^2_{n-1}$, $E[Y] = n-1 = 24$.
+
   $$E[S^2] = \frac{8}{24} \cdot 24 = 8$$
+
   Compute the variance:
+
   $$Var(S^2) = Var\left( \frac{\sigma^2}{n-1} Y \right) = \left( \frac{\sigma^2}{n-1} \right)^2 Var(Y)$$
+
   Since $Y \sim \chi^2_{n-1}$, $Var(Y) = 2(n-1) = 48$.
+
   $$Var(S^2) = \left(\frac{8}{24}\right)^2 \cdot 48 = \left(\frac{1}{3}\right)^2 \cdot 48 = \frac{48}{?}$$
+
 - **Step 3: Final Calculation.**
   - Denominator $= 9$.
   - $Var(S^2) = \frac{48}{9} = \frac{16}{3} \approx 5.3333$.
@@ -118,7 +134,9 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
 **Solution:**
 - **Step 1: Identify the distribution of the sum.**
   By the additivity property of independent Chi-square variables:
+
   $$W = U + V \sim \chi^2_{10 + 15} \implies W \sim \chi^2_{25}$$
+
 - **Step 2: WIP State.**
   For a Chi-square variable with $\nu = 25$ degrees of freedom:
   - $E[W] = \nu = 25$.
@@ -134,12 +152,15 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
 **Solution:**
 - **Step 1: Match the t-distribution definition.**
   The definition of a t-variable is:
+
   $$T = \frac{Z}{\sqrt{W / \nu}}$$
+
 - **Step 2: WIP State.**
   Looking at $T = \frac{Z}{\sqrt{U}}$, the Chi-square variable $U$ (which has $\nu = 9$) is not divided by its degrees of freedom.
   Therefore, $T$ does **not** follow a t-distribution.
 - **Step 3: Final Calculation.**
   To correct it, we must divide $U$ by 9 under the square root:
+
   $$T_{correct} = \frac{Z}{\sqrt{U / 9}} \sim t_9.$$
 
 ---
@@ -152,16 +173,24 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
   If $F \sim F_{5, 8}$, then $\frac{1}{F} \sim F_{8, 5}$.
 - **Step 2: WIP State.**
   We write the probability statement:
+
   $$P(F > c) = 0.05 \implies P\left(\frac{1}{F} < \frac{1}{c}\right) = 0.05$$
+
   Since $\frac{1}{F} \sim F_{8, 5}$, this is equivalent to:
+
   $$P\left(Y < \frac{1}{c}\right) = 0.05 \implies P\left(Y \ge \frac{1}{c}\right) = 0.95$$
+
   Wait, the problem states $P(Y \le 4.82) = 0.95 \implies P(Y > 4.82) = 0.05$.
   Let's reformulate:
+
   $$P(F > c) = 0.05 \implies P\left(\frac{1}{F} < \frac{1}{c}\right) = 0.05$$
+
   This means the left-tail probability of $Y = 1/F$ is 0.05.
   We know that for $Y \sim F_{8, 5}$, $P(Y > 4.82) = 0.05 \implies P(Y \le 4.82) = 0.95$.
   By reciprocal properties of critical values:
+
   $$c = F_{0.05}(5, 8) = \frac{1}{F_{0.95}(8, 5)} = \frac{1}{?}$$
+
 - **Step 3: Final Calculation.**
   - $F_{0.95}(8, 5) = 4.82$.
   - $c = \frac{1}{4.82} \approx 0.2075$.
@@ -177,9 +206,13 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
   - $\sigma^2 = 2\nu = 200 \implies \sigma = \sqrt{200} \approx 14.14$.
 - **Step 2: WIP State.**
   Standardize the variable:
+
   $$P(X \le 120) = P\left(\frac{X - 100}{14.14} \le \frac{120 - 100}{14.14}\right) \approx P\left(Z \le \frac{20}{14.14}\right)$$
+
   Compute the fraction:
+
   $$\frac{20}{14.14} = ?$$
+
 - **Step 3: Final Calculation.**
   - $\frac{20}{14.14} \approx 1.414$ (which is exactly $\sqrt{2}$).
   - $P(Z \le 1.41) = \Phi(1.41) \approx 0.9207$.
@@ -191,12 +224,18 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
 
 **Solution:**
 - **Step 1: Write $F$ in terms of $U$ and $V$.**
+
   $$F = \frac{U / d_1}{V / d_2} = \frac{d_2}{d_1} \cdot U \cdot \frac{1}{V}$$
+
 - **Step 2: WIP State.**
   Since $U \sim \chi^2_{d_1}$ and $V \sim \chi^2_{d_2}$ are independent:
+
   $$E[F] = \frac{d_2}{d_1} \cdot E[U] \cdot E\left[\frac{1}{V}\right]$$
+
   We know $E[U] = d_1$ and $E\left[\frac{1}{V}\right] = \frac{1}{d_2 - 2}$.
+
   $$E[F] = \frac{d_2}{d_1} \cdot d_1 \cdot \frac{1}{?}$$
+
 - **Step 3: Final Calculation.**
   - Denominator $= d_2 - 2$.
   - $E[F] = \frac{d_2}{d_2 - 2}$.
@@ -213,9 +252,13 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
   - $U = \frac{(n_1 - 1)S_1^2}{\sigma^2} \sim \chi^2_{n_1 - 1} \implies U \sim \chi^2_5$
   - $V = \frac{(n_2 - 1)S_2^2}{\sigma^2} \sim \chi^2_{n_2 - 1} \implies V \sim \chi^2_{10}$
   By the definition of the F-distribution:
+
   $$\frac{U / 5}{V / 10} \sim F_{5, 10}$$
+
   Substitute the expressions for $U$ and $V$:
+
   $$\frac{\frac{(n_1 - 1)S_1^2}{\sigma^2} \cdot \frac{1}{n_1 - 1}}{\frac{(n_2 - 1)S_2^2}{\sigma^2} \cdot \frac{1}{n_2 - 1}} = \frac{\frac{S_1^2}{\sigma^2}}{\frac{S_2^2}{\sigma^2}} = ?$$
+
 - **Step 3: Final Calculation.**
   - The ratio simplifies to $\frac{S_1^2}{S_2^2}$.
   - Thus, $\frac{S_1^2}{S_2^2} \sim F_{5, 10}$.
@@ -228,11 +271,18 @@ follows the F-distribution with $d_1$ (numerator) and $d_2$ (denominator) degree
 **Solution:**
 - **Step 1: Use symmetry of the t-distribution.**
   Since the t-distribution is symmetric about 0:
+
   $$P(T < -2.131) = P(T > 2.131) = 0.025$$
+
 - **Step 2: WIP State.**
   The total area under the PDF is 1. The two tails combined contain:
+
   $$P(T \le -2.131) + P(T \ge 2.131) = 0.025 + 0.025 = 0.05$$
+
   The area in the middle is the complement:
+
   $$P(-2.131 < T < 2.131) = 1 - 0.05 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(-2.131 < T < 2.131) = 0.95.$$

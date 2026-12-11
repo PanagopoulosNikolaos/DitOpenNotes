@@ -17,4 +17,3 @@
 - [R Project for Statistical Computing](https://www.r-project.org/) — Η επίσημη πύλη της γλώσσας R και του δικτύου πακέτων CRAN.
 - [Seeing Theory (Brown University)](https://seeing-theory.brown.edu/) — Διαδραστική οπτικοποίηση εννοιών θεωρίας πιθανοτήτων και στατιστικής.
 - [Khan Academy Statistics & Probability](https://www.khanacademy.org/math/statistics-probability) — Επεξηγηματικά βίντεο και ασκήσεις αυτοαξιολόγησης.
-

@@ -49,7 +49,9 @@ If the first ball drawn is Blue ($B_1$ occurs), we must update the contents of t
 
 **Step 4: Final Calculation.**
 Since we drew a Blue ball, the number of Red balls remains 6.
+
 $$P(R_2|B_1) = \frac{\text{Red balls remaining}}{\text{Total balls remaining}} = \frac{6}{9} = \frac{2}{3}$$
+
 $P(R_2|B_1) \approx 0.6667$.
 
 ---
@@ -75,9 +77,11 @@ Find the probability that a student prefers the Library, given they are Female.
 
 **Step 3: WIP State.**
 We are calculating $P(L|F)$.
+
 $$P(L|F) = \frac{n(L \cap F)}{n(F)} = \frac{25}{?}$$
 
 **Step 4: Final Calculation.**
+
 $$P(L|F) = \frac{25}{50} = 0.5$$
 
 ---
@@ -101,6 +105,7 @@ Outcome: $(5, 3)$.
 
 **Step 4: Final Calculation.**
 There is only 1 favorable outcome in the reduced sample space of 6.
+
 $$P(S_8|D_5) = \frac{1}{6} \approx 0.1667$$
 
 ---
@@ -117,9 +122,11 @@ A card is drawn from a standard deck of 52 cards. What is the probability it is 
 *   $n(A \cap S) = 1$ (The Ace of Spades)
 
 **Step 3: WIP State.**
+
 $$P(A|S) = \frac{P(A \cap S)}{P(S)} = \frac{1/52}{?/52}$$
 
 **Step 4: Final Calculation.**
+
 $$P(A|S) = \frac{1}{13} \approx 0.0769$$
 
 ---
@@ -141,6 +148,7 @@ The favorable outcome is $\{GG\}$.
 $n(GG \cap E) = 1$.
 
 **Step 4: Final Calculation.**
+
 $$P(GG|E) = \frac{1}{3} \approx 0.3333$$
 
 ---
@@ -154,12 +162,15 @@ The probability that it rains is 0.3. The probability of heavy traffic is 0.4. T
 *   $P(R \cap T) = 0.2$.
 
 **Step 2: Apply the formula.**
+
 $$P(T|R) = \frac{P(T \cap R)}{P(R)}$$
 
 **Step 3: WIP State.**
+
 $$P(T|R) = \frac{0.2}{?}$$
 
 **Step 4: Final Calculation.**
+
 $$P(T|R) = \frac{0.2}{0.3} = \frac{2}{3} \approx 0.6667$$
 
 ---
@@ -173,12 +184,15 @@ In a class, 70% of students passed Math, and 60% passed Physics. 50% passed both
 *   $P(M \cap Ph) = 0.50$.
 
 **Step 2: Apply formula.**
+
 $$P(Ph|M) = \frac{P(Ph \cap M)}{P(M)}$$
 
 **Step 3: WIP State.**
+
 $$P(Ph|M) = \frac{0.50}{0.70} = ?$$
 
 **Step 4: Final Calculation.**
+
 $$P(Ph|M) = \frac{5}{7} \approx 0.7143$$
 
 ---
@@ -198,6 +212,7 @@ The question asks for the probability that a product is defective *given* it cam
 The value is directly provided in the problem description as the "defect rate of Line A".
 
 **Step 4: Final Calculation.**
+
 $$P(D|A) = 0.05$$
 
 *Note: This example illustrates that in many word problems, the conditional probability is the "starting point" or "rate" provided for a specific subgroup.*

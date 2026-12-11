@@ -10,6 +10,7 @@ Two events $A$ and $B$ are **independent** if the knowledge that $B$ has occurre
 ### Mathematical Condition
 The most common way to test for independence is the **Product Rule**:
 Two events $A$ and $B$ are independent if and only if:
+
 $$P(A \cap B) = P(A) \cdot P(B)$$
 
 Alternatively, using conditional probability, $A$ and $B$ are independent if:
@@ -39,9 +40,11 @@ The outcome of the first flip does not affect the second. They are independent.
 
 **Step 3: WIP State.**
 Apply the product rule:
+
 $$P(H_1 \cap H_2) = P(H_1) \cdot P(H_2) = 0.5 \cdot ?$$
 
 **Step 4: Final Calculation.**
+
 $$P(H_1 \cap H_2) = 0.5 \cdot 0.5 = 0.25$$
 
 ---
@@ -57,9 +60,11 @@ You draw a card from a 52-card deck, look at it, put it back, shuffle, and draw 
 Because of "replacement", the state of the deck is the same for both draws. The events are independent.
 
 **Step 3: WIP State.**
+
 $$P(H_1 \cap H_2) = 0.25 \cdot ?$$
 
 **Step 4: Final Calculation.**
+
 $$P(H_1 \cap H_2) = 0.0625$$
 
 ---
@@ -75,9 +80,11 @@ Two archers, Alice and Bob, shoot at a target. Alice hits the target with probab
 Usually, in such problems, the performance of one person is independent of the other.
 
 **Step 3: WIP State.**
+
 $$P(A \cap B) = P(A) \cdot P(B) = 0.7 \cdot 0.4 = ?$$
 
 **Step 4: Final Calculation.**
+
 $$P(A \cap B) = 0.28$$
 
 ---

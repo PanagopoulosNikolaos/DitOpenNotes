@@ -42,6 +42,7 @@ When working with timestamps, `difftime()` objects have units (seconds, minutes,
 **Problem:** Given a numeric vector of 10 microservice response times in milliseconds, compute the sample mean, median, standard deviation, and variance in R.
 
 **Solution:**
+
 ```r
 # Input latency metrics in milliseconds
 latencies <- c(120, 145, 110, 160, 130, 210, 125, 135, 140, 150)
@@ -64,6 +65,7 @@ cat("Variance:", round(var_lat, 2), "ms^2\n")
 **Problem:** Calculate the 50th, 90th, 95th, and 99th percentile SLA bounds for a sample of 20 log durations.
 
 **Solution:**
+
 ```r
 # Sample log durations in seconds
 durations <- c(1.2, 1.5, 1.1, 1.8, 1.3, 2.5, 1.4, 1.6, 1.7, 1.2,
@@ -80,6 +82,7 @@ print(sla_quantiles)
 **Problem:** Compute $Q_1$, $Q_3$, and $IQR$ for ping delays and identify the upper fence for outlier detection ($Q_3 + 1.5 \times IQR$).
 
 **Solution:**
+
 ```r
 pings <- c(35, 38, 42, 40, 37, 39, 41, 36, 45, 85, 38, 40)
 
@@ -101,6 +104,7 @@ cat("Outlier Upper Fence:", upper_fence, "ms\n")
 **Problem:** Compare the standard mean vs the $5\%$ trimmed mean (`trim = 0.05`) for latency data containing extreme spikes.
 
 **Solution:**
+
 ```r
 raw_latencies <- c(100, 102, 98, 105, 101, 99, 103, 1500) # 1500 is a spike
 
@@ -117,6 +121,7 @@ cat("Trimmed Mean:", trimmed_mean, "ms\n")
 **Problem:** Compute elapsed time between start and end timestamps in seconds and compute mean duration.
 
 **Solution:**
+
 ```r
 start_times <- as.POSIXct(c("2026-08-02 10:00:00", "2026-08-02 10:05:00", "2026-08-02 10:10:00"))
 end_times   <- as.POSIXct(c("2026-08-02 10:00:15", "2026-08-02 10:05:42", "2026-08-02 10:11:05"))
@@ -134,6 +139,7 @@ cat("Mean Duration (s):", mean(durations_sec), "\n")
 **Problem:** Write an R snippet to compute population variance $\sigma_T^2$ (dividing by $n$) from sample variance `var()`.
 
 **Solution:**
+
 ```r
 latencies <- c(50, 55, 60, 45, 50)
 n <- length(latencies)
@@ -151,6 +157,7 @@ cat("Population Variance (n):", pop_var, "\n")
 **Problem:** Compute standardized z-scores $Z = (T - \bar{T}) / s_T$ for a vector of request durations.
 
 **Solution:**
+
 ```r
 durations <- c(10, 12, 11, 15, 20, 9, 13)
 
@@ -169,6 +176,7 @@ print(data.frame(Duration = durations, Z_Score = round(z_scores, 3)))
 **Problem:** Compute mean and standard deviation for a latency vector containing `NA` values.
 
 **Solution:**
+
 ```r
 log_times <- c(120, NA, 135, 110, NA, 140, 125)
 
@@ -185,6 +193,7 @@ cat("Clean SD:", round(sd_clean, 2), "ms\n")
 **Problem:** Compute mean and $p_{95}$ latency grouped by server region using base R `aggregate()`.
 
 **Solution:**
+
 ```r
 df <- data.frame(
   region = c("US", "US", "US", "EU", "EU", "EU"),
@@ -205,6 +214,7 @@ print(p95_by_reg)
 **Problem:** Compute the Coefficient of Variation ($CV$) to compare latency relative volatility between System A and System B.
 
 **Solution:**
+
 ```r
 sys_A <- c(100, 105, 95, 102, 98)  # Mean = 100
 sys_B <- c(10, 15, 5, 12, 8)       # Mean = 10

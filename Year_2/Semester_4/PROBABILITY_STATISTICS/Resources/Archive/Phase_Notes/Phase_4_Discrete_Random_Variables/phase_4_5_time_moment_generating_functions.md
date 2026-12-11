@@ -27,10 +27,12 @@ Specifically:
 
 1. **Linear Transformation of Time Units:**
    If duration $Y = aT + b$ (where $a$ is a unit scaling factor and $b$ is fixed overhead):
+
    $$\boxed{M_{aT+b}(t) = e^{bt} \cdot M_T(at)}$$
 
 2. **Sum of Independent Stage Durations:**
    If total system execution time is the sum of $k$ independent sequential stage durations $T_{\text{total}} = T_1 + T_2 + \dots + T_k$:
+
    $$\boxed{M_{T_{\text{total}}}(t) = M_{T_1}(t) \cdot M_{T_2}(t) \cdots M_{T_k}(t)}$$
 
 3. **Uniqueness Theorem:**
@@ -71,12 +73,17 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Compute first derivative $M'_T(t)$.**
+
   $$M_T(t) = (1 - 2t)^{-1}$$
   $$M'_T(t) = -1(1 - 2t)^{-2} (-2) = 2(1 - 2t)^{-2}$$
+
 - **Step 2: WIP State for mean.**
   Evaluate at $t=0$:
+
   $$E[T] = M'_T(0) = 2(1 - 0)^{-2} = 2\text{ seconds}$$
+
 - **Step 3: Compute second derivative and variance.**
+
   $$M''_T(t) = 2(-2)(1 - 2t)^{-3}(-2) = 8(1 - 2t)^{-3}$$
   $$E[T^2] = M''_T(0) = 8(1)^{-3} = 8$$
   $$V(T) = E[T^2] - (E[T])^2 = 8 - 2^2 = 8 - 4 = 4\text{ sec}^2$$
@@ -88,10 +95,15 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Write definition sum.**
+
   $$M_T(t) = E\left[e^{tT}\right] = e^{t(0)} \cdot P(T=0) + e^{t(1)} \cdot P(T=1)$$
+
 - **Step 2: WIP State.**
+
   $$M_T(t) = 1 \cdot q + e^t \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$M_T(t) = q + p e^t$$
 
 ---
@@ -101,11 +113,17 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Use MGF product rule.**
+
   $$M_W(t) = M_X(t) \cdot M_Y(t) = e^{\lambda_1 (e^t - 1)} \cdot e^{\lambda_2 (e^t - 1)}$$
+
 - **Step 2: WIP State.**
+
   $$M_W(t) = e^{\lambda_1(e^t - 1) + \lambda_2(e^t - 1)} = e^{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$M_W(t) = e^{(\lambda_1 + \lambda_2)(e^t - 1)}$$
+
   By uniqueness, $W \sim Po(\lambda_1 + \lambda_2)$.
 
 ---
@@ -116,11 +134,17 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 **Solution:**
 - **Step 1: Apply $M_Y(t) = e^{-5t} M_T(3t)$.**
   Substitute $3t$ into $M_T(\cdot)$:
+
   $$M_T(3t) = e^{2(3t) + 8(3t)^2} = e^{6t + 8(9t^2)} = e^{6t + 72t^2}$$
+
 - **Step 2: WIP State.**
+
   $$M_Y(t) = e^{-5t} \cdot e^{6t + 72t^2} = e^{-5t + 6t + 72t^2} = e^{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$M_Y(t) = e^{t + 72t^2}$$
+
   *(This identifies $Y \sim N(\mu = 1, \sigma^2 = 144)$).*
 
 ---
@@ -130,12 +154,19 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Write MGF.**
+
   $$M_T(t) = 0.4 e^{10t} + 0.6 e^{20t}$$
+
 - **Step 2: WIP State for derivative.**
+
   $$M'_T(t) = 0.4(10)e^{10t} + 0.6(20)e^{20t} = 4e^{10t} + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$M'_T(t) = 4e^{10t} + 12e^{20t}$$
+
   Evaluate at $t=0$:
+
   $$E[T] = M'_T(0) = 4(1) + 12(1) = 16\text{ ms}$$
 
 ---
@@ -145,11 +176,17 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Multiply MGFs.**
+
   $$M_{X+Y}(t) = (q + p e^t)^n \cdot (q + p e^t)^m$$
+
 - **Step 2: WIP State.**
+
   $$M_{X+Y}(t) = (q + p e^t)^{n + ?}$$
+
 - **Step 3: Final Calculation.**
+
   $$M_{X+Y}(t) = (q + p e^t)^{n + m}$$
+
   By uniqueness, $X + Y \sim B(n + m, p)$.
 
 ---
@@ -159,10 +196,15 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Set up integral.**
+
   $$M_T(t) = \int_{0}^{\infty} e^{t\tau} \lambda e^{-\lambda \tau} d\tau = \lambda \int_{0}^{\infty} e^{(t - \lambda)\tau} d\tau$$
+
 - **Step 2: WIP State (for $t < \lambda$).**
+
   $$\int_{0}^{\infty} e^{(t - \lambda)\tau} d\tau = \left[ \frac{e^{(t - \lambda)\tau}}{t - \lambda} \right]_{0}^{\infty} = 0 - \frac{1}{t - \lambda}$$
+
 - **Step 3: Final Calculation.**
+
   $$M_T(t) = \lambda \left( \frac{-1}{t - \lambda} \right) = \frac{\lambda}{\lambda - t} \quad (\text{for } t < \lambda)$$
 
 ---
@@ -173,11 +215,16 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 **Solution:**
 - **Step 1: Taylor series for $e^u = \sum \frac{u^k}{k!}$.**
   Substitute $u = t^2 / 2$:
+
   $$M_T(t) = 1 + \left(\frac{t^2}{2}\right) + \frac{(t^2/2)^2}{2!} + \dots = 1 + \frac{t^2}{2} + \frac{t^4}{8} + \dots$$
+
 - **Step 2: WIP State.**
   Match coefficient with general definition $M_T(t) = \sum \frac{E[T^k]}{k!} t^k$:
+
   $$\frac{E[T^4]}{4!} = \frac{1}{8}$$
+
 - **Step 3: Final Calculation.**
+
   $$E[T^4] = \frac{4!}{8} = \frac{24}{8} = 3$$
 
 ---
@@ -187,12 +234,18 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Relate $\phi_D(t)$ to $\phi_{-D}(t)$.**
+
   $$\phi_{-D}(t) = E\left[e^{it(-D)}\right] = \phi_D(-t)$$
+
 - **Step 2: WIP State.**
   Symmetry implies $\phi_D(t) = \phi_D(-t)$. Also, complex conjugation gives:
+
   $$\overline{\phi_D(t)} = \overline{E[\cos(tD) + i\sin(tD)]} = E[\cos(tD)] - i E[\sin(tD)] = \phi_D(-t)$$
+
 - **Step 3: Final Calculation.**
+
   $$\overline{\phi_D(t)} = \phi_D(t)$$
+
   A complex quantity equal to its conjugate must be purely real (so $E[\sin(tD)] = 0$).
 
 ---
@@ -202,10 +255,16 @@ The product rule $M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t)$ holds **only i
 
 **Solution:**
 - **Step 1: Multiply MGFs.**
+
   $$M_{T_1 + T_2}(t) = M_{T_1}(t) \cdot M_{T_2}(t) = \left(\frac{\lambda}{\lambda - t}\right) \cdot \left(\frac{\lambda}{\lambda - t}\right) = \lambda^2 (\lambda - t)^{-2}$$
+
 - **Step 2: WIP State for derivative.**
+
   $$M'_{T_1 + T_2}(t) = \lambda^2 (-2)(\lambda - t)^{-3}(-1) = 2\lambda^2 (\lambda - t)^{-3}$$
+
 - **Step 3: Final Calculation.**
   Evaluate at $t=0$:
+
   $$E[T_1 + T_2] = M'_{T_1 + T_2}(0) = 2\lambda^2 (\lambda)^{-3} = \frac{2}{\lambda}$$
+
   *(Matches $E[T_1] + E[T_2] = \frac{1}{\lambda} + \frac{1}{\lambda} = \frac{2}{\lambda}$).*

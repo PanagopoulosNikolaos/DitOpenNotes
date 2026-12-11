@@ -88,15 +88,19 @@ When a Venn Diagram is given with numerical values already filled in, the values
 **Solution:**
 
 **Step 1:** Find the overlap region first.
+
 $$|M \cap P| = 15$$
 
 **Step 2:** Find "only Mathematics":
+
 $$|M \cap P'| = |M| - |M \cap P| = 30 - 15 = 15$$
 
 **Step 3:** Find "only Physics":
+
 $$|M' \cap P| = |P| - |M \cap P| = 25 - 15 = 10$$
 
 **Step 4:** Find "neither":
+
 $$|M' \cap P'| = 50 - 15 - 15 - 10 = 10$$
 
 **Filled Diagram regions:** Only M = 15, Both = 15, Only P = 10, Neither = 10. Total = 50. Verified.

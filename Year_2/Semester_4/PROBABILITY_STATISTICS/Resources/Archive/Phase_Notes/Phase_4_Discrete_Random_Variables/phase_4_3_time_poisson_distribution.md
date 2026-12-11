@@ -63,9 +63,12 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 **Solution:**
 - **Step 1: Identify $\lambda_t$.** Here $t = 1\text{ hour}$, so $\lambda_1 = 4$.
 - **Step 2: WIP State.**
+
   $$P(X=3) = \frac{4^3 \cdot e^{-4}}{3!} = \frac{64 \cdot e^{-4}}{6}$$
   $$e^{-4} \approx 0.0183156$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=3) = \frac{64 \cdot 0.0183156}{6} = \frac{1.1722}{6} \approx 0.1954 \text{ (19.54\%)}$$
 
 ---
@@ -75,10 +78,15 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 
 **Solution:**
 - **Step 1: Scale rate to 3 days.**
+
   $$\lambda_{\text{3days}} = 0.5 \times 3 = 1.5$$
+
 - **Step 2: WIP State.**
+
   $$P(X=0) = \frac{(1.5)^0 \cdot e^{-1.5}}{0!} = \frac{1 \cdot e^{-1.5}}{1} = e^{-1.5}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=0) = e^{-1.5} \approx 0.2231 \text{ (22.31\%)}$$
 
 ---
@@ -88,11 +96,16 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 
 **Solution:**
 - **Step 1: Set up complement formula.**
+
   $$P(X \ge 1) = 1 - P(X=0) = 1 - e^{-\lambda_t}$$
+
 - **Step 2: WIP State.**
   $\lambda_1 = 2$, so $P(X=0) = e^{-2} \approx 0.135335$.
+
   $$P(X \ge 1) = 1 - 0.135335 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X \ge 1) = 0.8647 \text{ (86.47\%)}$$
 
 ---
@@ -102,11 +115,16 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 
 **Solution:**
 - **Step 1: Scale rate to 30 minutes ($t = 0.5\text{ hours}$).**
+
   $$\lambda_{30\min} = 6 \times 0.5 = 3$$
+
 - **Step 2: WIP State.**
+
   $$P(X=2) = \frac{3^2 \cdot e^{-3}}{2!} = \frac{9 \cdot e^{-3}}{2}$$
   $$e^{-3} \approx 0.049787$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=2) = \frac{9 \cdot 0.049787}{2} = \frac{0.44808}{2} = 0.2240 \text{ (22.40\%)}$$
 
 ---
@@ -117,11 +135,16 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 **Solution:**
 - **Step 1: Convert rate to milliseconds.**
   $5\text{ ms} = 0.005\text{ seconds}$.
+
   $$\lambda_{5\text{ms}} = 2000 \times 0.005 = 10$$
+
 - **Step 2: WIP State.**
+
   $$P(X=10) = \frac{10^{10} \cdot e^{-10}}{10!}$$
   $$10! = 3,628,800, \quad e^{-10} \approx 0.0000453999$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=10) = \frac{10,000,000,000 \cdot 0.0000453999}{3,628,800} = \frac{453,999}{3,628,800} \approx 0.1251 \text{ (12.51\%)}$$
 
 ---
@@ -131,12 +154,17 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 
 **Solution:**
 - **Step 1: $P(X < 3) = P(X=0) + P(X=1) + P(X=2)$.**
+
   $$P(X=0) = e^{-3} \approx 0.049787$$
   $$P(X=1) = 3e^{-3} \approx 0.149361$$
   $$P(X=2) = \frac{9}{2}e^{-3} \approx 0.224042$$
+
 - **Step 2: WIP State.**
+
   $$P(X < 3) = 0.049787 + 0.149361 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X < 3) = 0.049787 + 0.149361 + 0.224042 = 0.4232 \text{ (42.32\%)}$$
 
 ---
@@ -147,10 +175,15 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 **Solution:**
 - **Step 1: Validate conditions & scale rate.**
   $n = 200 \ge 20$ and $p = 0.02 \le 0.05$.
+
   $$\lambda = n \cdot p = 200 \times 0.02 = 4$$
+
 - **Step 2: WIP State.**
+
   $$P(X=3) \approx \frac{4^3 \cdot e^{-4}}{3!} = \frac{64 \cdot e^{-4}}{6}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=3) \approx 0.1954$$
 
 ---
@@ -160,11 +193,16 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 
 **Solution:**
 - **Step 1: Use Poisson variance property $V(X_{4\text{h}}) = \lambda_{4\text{h}}$.**
+
   $$\lambda_{4\text{h}} = 6.25 \implies \lambda_{\text{hourly}} = \frac{6.25}{4} = 1.5625\text{ crashes/hour}$$
+
 - **Step 2: WIP State.**
   For a 1-hour window, $\lambda_1 = 1.5625$.
+
   $$P(X=0) = e^{-1.5625} = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=0) = e^{-1.5625} \approx 0.2096 \text{ (20.96\%)}$$
 
 ---
@@ -176,6 +214,7 @@ Due to **independent increments**, observing 10 events in the first 5 minutes pr
 - **The Error:** A student calculates $2 \times 3 - 5 = 1$. This is wrong! Past observed counts do not subtract from future rates.
 - **Correct Logic:** By independent increments, the future 3-hour window is completely independent of past observations.
 - **Final Calculation:**
+
   $$\lambda_{\text{next 3h}} = 2 \times 3 = 6\text{ expected errors}$$
 
 ---

@@ -38,6 +38,7 @@ A biased coin has a 60% chance of landing on Heads. If you flip it 10 times, wha
 *   $p = 0.60$ (Probability of success)
 
 **Step 2: Use `dbinom`**
+
 ```R
 ans <- dbinom(x = 7, size = 10, prob = 0.6)
 # Result: 0.2149908
@@ -50,6 +51,7 @@ Using the same coin ($n=10, p=0.6$), what is the probability of getting 4 or few
 We want $P(X \le 4)$.
 
 **Step 2: Use `pbinom`**
+
 ```R
 ans <- pbinom(q = 4, size = 10, prob = 0.6)
 # Result: 0.1662386
@@ -63,6 +65,7 @@ We want $P(12 \le X \le 16)$.
 Mathematically, this is $P(X \le 16) - P(X \le 11)$. *(Notice we subtract $P(X \le 11)$, not 12, so we don't accidentally remove 12 from the interval).*
 
 **Step 2: Use `pbinom` difference**
+
 ```R
 upper_bound <- pbinom(16, size = 20, prob = 0.8)
 lower_bound <- pbinom(11, size = 20, prob = 0.8)
@@ -75,16 +78,19 @@ Solve Example 3 using `dbinom` and `sum`.
 
 **Step 1: Generate a vector of target successes**
 We want exactly 12, 13, 14, 15, and 16 successes.
+
 ```R
 targets <- 12:16
 ```
 
 **Step 2: Calculate all exact probabilities and sum them**
+
 ```R
 probs <- dbinom(targets, size = 20, prob = 0.8)
 ans <- sum(probs)
 # Result: 0.5785692
 ```
+
 *(This is often easier to read and less prone to the "off-by-one" error seen in cumulative subtraction).*
 
 ### Example 5: Generating Random Binomial Variables
@@ -94,9 +100,11 @@ Simulate flipping a fair coin 5 times, and record the number of heads. Repeat th
 *   `n = 100` (Number of experiments)
 *   `size = 5` (Trials per experiment)
 *   `prob = 0.5`
+
 ```R
 simulations <- rbinom(n = 100, size = 5, prob = 0.5)
 ```
+
 *(This will output a vector of 100 numbers, where each number is between 0 and 5, representing the number of heads in that specific experiment).*
 
 ---
@@ -109,18 +117,21 @@ A quality control manager uses $X \sim B(20, 0.15)$ to model the number of defec
 
 **Step 2: Use `qbinom`**
 `qbinom()` is the inverse of `pbinom`. Given a cumulative probability, it returns the smallest integer $k$ satisfying $P(X \leq k) \geq p$.
+
 ```R
 threshold <- qbinom(p = 0.90, size = 20, prob = 0.15)
 # Result: 5
 ```
 
 **Step 3: Verify the result**
+
 ```R
 pbinom(4, size = 20, prob = 0.15)  # P(X <= 4)
 # Result: 0.8298 (less than 0.90, so k=4 is insufficient)
 pbinom(5, size = 20, prob = 0.15)  # P(X <= 5)
 # Result: 0.9327 (>= 0.90, so k=5 is the answer)
 ```
+
 The manager can be 90% confident that no more than **5** units in a batch of 20 will be defective.
 
 ---
@@ -132,6 +143,7 @@ A multiple-choice test has 50 questions, each with 4 options (meaning the chance
 Students often see "less than 15" and instinctively type `pbinom(15, size=50, prob=0.25)`. However, `pbinom(q)` calculates $P(X \le q)$, meaning it includes 15! Because the binomial distribution is discrete, "strictly less than 15" ($X < 15$) is mathematically equivalent to "less than or equal to 14" ($X \le 14$).
 
 **Step 1: The Incorrect Approach**
+
 ```R
 wrong_ans <- pbinom(15, size = 50, prob = 0.25)
 # This calculates P(X <= 15)
@@ -139,6 +151,7 @@ wrong_ans <- pbinom(15, size = 50, prob = 0.25)
 
 **Step 2: The Correct Approach**
 Adjust the quantile down by 1.
+
 ```R
 correct_ans <- pbinom(14, size = 50, prob = 0.25)
 # This calculates P(X <= 14), which is P(X < 15).
@@ -157,13 +170,16 @@ There are two common traps here:
 
 **Step 1: Formulate the correct Complement**
 $P(X \ge 15) = 1 - P(X \le 14)$.
+
 ```R
 ans_complement <- 1 - pbinom(14, size = 200, prob = 0.05)
 ```
 
 **Step 2: The `lower.tail` Method**
 If you want to use the built-in R feature to avoid subtracting from 1, you must pass 14 as the quantile, because `lower.tail = FALSE` computes $P(X > q)$. So, $P(X > 14)$ is equivalent to $P(X \ge 15)$.
+
 ```R
 ans_lower_tail <- pbinom(14, size = 200, prob = 0.05, lower.tail = FALSE)
 ```
+
 *(Both `ans_complement` and `ans_lower_tail` will yield the correct result. Never pass 15 into `pbinom` for an "at least 15" question!)*

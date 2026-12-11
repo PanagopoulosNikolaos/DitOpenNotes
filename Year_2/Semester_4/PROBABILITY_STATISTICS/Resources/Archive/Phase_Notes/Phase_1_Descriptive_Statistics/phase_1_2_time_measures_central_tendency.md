@@ -122,6 +122,7 @@ Values 2 and 4 both appear twice. This dataset is **bimodal**. Modes are **2 s a
 **Problem:** The modal latency class is $[30, 40)\text{ ms}$. $L=30\text{ ms},\ w=10\text{ ms},\ f_i=20,\ f_{i-1}=12,\ f_{i+1}=10$.
 
 **Solution:**
+
 $$M_o = 30 + \left( \frac{20 - 12}{(20-12) + (20-10)} \right) \cdot 10$$
 $$M_o = 30 + \left( \frac{8}{8 + 10} \right) \cdot 10 = 30 + 4.44 = \mathbf{34.44\text{ ms}}$$
 
@@ -147,6 +148,7 @@ $$M_o = 30 + \left( \frac{8}{8 + 10} \right) \cdot 10 = 30 + 4.44 = \mathbf{34.4
 
 **Solution:**
 For relative frequencies, the mean formula is $\bar{t} = \sum t_i \cdot h_i$.
+
 $$\bar{t} = (1 \cdot 0.2) + (2 \cdot 0.5) + (3 \cdot 0.3)$$
 $$\bar{t} = 0.2 + 1.0 + 0.9 = \mathbf{2.1\text{ s}}$$
 
@@ -159,6 +161,7 @@ $$\bar{t} = 0.2 + 1.0 + 0.9 = \mathbf{2.1\text{ s}}$$
 **Solution:**
 
 **Naive (incorrect) arithmetic mean:**
+
 $$\frac{23 + 1 + 0}{3} = \frac{24}{3} = 8 \text{ (08:00)}$$
 
 This is wrong -- 08:00 is 7 hours from 23:00 and 7 hours from 01:00, but 00:00 is only 1 hour from 23:00 and 1 hour from 01:00.
@@ -171,6 +174,7 @@ This is wrong -- 08:00 is 7 hours from 23:00 and 7 hours from 01:00, but 00:00 i
 *   $t_3 = 0 \Rightarrow \theta_3 = 0$
 
 **Step 2:** Compute sums:
+
 $$S = \sin\theta_1 + \sin\theta_2 + \sin\theta_3 \approx -0.261 + 0.261 + 0 = 0$$
 $$C = \cos\theta_1 + \cos\theta_2 + \cos\theta_3 \approx -0.966 + 0.966 + 1 = 1$$
 
@@ -206,6 +210,7 @@ cat("Mode:", mode_latency, "ms\n")
 ```
 
 **Expected output:**
+
 ```
 Mean: 143.2 ms
 Median: 138.5 ms

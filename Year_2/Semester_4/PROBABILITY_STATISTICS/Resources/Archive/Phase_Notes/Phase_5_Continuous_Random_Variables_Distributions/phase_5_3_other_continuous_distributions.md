@@ -137,7 +137,9 @@ Many students try to calculate $P(X > 15 | X > 10)$ using complex integrals or t
 
 **The Reality (The Memoryless Property):**
 The Exponential distribution is **memoryless**. This means:
+
 $$P(X > s + t | X > s) = P(X > t)$$
+
 The fact that you waited 10 seconds ($s$) is completely irrelevant to the *additional* time ($t$) you will wait.
 
 **Step 1: Identify the additional wait time.**
@@ -148,6 +150,7 @@ The probability is simply $P(X > 5)$.
 Mean = 5, so $\lambda = 1/5 = 0.2$.
 
 **Step 3: Final Calculation.**
+
 $$P(X > 5) = e^{-0.2(5)} = e^{-1} \approx 0.3679$$
 
 **Result:** The probability is **0.3679**, exactly the same as if you had just started waiting! This is counter-intuitive but a key property of the Exponential distribution.

@@ -31,6 +31,7 @@ The **Variance of Duration** measures the dispersion of processing times around 
 $$V(T) = E\left[(T - \mu_T)^2\right] = \sum_{\text{all } t} (t - \mu_T)^2 \cdot p(t)$$
 
 #### Computational Shortcut Formula
+
 $$\boxed{V(T) = E[T^2] - (E[T])^2}$$
 
 where $E[T^2] = \sum_{\text{all } t} t^2 \cdot p(t)$. Standard Deviation of Duration: $\sigma_T = SD(T) = \sqrt{V(T)}$.
@@ -73,7 +74,9 @@ Verify if this is a valid PMF for duration $T$.
 **Solution:**
 - **Step 1: Check non-negativity.** All values $\ge 0$. Passed.
 - **Step 2: Check normalization.**
+
   $$\sum p(t) = 0.15 + 0.35 + 0.30 + 0.20 = 1.00$$
+
 - **Conclusion:** It is a valid PMF.
 
 ---
@@ -83,8 +86,10 @@ Verify if this is a valid PMF for duration $T$.
 
 **Solution:**
 - **Step 1: Apply normalization condition.**
+
   $$\sum p(t) = c(0+1) + c(1+1) + c(2+1) + c(3+1) = 1$$
   $$c(1 + 2 + 3 + 4) = 10c = 1 \implies c = 0.1$$
+
 - **Step 2: WIP State.**
   $p(0) = 0.1$, $p(1) = 0.2$, $p(2) = 0.3$, $p(3) = 0.4$.
   Check sum: $0.1 + 0.2 + 0.3 + 0.4 = ?$
@@ -98,10 +103,15 @@ Verify if this is a valid PMF for duration $T$.
 
 **Solution:**
 - **Step 1: Apply expected value formula.**
+
   $$E[T] = \sum t \cdot p(t) = (0 \cdot 0.1) + (1 \cdot 0.2) + (2 \cdot 0.3) + (3 \cdot 0.4)$$
+
 - **Step 2: WIP State.**
+
   $$E[T] = 0 + 0.2 + 0.6 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$E[T] = 0 + 0.2 + 0.6 + 1.2 = 2.0\text{ seconds}$$
 
 ---
@@ -111,11 +121,16 @@ Verify if this is a valid PMF for duration $T$.
 
 **Solution:**
 - **Step 1: Compute second raw moment $E[T^2]$.**
+
   $$E[T^2] = (0^2 \cdot 0.1) + (1^2 \cdot 0.2) + (2^2 \cdot 0.3) + (3^2 \cdot 0.4) = 0 + 0.2 + 1.2 + 3.6 = 5.0$$
+
 - **Step 2: WIP State.**
   Apply shortcut formula:
+
   $$V(T) = E[T^2] - (E[T])^2 = 5.0 - (2.0)^2 = 5.0 - ?$$
+
 - **Step 3: Final Calculation.**
+
   $$V(T) = 5.0 - 4.0 = 1.0\text{ sec}^2$$
   $$SD(T) = \sqrt{1.0} = 1.0\text{ second}$$
 
@@ -126,11 +141,16 @@ Verify if this is a valid PMF for duration $T$.
 
 **Solution:**
 - **Step 1: Compute $E[Y]$.**
+
   $$E[Y] = 1000 \cdot E[T] + 40 = 1000(2.5) + 40 = 2500 + 40 = 2540\text{ ms}$$
+
 - **Step 2: WIP State.**
   Compute $V[Y]$ using scaling property $a^2$:
+
   $$V[Y] = 1000^2 \cdot V(T) = 1,000,000 \cdot 1.44 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$V[Y] = 1,440,000\text{ ms}^2$$
   $$SD(Y) = \sqrt{1,440,000} = 1200\text{ ms}$$
 
@@ -141,10 +161,15 @@ Verify if this is a valid PMF for duration $T$.
 
 **Solution:**
 - **Step 1: $P(T \le 30)$.**
+
   $$P(T \le 30) = p(10) + p(20) + p(30) = 0.10 + 0.25 + 0.35 = 0.70$$
+
 - **Step 2: WIP State for $P(T > 20)$.**
+
   $$P(T > 20) = p(30) + p(40) + p(50) = 0.35 + 0.20 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T > 20) = 0.35 + 0.20 + 0.10 = 0.65$$
 
 ---
@@ -168,8 +193,11 @@ $$E[T] = (1 \cdot 0.5) + (2 \cdot 0.3) + (3 \cdot 0.2) = 0.5 + 0.6 + 0.6 = 1.7\t
 **Solution:**
 - **The Error:** Variance cannot be negative! Subtraction of variables adds their variances.
 - **WIP State:**
+
   $$V(T_1 - T_2) = V(T_1) + (-1)^2 V(T_2) = V(T_1) + V(T_2) = 4 + ?$$
+
 - **Final Calculation:**
+
   $$V(T_1 - T_2) = 4 + 9 = 13\text{ ms}^2$$
 
 ---
@@ -179,10 +207,15 @@ $$E[T] = (1 \cdot 0.5) + (2 \cdot 0.3) + (3 \cdot 0.2) = 0.5 + 0.6 + 0.6 = 1.7\t
 
 **Solution:**
 - **Step 1: Apply linearity of expectation.**
+
   $$E[T_{\text{total}}] = E[T_1 + T_2 + T_3] = E[T_1] + E[T_2] + E[T_3]$$
+
 - **Step 2: WIP State.**
+
   $$E[T_{\text{total}}] = 12 + 25 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$E[T_{\text{total}}] = 12 + 25 + 8 = 45\text{ ms}$$
 
 ---

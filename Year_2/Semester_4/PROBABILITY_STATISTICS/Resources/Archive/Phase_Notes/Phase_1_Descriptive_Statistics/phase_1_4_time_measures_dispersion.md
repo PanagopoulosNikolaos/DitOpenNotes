@@ -7,19 +7,23 @@ Measures of dispersion (or variability) describe how "spread out" the values in 
 ## 1. Core Formulas (Time Context)
 
 ### Sample Variance ($s^2$)
+
 $$s^2 = \frac{\sum (t_i - \bar{t})^2}{n - 1} \quad \text{or} \quad s^2 = \frac{\sum f_i(t_i - \bar{t})^2}{n - 1}$$
 
 > **Unit note:** Variance is in **squared time units** (e.g., $\text{s}^2$, $\text{ms}^2$, $\text{ns}^2$). This is one of the most important gotchas in time-data statistics.
 
 ### Shortcut Variance Formula (Grouped)
+
 $$s^2 = \frac{\sum f_i \cdot t_i^2 - \frac{(\sum f_i \cdot t_i)^2}{n}}{n - 1}$$
 
 ### Sample Standard Deviation ($s$)
+
 $$s = \sqrt{s^2}$$
 
 The standard deviation is in the **original time unit** (e.g., s, ms, ns).
 
 ### Coefficient of Variation ($CV$)
+
 $$CV = \frac{s}{\bar{t}} \cdot 100\%$$
 
 *(Used to compare dispersion between datasets with different time units or means. The $CV$ is **dimensionless** -- it cancels the time unit.)*
@@ -35,12 +39,15 @@ This is the most important time-specific property of variance. When you convert 
 Let $t_i$ be data in unit A. Define $u_i = c \cdot t_i$ as the same data in unit B (where $c$ is the conversion factor).
 
 **Mean:**
+
 $$\bar{u} = c \cdot \bar{t}$$
 
 **Variance:**
+
 $$s_u^2 = \frac{\sum (u_i - \bar{u})^2}{n-1} = \frac{\sum (c \cdot t_i - c \cdot \bar{t})^2}{n-1} = \frac{c^2 \sum (t_i - \bar{t})^2}{n-1} = c^2 \cdot s_t^2$$
 
 **Standard Deviation:**
+
 $$s_u = \sqrt{c^2 \cdot s_t^2} = |c| \cdot s_t = c \cdot s_t \quad (\text{since } c > 0)$$
 
 ### Common Time Conversion Factors
@@ -128,6 +135,7 @@ The Coefficient of Variation $CV = s/\bar{t}$ is **dimensionless**. If you compu
 **Problem:** $\sum f_i(t_i - \bar{t})^2 = 610\text{ ms}^2,\ n=10$. Find sample variance.
 
 **Solution:**
+
 $$s^2 = 610 / (10 - 1) = 610 / 9 \approx \mathbf{67.78\text{ ms}^2}$$
 
 ---
@@ -137,6 +145,7 @@ $$s^2 = 610 / (10 - 1) = 610 / 9 \approx \mathbf{67.78\text{ ms}^2}$$
 **Problem:** $\sum f_i t_i = 100\text{ ms},\ \sum f_i t_i^2 = 2500\text{ ms}^2,\ n=5$. Find $s^2$.
 
 **Solution:**
+
 $$s^2 = \frac{2500 - \frac{100^2}{5}}{5 - 1} = \frac{2500 - 2000}{4} = \frac{500}{4} = \mathbf{125\text{ ms}^2}$$
 
 ---
@@ -177,9 +186,11 @@ $$s^2 = \frac{2500 - \frac{100^2}{5}}{5 - 1} = \frac{2500 - 2000}{4} = \frac{500
 **Conversion factor:** $c = 10^{-3}$ (milliseconds to seconds).
 
 **Standard deviation:**
+
 $$s_{\text{new}} = c \cdot s_{\text{old}} = 10^{-3} \cdot 5 = \mathbf{0.005\text{ s}}$$
 
 **Variance (using the $c^2$ rule):**
+
 $$s^2_{\text{new}} = c^2 \cdot s^2_{\text{old}} = (10^{-3})^2 \cdot 25 = 10^{-6} \cdot 25 = \mathbf{0.000025\text{ s}^2}$$
 
 > **Verification:** $\sqrt{0.000025} = 0.005\text{ s} = 5\text{ ms}$. The conversion is consistent.
@@ -195,9 +206,11 @@ $$s^2_{\text{new}} = c^2 \cdot s^2_{\text{old}} = (10^{-3})^2 \cdot 25 = 10^{-6}
 **Conversion factor:** $c = 10^{-6}$ (nanoseconds to milliseconds).
 
 **Variance:**
+
 $$s^2_{\text{ms}} = c^2 \cdot s^2_{\text{ns}} = (10^{-6})^2 \cdot 4 \times 10^{10} = 10^{-12} \cdot 4 \times 10^{10} = 4 \times 10^{-2} = \mathbf{0.04\text{ ms}^2}$$
 
 **Standard deviation:**
+
 $$s_{\text{ms}} = \sqrt{0.04} = \mathbf{0.2\text{ ms}}$$
 
 > **Gotcha reminder:** The variance in nanoseconds ($4 \times 10^{10}$) looks enormous, but it represents the same spread as $0.04\text{ ms}^2$. The $c^2$ rule with $c = 10^{-6}$ shrinks the variance by a factor of $10^{12}$.
@@ -243,6 +256,7 @@ cat("  CV is identical:", cv_ms == cv_s, "\n")
 ```
 
 **Expected output:**
+
 ```
 In milliseconds:
   Variance: 650.18 ms^2

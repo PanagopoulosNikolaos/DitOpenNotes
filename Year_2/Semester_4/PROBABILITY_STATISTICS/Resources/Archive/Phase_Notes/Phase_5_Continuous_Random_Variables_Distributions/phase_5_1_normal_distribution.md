@@ -36,10 +36,13 @@ A variable $X$ follows $N(100, 25)$. Find the $Z$-score for $x = 110$.
 
 **Step 2: WIP State.**
 Apply the formula:
+
 $$Z = \frac{110 - 100}{?}$$
 
 **Step 3: Final Calculation.**
+
 $$Z = \frac{10}{5} = 2.0$$
+
 The value 110 is **2 standard deviations** above the mean.
 
 ---
@@ -53,10 +56,12 @@ Given $X \sim N(50, 100)$, find $P(X < 45)$.
 
 **Step 2: WIP State.**
 We need $P(Z < -0.5)$. Using symmetry:
+
 $$P(Z < -0.5) = 1 - P(Z < 0.5)$$
 
 **Step 3: Final Calculation.**
 Look up $z = 0.5$ in the table: $\Phi(0.5) = 0.6915$.
+
 $$P(Z < -0.5) = 1 - 0.6915 = 0.3085$$
 
 ---
@@ -70,10 +75,12 @@ In a population with $N(170, 64)$, find the probability a value is greater than 
 
 **Step 2: WIP State.**
 We want $P(Z > 1.5)$.
+
 $$P(Z > 1.5) = 1 - P(Z \le 1.5)$$
 
 **Step 3: Final Calculation.**
 Look up $z = 1.5$: $\Phi(1.5) = 0.9332$.
+
 $$1 - 0.9332 = 0.0668$$
 
 ---
@@ -87,6 +94,7 @@ Weights of apples follow $N(150, 400)$. Find $P(140 < X < 170)$.
 *   $z_2 = \frac{170 - 150}{20} = 1.0$.
 
 **Step 2: WIP State.**
+
 $$P(-0.5 < Z < 1.0) = \Phi(1.0) - \Phi(-0.5)$$
 $$0.8413 - (1 - \Phi(0.5))$$
 
@@ -103,9 +111,11 @@ If 5% are larger, then 95% are smaller. $P(Z < z) = 0.95$.
 
 **Step 2: WIP State.**
 Look up $0.9500$ in the Z-table. It lies between $z=1.64$ and $z=1.65$. Usually, we use $z = 1.645$.
+
 $$x = \mu + (z \cdot \sigma) = 200 + (1.645 \cdot 10)$$
 
 **Step 3: Final Calculation.**
+
 $$x = 200 + (1.645 \cdot 10) = 200 + 16.45 = 216.45$$
 
 ---
@@ -134,6 +144,7 @@ IQ scores are $N(100, 225)$. What is the probability a person has an IQ between 
 *   $z_2 = \frac{115 - 100}{15} = 1.0$.
 
 **Step 2: WIP State.**
+
 $$P(-1 < Z < 1) = \Phi(1) - \Phi(-1)$$
 
 **Step 3: Final Calculation.**
@@ -150,6 +161,7 @@ Look up $0.9772$ in the Z-table. It corresponds exactly to $z = 2.0$.
 
 **Step 2: WIP State.**
 Substitute into the formula:
+
 $$2.0 = \frac{60 - 50}{\sigma}$$
 $$2.0 = \frac{10}{?}$$
 

@@ -31,6 +31,7 @@ The `scale(x)` function in R returns a matrix with attributes (`scaled:center` a
 **Problem:** DB query duration $T \sim N(\mu = 120\text{ ms}, \sigma = 15\text{ ms})$. Calculate $P(T \le 100\text{ ms})$ in R.
 
 **Solution:**
+
 ```r
 mu_lat <- 120
 sd_lat <- 15
@@ -46,6 +47,7 @@ cat("P(T <= 100 ms):", round(p_below_100, 4), "\n")
 **Problem:** For $T \sim N(120, 15^2)$, find the probability of a request taking longer than $150\text{ ms}$.
 
 **Solution:**
+
 ```r
 p_slow <- pnorm(q = 150, mean = 120, sd = 15, lower.tail = FALSE)
 cat("P(T > 150 ms):", round(p_slow, 4), "\n")
@@ -57,6 +59,7 @@ cat("P(T > 150 ms):", round(p_slow, 4), "\n")
 **Problem:** Find $P(110\text{ ms} \le T \le 140\text{ ms})$ for $T \sim N(120, 15^2)$.
 
 **Solution:**
+
 ```r
 p_interval <- pnorm(140, mean = 120, sd = 15) - pnorm(110, mean = 120, sd = 15)
 cat("P(110 <= T <= 140):", round(p_interval, 4), "\n")
@@ -68,6 +71,7 @@ cat("P(110 <= T <= 140):", round(p_interval, 4), "\n")
 **Problem:** Find the latency value $t_{99}$ such that $99\%$ of requests complete in under $t_{99}$ for $T \sim N(50\text{ ms}, 10^2\text{ ms}^2)$.
 
 **Solution:**
+
 ```r
 p99_threshold <- qnorm(p = 0.99, mean = 50, sd = 10)
 cat("99th percentile SLA threshold:", round(p99_threshold, 2), "ms\n")
@@ -79,6 +83,7 @@ cat("99th percentile SLA threshold:", round(p99_threshold, 2), "ms\n")
 **Problem:** Generate points for a Normal latency PDF curve with $\mu = 100\text{ ms}, \sigma = 20\text{ ms}$ over $[40, 160]$ and compute peak height.
 
 **Solution:**
+
 ```r
 t_vals <- seq(40, 160, by = 1)
 pdf_vals <- dnorm(t_vals, mean = 100, sd = 20)
@@ -93,6 +98,7 @@ cat("Peak density height at mean:", round(dnorm(100, 100, 20), 4), "\n")
 **Problem:** Generate $100{,}000$ random normal latency metrics ($\mu = 200\text{ ms}, \sigma = 25\text{ ms}$). Compute sample mean, sample standard deviation, and empirical 95th percentile.
 
 **Solution:**
+
 ```r
 set.seed(42)
 sim_latencies <- rnorm(n = 100000, mean = 200, sd = 25)
@@ -108,6 +114,7 @@ cat("Empirical p95:", round(quantile(sim_latencies, 0.95), 2), "ms\n")
 **Problem:** Convert a vector of raw page load times into standard z-scores in R.
 
 **Solution:**
+
 ```r
 raw_times <- c(2.1, 2.8, 1.9, 3.2, 2.5, 2.4, 2.9)
 z_scores  <- as.vector(scale(raw_times))
@@ -122,6 +129,7 @@ print(data.frame(Raw = raw_times, Z = round(z_scores, 3)))
 
 **Solution:**
 - **Step 1: Use `qnorm(c(0.025, 0.975))` for outer tail bounds.**
+
 ```r
 bounds_95 <- qnorm(c(0.025, 0.975), mean = 150, sd = 20)
 cat("95% Symmetric Bounds:", round(bounds_95[1], 2), "ms to", round(bounds_95[2], 2), "ms\n")
@@ -133,6 +141,7 @@ cat("95% Symmetric Bounds:", round(bounds_95[1], 2), "ms to", round(bounds_95[2]
 **Problem:** Stage 1 duration $T_1 \sim N(40, 9)$ ms and Stage 2 duration $T_2 \sim N(60, 16)$ ms. Compute $P(T_1 + T_2 \le 112\text{ ms})$ in R.
 
 **Solution:**
+
 ```r
 # Total Mean = 40 + 60 = 100, Total Var = 9 + 16 = 25 -> Total SD = 5
 mu_total <- 40 + 60
@@ -148,6 +157,7 @@ cat("P(T1 + T2 <= 112 ms):", round(p_sum_le_112, 4), "\n")
 **Problem:** Test whether a sample of 30 recorded execution times complies with a Normal distribution using `shapiro.test()`.
 
 **Solution:**
+
 ```r
 set.seed(123)
 sample_lat <- rnorm(30, mean = 100, sd = 15)

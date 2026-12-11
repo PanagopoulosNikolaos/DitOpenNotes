@@ -37,6 +37,7 @@ Human heights are normally distributed with $\mu = 170$ cm and $\sigma = 10$ cm.
 *   $\sigma = 10$
 
 **Step 2: Use `pnorm`**
+
 ```R
 ans <- pnorm(q = 185, mean = 170, sd = 10)
 # Result: 0.9331928
@@ -50,6 +51,7 @@ We want $P(X > 190)$.
 
 **Step 2: Calculate in R**
 You can use the complement rule or `lower.tail = FALSE`.
+
 ```R
 # Method 1 (Complement)
 ans_comp <- 1 - pnorm(190, mean = 170, sd = 10)
@@ -66,10 +68,12 @@ What is the probability a person's height is between 160 cm and 180 cm?
 $P(160 < X < 180) = P(X < 180) - P(X < 160)$.
 
 **Step 2: Use `pnorm` subtraction**
+
 ```R
 ans <- pnorm(180, mean = 170, sd = 10) - pnorm(160, mean = 170, sd = 10)
 # Result: 0.6826895
 ```
+
 *(Notice this matches the empirical rule: approximately 68% of data falls within 1 standard deviation of the mean).*
 
 ### Example 4: Using the Standard Normal Distribution (Z)
@@ -79,6 +83,7 @@ If you have a Z-score of $Z = 1.96$, what is the cumulative probability?
 For the standard normal distribution, $\mu = 0$ and $\sigma = 1$. R uses these as defaults, so you don't need to explicitly declare them.
 
 **Step 2: Use `pnorm`**
+
 ```R
 ans <- pnorm(1.96)
 # Result: 0.9750021
@@ -91,6 +96,7 @@ Scores on a test are normally distributed with $\mu = 500$ and $\sigma = 100$. W
 *   We want the bottom 90%, so probability $p = 0.90$.
 
 **Step 2: Use `qnorm`**
+
 ```R
 ans <- qnorm(p = 0.90, mean = 500, sd = 100)
 # Result: 628.1552
@@ -100,9 +106,11 @@ ans <- qnorm(p = 0.90, mean = 500, sd = 100)
 Simulate the grades of a classroom of 30 students, where the class average is 75 with a standard deviation of 8.
 
 **Step 1: Use `rnorm`**
+
 ```R
 grades <- rnorm(n = 30, mean = 75, sd = 8)
 ```
+
 *(This returns a vector of 30 randomized grades based on the distribution).*
 
 ---
@@ -114,6 +122,7 @@ A problem states: "The weights of boxes are normally distributed, $X \sim N(50, 
 The standard mathematical notation for a normal distribution is $X \sim N(\mu, \sigma^2)$, where the second parameter is the **Variance**. However, the R function `pnorm(q, mean, sd)` strictly requires the **Standard Deviation**. A very common mistake is plugging the number 16 directly into the `sd` argument.
 
 **Step 1: The Incorrect Approach**
+
 ```R
 wrong_ans <- pnorm(55, mean = 50, sd = 16)
 # This calculates based on standard deviation = 16.
@@ -122,6 +131,7 @@ wrong_ans <- pnorm(55, mean = 50, sd = 16)
 **Step 2: The Correct Approach**
 You must extract the standard deviation by taking the square root of the variance given in the problem statement.
 $\sigma = \sqrt{16} = 4$.
+
 ```R
 correct_ans <- pnorm(55, mean = 50, sd = 4)
 # Result: 0.8943502
@@ -136,6 +146,7 @@ A university accepts only the top 5% of applicants based on an entrance exam ($\
 The phrase "top 5%" naturally leads students to type `qnorm(0.05, ...)`. However, `qnorm(p)` expects the cumulative area from the *left* tail. The "top 5%" corresponds to the upper tail. If you put 0.05 into `qnorm`, you will find the score separating the *bottom* 5% (the worst scores!).
 
 **Step 1: The Incorrect Approach**
+
 ```R
 wrong_score <- qnorm(0.05, mean = 100, sd = 15)
 # Result: 75.32 (This is a terrible score!)
@@ -143,6 +154,7 @@ wrong_score <- qnorm(0.05, mean = 100, sd = 15)
 
 **Step 2: The Correct Approach (Using Complement Probability)**
 If you are in the top 5%, you scored higher than 95% of people. Therefore, the area to the left is 0.95.
+
 ```R
 correct_score_1 <- qnorm(0.95, mean = 100, sd = 15)
 # Result: 124.6728
@@ -150,8 +162,10 @@ correct_score_1 <- qnorm(0.95, mean = 100, sd = 15)
 
 **Step 3: The Alternative Correct Approach (Using lower.tail)**
 You can use the `lower.tail = FALSE` argument to tell `qnorm` you are providing the upper area.
+
 ```R
 correct_score_2 <- qnorm(0.05, mean = 100, sd = 15, lower.tail = FALSE)
 # Result: 124.6728
 ```
+
 *(Always draw a quick sketch of the bell curve to visually verify if the answer makes logical sense!)*

@@ -58,9 +58,12 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 - **Step 1: Identify parameters.**
   $\bar{T} = 210, \sigma_T = 32, n = 64, z_{0.025} = 1.96$.
 - **Step 2: Compute Standard Error and Margin of Error.**
+
   $$\text{SE} = \frac{32}{\sqrt{64}} = \frac{32}{8} = 4\text{ ms}$$
   $$E = 1.96 \times 4 = 7.84\text{ ms}$$
+
 - **Step 3: WIP State and Final Bounds.**
+
   $$\text{CI} = [210 - 7.84, 210 + 7.84] = [202.16\text{ ms}, 217.84\text{ ms}]$$
 
 ---
@@ -71,9 +74,12 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 **Solution:**
 - **Step 1: Identify critical value $z_{0.005} = 2.576$.**
 - **Step 2: Compute SE and Margin of Error.**
+
   $$\text{SE} = \frac{10}{\sqrt{100}} = 1\text{ ms}$$
   $$E = 2.576 \times 1 = 2.576\text{ ms}$$
+
 - **Step 3: Final Result.**
+
   $$\text{CI} = [45 - 2.576, 45 + 2.576] = [42.424\text{ ms}, 47.576\text{ ms}]$$
 
 ---
@@ -85,9 +91,12 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 - **Step 1: Find $t_{0.025}$ with $df = 16 - 1 = 15$.**
   From t-table, $t_{0.025, 15} = 2.131$.
 - **Step 2: Compute SE and Margin of Error.**
+
   $$\text{SE} = \frac{0.8}{\sqrt{16}} = \frac{0.8}{4} = 0.2\text{ s}$$
   $$E = 2.131 \times 0.2 = 0.4262\text{ s}$$
+
 - **Step 3: Final Result.**
+
   $$\text{CI} = [5.4 - 0.4262, 5.4 + 0.4262] = [4.9738\text{ s}, 5.8262\text{ s}]$$
 
 ---
@@ -97,9 +106,13 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 
 **Solution:**
 - **Step 1: Apply sample size formula.**
+
   $$n = \left( \frac{1.96 \times 25}{2} \right)^2 = \left( \frac{49}{2} \right)^2 = (24.5)^2 = 600.25$$
+
 - **Step 2: Round up to integer.**
+
   $$n = 601\text{ requests}$$
+
 - **Step 3: Final Result.**
   A sample of $n = 601$ requests is required.
 
@@ -111,9 +124,12 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 **Solution:**
 - **Step 1: Identify critical value $z_{0.05} = 1.645$ (since $n = 49 \ge 30$).**
 - **Step 2: Compute SE and Margin of Error.**
+
   $$\text{SE} = \frac{7}{\sqrt{49}} = \frac{7}{7} = 1\text{ ms}$$
   $$E = 1.645 \times 1 = 1.645\text{ ms}$$
+
 - **Step 3: Final Result.**
+
   $$\text{CI} = [35 - 1.645, 35 + 1.645] = [33.355\text{ ms}, 36.645\text{ ms}]$$
 
 ---
@@ -124,9 +140,11 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 **Solution:**
 - **Step 1: Compute $\text{SE} = 15 / 6 = 2.5\text{ ms}$.**
 - **Step 2: Compute margins of error.**
+
   $$E_{90\%} = 1.645 \times 2.5 = 4.1125\text{ ms} \implies \text{Width} = 8.225\text{ ms}$$
   $$E_{95\%} = 1.960 \times 2.5 = 4.9000\text{ ms} \implies \text{Width} = 9.800\text{ ms}$$
   $$E_{99\%} = 2.576 \times 2.5 = 6.4400\text{ ms} \implies \text{Width} = 12.880\text{ ms}$$
+
 - **Step 3: Final Result.**
   Higher confidence levels require wider intervals to guarantee coverage.
 
@@ -138,8 +156,10 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 **Solution:**
 - **Step 1: Identify upper one-sided critical value $z_{0.05} = 1.645$.**
 - **Step 2: Compute Upper Bound.**
+
   $$\text{SE} = \frac{30}{\sqrt{36}} = 5\text{ ms}$$
   $$\text{Upper Bound} = \bar{T} + z_{0.05} \cdot \text{SE} = 285 + (1.645 \times 5) = 285 + 8.225 = 293.225\text{ ms}$$
+
 - **Step 3: Final Result.**
   We are $95\%$ confident that true mean load time $\mu_T \le 293.23\text{ ms}$, satisfying the $300\text{ ms}$ SLA.
 
@@ -150,12 +170,18 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 
 **Solution:**
 - **Step 1: Point estimate and standard error of difference.**
+
   $$\text{Estimate} = 135 - 120 = 15\text{ ms}$$
   $$\text{SE}_{\text{diff}} = \sqrt{\frac{16^2}{40} + \frac{20^2}{50}} = \sqrt{\frac{256}{40} + \frac{400}{50}} = \sqrt{6.4 + 8.0} = \sqrt{14.4} \approx 3.7947\text{ ms}$$
+
 - **Step 2: WIP State.**
+
   $$E = 1.96 \times 3.7947 = 7.4376\text{ ms}$$
+
 - **Step 3: Final Result.**
+
   $$\text{CI} = [15 - 7.4376, 15 + 7.4376] = [7.5624\text{ ms}, 22.4376\text{ ms}]$$
+
   Since $0$ is not in the CI, System B is significantly slower than System A.
 
 ---
@@ -166,7 +192,9 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 **Solution:**
 - **Step 1: Examine margin formula $E \propto 1 / \sqrt{n}$.**
 - **Step 2: Set target margin $E' = E / 2$.**
+
   $$\frac{E}{2} = \frac{k}{\sqrt{n'}} \implies \sqrt{n'} = 2 \sqrt{n} \implies n' = 4n$$
+
 - **Step 3: Final Result.**
   Sample size $n$ must be quadrupled ($4\times$).
 
@@ -177,6 +205,7 @@ Using $z = 1.96$ instead of $t_{\alpha/2, n-1}$ when $n < 30$ and population sta
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 response_times <- c(12.4, 15.1, 11.8, 13.5, 14.2, 12.9, 16.0, 13.1, 14.8, 12.2)
 
@@ -186,6 +215,7 @@ res <- t.test(response_times, conf.level = 0.95)
 cat("Sample Mean:", round(mean(response_times), 3), "s\n")
 cat("95% CI:", round(res$conf.int[1], 3), "s to", round(res$conf.int[2], 3), "s\n")
 ```
+
 - **Step 2: Execution Output.**
   `Sample Mean: 13.6 s`
   `95% CI: 12.632 s to 14.568 s`

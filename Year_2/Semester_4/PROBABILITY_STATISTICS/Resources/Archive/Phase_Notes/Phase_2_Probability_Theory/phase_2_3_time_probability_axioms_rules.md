@@ -334,6 +334,7 @@ cat("  Sum:", only_A + only_B + both + neither, "\n")
 ```
 
 **Expected output:**
+
 ```
 P(A union B) = 0.7
 P(neither) = P(A' intersect B') = 0.3

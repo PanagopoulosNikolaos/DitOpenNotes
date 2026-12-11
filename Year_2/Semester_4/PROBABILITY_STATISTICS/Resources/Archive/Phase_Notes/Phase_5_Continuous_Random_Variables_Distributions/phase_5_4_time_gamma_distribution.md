@@ -18,6 +18,7 @@ $$T = \sum_{i=1}^{k} X_i, \quad X_i \sim \text{Exp}(\beta) \implies T \sim \text
 For integer shape $\alpha = k$, $\Gamma(k) = (k - 1)!$.
 
 ### 1.2 Mean, Variance, and Mode
+
 $$\boxed{E[T] = \frac{\alpha}{\beta}}, \quad \boxed{V(T) = \frac{\alpha}{\beta^2}}, \quad SD(T) = \frac{\sqrt{\alpha}}{\beta}$$
 
 ---
@@ -27,6 +28,7 @@ $$\boxed{E[T] = \frac{\alpha}{\beta}}, \quad \boxed{V(T) = \frac{\alpha}{\beta^2
 In real-world hardware, failure rates change over time due to infant mortality (burn-in) or wear-out. The Weibull distribution parameterized by shape parameter $k > 0$ (or $\alpha$) and scale parameter $\lambda > 0$ (or $\beta$) models time-to-failure $T$:
 
 ### 2.1 PDF and Reliability Function
+
 $$\text{PDF: } f_T(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} e^{-(t/\lambda)^k}, \quad t \ge 0$$
 
 $$\text{Reliability / Survival: } S_T(t) = P(T > t) = \boxed{e^{-(t/\lambda)^k}}$$
@@ -57,10 +59,14 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Compute Mean and Variance.**
+
   $$E[T] = \frac{\alpha}{\beta} = \frac{3}{2} = 1.5\text{ seconds}$$
   $$V(T) = \frac{\alpha}{\beta^2} = \frac{3}{2^2} = \frac{3}{4} = 0.75\text{ seconds}^2$$
+
 - **Step 2: WIP State.**
+
   $$SD(T) = \sqrt{0.75} \approx 0.866\text{ seconds}$$
+
 - **Step 3: Final Result.**
   $E[T] = 1.5\text{ s}$, $V(T) = 0.75\text{ s}^2$.
 
@@ -71,12 +77,17 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Calculate Poisson parameter $\lambda_t$.**
+
   $$\lambda_t = \beta \cdot t = 3 \times 1 = 3$$
+
 - **Step 2: Set up complementary Poisson sum ($N_t \ge 2$).**
+
   $$P(N_1 \ge 2) = 1 - P(N_1 = 0) - P(N_1 = 1)$$
   $$P(N_1 = 0) = \frac{3^0 e^{-3}}{0!} = e^{-3} \approx 0.04979$$
   $$P(N_1 = 1) = \frac{3^1 e^{-3}}{1!} = 3 e^{-3} \approx 0.14936$$
+
 - **Step 3: WIP State and Final Calculation.**
+
   $$P(N_1 \ge 2) = 1 - (0.04979 + 0.14936) = 1 - 0.19915 = 0.80085$$
   $$P(T \le 1\text{ min}) \approx 0.8009 \text{ (80.09\%)}$$
 
@@ -87,11 +98,16 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Apply Weibull reliability function.**
+
   $$P(T > 1500) = e^{-(t/\lambda)^k} = e^{-(1500/1000)^2}$$
+
 - **Step 2: WIP State.**
+
   $$\left(\frac{1500}{1000}\right)^2 = (1.5)^2 = 2.25$$
   $$P(T > 1500) = e^{-2.25} \approx 0.1054$$
+
 - **Step 3: Final Result.**
+
   $$P(T > 1500) = 0.1054 \text{ (10.54\%)}$$
 
 ---
@@ -101,11 +117,16 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Apply Weibull CDF $F_T(t) = 1 - e^{-(t/\lambda)^k}$.**
+
   $$F_T(100) = 1 - e^{-(100/400)^{0.5}} = 1 - e^{-(0.25)^{0.5}}$$
+
 - **Step 2: WIP State.**
+
   $$\sqrt{0.25} = 0.5, \quad e^{-0.5} \approx 0.60653$$
   $$F_T(100) = 1 - 0.60653 = ?$$
+
 - **Step 3: Final Result.**
+
   $$P(T \le 100) = 0.3935 \text{ (39.35\%)}$$
 
 ---
@@ -116,10 +137,14 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 **Solution:**
 - **Step 1: Identify distribution of the sum.**
   Since all 4 steps are independent and have rate $\beta = 0.5$,
+
   $$T \sim \text{Gamma}(\alpha = 4, \beta = 0.5)$$
+
 - **Step 2: WIP State.**
+
   $$E[T] = \frac{\alpha}{\beta} = \frac{4}{0.5} = 8\text{ ms}$$
   $$V(T) = \frac{\alpha}{\beta^2} = \frac{4}{0.25} = 16\text{ ms}^2$$
+
 - **Step 3: Final Result.**
   Total time $T \sim \text{Gamma}(4, 0.5)$ with mean $8\text{ ms}$ and standard deviation $4\text{ ms}$.
 
@@ -133,7 +158,9 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
   Gamma PDF: $f(t) = \frac{(1/2)^{v/2}}{\Gamma(v/2)} t^{v/2 - 1} e^{-t/2}$, which matches $\chi_v^2$ PDF identically.
 - **Step 2: WIP State.**
   For $\chi_{10}^2$: $\alpha = 10/2 = 5$, $\beta = 1/2 = 0.5$.
+
   $$E[T] = \frac{\alpha}{\beta} = \frac{5}{0.5} = 10$$
+
 - **Step 3: Final Result.**
   Mean execution time $E[T] = 10$ time units ($E[\chi_v^2] = v$).
 
@@ -144,12 +171,18 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Set up moment equations.**
+
   $$\frac{\alpha}{\beta} = 12, \quad \frac{\alpha}{\beta^2} = 36$$
+
 - **Step 2: Solve system of equations.**
   Divide mean by variance:
+
   $$\frac{\alpha/\beta}{\alpha/\beta^2} = \beta = \frac{12}{36} = \frac{1}{3} \approx 0.3333\text{ s}^{-1}$$
+
   Substitute $\beta$ into mean equation:
+
   $$\alpha = 12 \cdot \beta = 12 \cdot \frac{1}{3} = 4$$
+
 - **Step 3: Final Result.**
   Estimated parameters: $\alpha = 4$, $\beta = 1/3\text{ s}^{-1}$ (or scale $\theta = 3\text{ s}$).
 
@@ -160,11 +193,17 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Recall mode formula for Gamma distribution ($\alpha > 1$).**
+
   $$\text{Mode} = \frac{\alpha - 1}{\beta}$$
+
 - **Step 2: WIP State.**
+
   $$\text{Mode} = \frac{4 - 1}{0.5} = \frac{3}{0.5} = ?$$
+
 - **Step 3: Final Result.**
+
   $$\text{Mode} = 6\text{ ms}$$
+
   (Compare with mean $E[T] = 4 / 0.5 = 8\text{ ms}$; right-skewness pulls mean above mode).
 
 ---
@@ -174,9 +213,13 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: Substitute parameters into $h(t)$.**
+
   $$h(100) = \frac{2}{500} \left(\frac{100}{500}\right)^{2-1} = 0.004 \times (0.2)^1$$
+
 - **Step 2: WIP State.**
+
   $$h(100) = 0.004 \times 0.2 = 0.0008\text{ failures/hour}$$
+
 - **Step 3: Final Result.**
   Instantaneous failure rate at $t = 100\text{ h}$ is $0.0008\text{ failures/hour}$.
 
@@ -187,6 +230,7 @@ The rule $T = \sum_{i=1}^k X_i \sim \text{Gamma}(k, \beta)$ holds ONLY if all $k
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 # Gamma(alpha = 3, beta = 2) waiting time until 3rd event <= 1.5 seconds
 p_gamma <- pgamma(q = 1.5, shape = 3, rate = 2)
@@ -196,6 +240,7 @@ cat("Gamma P(T <= 1.5 s):", round(p_gamma, 4), "\n")
 p_weibull_surv <- pweibull(q = 1500, shape = 2, scale = 1000, lower.tail = FALSE)
 cat("Weibull Survival P(T > 1500 h):", round(p_weibull_surv, 4), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `Gamma P(T <= 1.5 s): 0.5768`
   `Weibull Survival P(T > 1500 h): 0.1054`

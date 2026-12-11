@@ -38,10 +38,14 @@ Unlike the Binomial distribution, the trials are **not independent** because the
     *   $n$: Number of items drawn (sample size)
     *   $k$: Number of success items in the sample
 *   **PMF:**
+
     $$P(X = k) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}}, \quad \max(0, n - (N - K)) \le k \le \min(n, K)$$
+
 *   **Expected Value:** $E[X] = n \cdot \frac{K}{N}$
 *   **Variance:**
+
     $$Var(X) = n \cdot \frac{K}{N} \cdot \left(1 - \frac{K}{N}\right) \cdot \left(\frac{N - n}{N - 1}\right)$$
+
     The term $\frac{N-n}{N-1}$ is known as the **finite population correction factor**.
 
 ---
@@ -57,6 +61,7 @@ Unlike the Binomial distribution, the trials are **not independent** because the
 - **Step 2: WIP State.**
   Formula: $P(X=4) = (1-p)^{4-1} p = (0.3)^3 \cdot ?$
 - **Step 3: Final Calculation.**
+
   $$P(X=4) = (0.3)^3 \cdot 0.7 = 0.027 \cdot 0.7 = 0.0189.$$
 
 ---
@@ -70,6 +75,7 @@ Unlike the Binomial distribution, the trials are **not independent** because the
 - **Step 2: WIP State.**
   Expected value $E[X] = \frac{1}{?}$
 - **Step 3: Final Calculation.**
+
   $$E[X] = \frac{1}{1/6} = 6 \text{ rolls}.$$
 
 ---
@@ -83,6 +89,7 @@ Unlike the Binomial distribution, the trials are **not independent** because the
 - **Step 2: WIP State.**
   Use the CDF formula: $P(X \le 3) = 1 - (1-p)^3 = 1 - (0.95)^3 = 1 - ?$
 - **Step 3: Final Calculation.**
+
   $$(0.95)^3 = 0.857375$$
   $$P(X \le 3) = 1 - 0.857375 = 0.142625 \approx 0.1426.$$
 
@@ -96,10 +103,14 @@ Unlike the Binomial distribution, the trials are **not independent** because the
   We want $P(X > 5)$, where $X \sim Geo(0.2)$.
 - **Step 2: WIP State.**
   The complement rule for "more than $k$ trials" is:
+
   $$P(X > k) = (1-p)^k$$
+
   So, $P(X > 5) = (1 - 0.2)^5 = (0.8)^5 = ?$
 - **Step 3: Final Calculation.**
+
   $$P(X > 5) = 0.32768 \approx 0.3277.$$
+
   *(Exam shortcut: "More than $k$" simply means the first $k$ trials were all failures. So the probability is just $(1-p)^k$. Never sum terms or use the CDF if you can avoid it!)*
 
 ---
@@ -112,8 +123,11 @@ Unlike the Binomial distribution, the trials are **not independent** because the
   We want the conditional probability $P(X = 8 | X > 5)$.
 - **Step 2: WIP State.**
   By the memoryless property of the Geometric distribution, the fact that 5 trials failed does not affect future trials. Thus, finding the first defect on the 8th trial (which is 3 additional trials) is equivalent to finding the first defect on the 3rd trial starting from scratch:
+
   $$P(X = 8 | X > 5) = P(X = 3) = (0.9)^2 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=3) = 0.81 \cdot 0.1 = 0.081.$$
 
 ---
@@ -129,7 +143,9 @@ Unlike the Binomial distribution, the trials are **not independent** because the
   - Successes in sample $k = 3$
 - **Step 2: WIP State.**
   We apply the Hypergeometric PMF:
+
   $$P(X = 3) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}} = \frac{\binom{4}{3} \binom{48}{2}}{\binom{52}{5}}$$
+
   - $\binom{4}{3} = 4$
   - $\binom{48}{2} = \frac{48 \cdot 47}{2} = 1128$
   - $\binom{52}{5} = ?$
@@ -147,7 +163,9 @@ Unlike the Binomial distribution, the trials are **not independent** because the
   - Population $N = 20$, Defectives (successes) $K = 4$, Sample size $n = 5$.
   - We want $P(X = 0)$ successes in the sample.
 - **Step 2: WIP State.**
+
   $$P(X = 0) = \frac{\binom{4}{0} \binom{16}{5}}{\binom{20}{5}} = \frac{1 \cdot \frac{16!}{5! \cdot 11!}}{\frac{20!}{5! \cdot 15!}} = \frac{4368}{?}$$
+
 - **Step 3: Final Calculation.**
   - $\binom{20}{5} = 15,504$
   - $P(X = 0) = \frac{4368}{15,504} \approx 0.2817$.
@@ -159,11 +177,16 @@ Unlike the Binomial distribution, the trials are **not independent** because the
 
 **Solution:**
 - **Step 1: Calculate Mean.**
+
   $$E[X] = n \cdot \frac{K}{N} = 5 \cdot \frac{4}{20} = 1$$
+
 - **Step 2: WIP State for Variance.**
+
   $$Var(X) = n \cdot \frac{K}{N} \cdot \left(1 - \frac{K}{N}\right) \cdot \left(\frac{N - n}{N - 1}\right)$$
   $$Var(X) = 5 \cdot \frac{4}{20} \cdot \left(1 - \frac{4}{20}\right) \cdot \left(\frac{20 - 5}{20 - 1}\right) = 1 \cdot 0.8 \cdot \frac{15}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$Var(X) = 0.8 \cdot \frac{15}{19} = \frac{12}{19} \approx 0.6316.$$
 
 ---
@@ -174,14 +197,20 @@ Unlike the Binomial distribution, the trials are **not independent** because the
 **Solution:**
 - **Step 1: Exact Hypergeometric calculation.**
   $N = 1000, K = 100, n = 10, k = 1$.
+
   $$P(X = 1) = \frac{\binom{100}{1} \binom{900}{9}}{\binom{1000}{10}} \approx 0.3899$$
+
 - **Step 2: WIP State for Binomial approximation.**
   Since the population $N$ is very large compared to the sample size $n$ ($n/N = 10/1000 = 0.01 \le 0.05$), we can approximate this using a Binomial model with $p = K/N = 0.1$.
+
   $$Y \sim B(10, 0.1)$$
   $$P(Y = 1) = \binom{10}{1} (0.1)^1 (0.9)^9 = 10 \cdot 0.1 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$(0.9)^9 = 0.38742$$
   $$P(Y=1) = 1 \cdot 0.38742 = 0.3874$$
+
   **Comparison:** The difference is very small ($0.3899 - 0.3874 = 0.0025$). This illustrates why the Binomial approximation is highly accurate when the sample is less than 5% of the population.
 
 ---

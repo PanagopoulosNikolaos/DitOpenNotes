@@ -127,8 +127,11 @@ $$\binom{n}{r_1, r_2, \dots, r_k} = \frac{n!}{r_1! \cdot r_2! \dots r_k!}$$
 - **Step 1: Set up the partition.**
   This is a partition of $n=10$ objects into cells of sizes $r_1=5, r_2=3, r_3=2$.
 - **Step 2: WIP State.**
+
   $$\binom{10}{5, 3, 2} = \frac{10!}{5! \cdot 3! \cdot 2!} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5!}{5! \cdot (3 \cdot 2 \cdot 1) \cdot (2 \cdot 1)} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 6 \cdot 2 = 12$$
   $$\text{Numerator} = 30240$$
   $$\text{Total ways} = \frac{30240}{12} = 2520 \text{ ways}.$$
@@ -144,8 +147,11 @@ $$\binom{n}{r_1, r_2, \dots, r_k} = \frac{n!}{r_1! \cdot r_2! \dots r_k!}$$
   Frequencies: P (1), R (1), O (1), B (2), A (1), I (2), L (1), T (1), Y (1).
 - **Step 2: WIP State.**
   We apply the permutation of identical objects formula:
+
   $$\text{Total permutations} = \frac{11!}{1! \cdot 1! \cdot 1! \cdot 2! \cdot 1! \cdot 2! \cdot 1! \cdot 1! \cdot 1!} = \frac{11!}{2! \cdot 2!} = \frac{39,916,800}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Total permutations} = \frac{39,916,800}{4} = 9,979,200 \text{ words}.$$
 
 ---
@@ -157,8 +163,11 @@ $$\binom{n}{r_1, r_2, \dots, r_k} = \frac{n!}{r_1! \cdot r_2! \dots r_k!}$$
 - **Step 1: Identify circular permutation.**
   For circular permutations of $n$ distinct objects, we fix one person's position to eliminate rotational equivalence, leaving $(n-1)!$ arrangements.
 - **Step 2: WIP State.**
+
   $$\text{Arrangements} = (6 - 1)! = ?!$$
+
 - **Step 3: Final Calculation.**
+
   $$5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120 \text{ ways}.$$
 
 ---
@@ -171,8 +180,11 @@ $$\binom{n}{r_1, r_2, \dots, r_k} = \frac{n!}{r_1! \cdot r_2! \dots r_k!}$$
   We are selecting $r = 6$ donuts from $n = 4$ types, where order does not matter and repetition is allowed.
 - **Step 2: WIP State.**
   Use the combination with replacement formula:
+
   $$\binom{n + r - 1}{r} = \binom{4 + 6 - 1}{6} = \binom{9}{6} = \frac{9!}{6! \cdot 3!} = \frac{9 \cdot 8 \cdot 7}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 3 \cdot 2 \cdot 1 = 6$$
   $$\text{Total ways} = \frac{504}{6} = 84 \text{ ways}.$$
 
@@ -186,8 +198,11 @@ $$\binom{n}{r_1, r_2, \dots, r_k} = \frac{n!}{r_1! \cdot r_2! \dots r_k!}$$
   Any path requires exactly 5 Right (R) moves and 4 Up (U) moves, totaling $n = 9$ moves.
 - **Step 2: WIP State.**
   We need to choose which 5 of the 9 moves are R (the rest will be U):
+
   $$\text{Paths} = \binom{9}{5} = \frac{9!}{5! \cdot 4!} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 4 \cdot 3 \cdot 2 \cdot 1 = 24$$
   $$\text{Total paths} = \frac{3024}{24} = 126 \text{ paths}.$$
 
@@ -216,7 +231,9 @@ $$\binom{n}{r_1, r_2, \dots, r_k} = \frac{n!}{r_1! \cdot r_2! \dots r_k!}$$
 
 **Solution:**
 - **Step 1: Compute total hands.**
+
   $$|\Omega| = \binom{52}{5} = 2,598,960$$
+
 - **Step 2: WIP State.**
   To get a Four of a Kind:
   1. Choose the rank of the four cards: $\binom{13}{1} = 13$ ways.

@@ -12,8 +12,8 @@ For any normal distribution $X \sim N(\mu, \sigma^2)$:
 ### Breakdown of Areas
 Since the normal curve is symmetric, we can split these intervals:
 *   $\mu$ to $\mu + 1\sigma$: **34%**
-*   $\mu + 1\sigma$ to $\mu + 2\sigma$: **13.5%** ($ (95 - 68) / 2 $)
-*   $\mu + 2\sigma$ to $\mu + 3\sigma$: **2.35%** ($ (99.7 - 95) / 2 $)
+*   $\mu + 1\sigma$ to $\mu + 2\sigma$: **13.5%** ($(95 - 68) / 2$)
+*   $\mu + 2\sigma$ to $\mu + 3\sigma$: **2.35%** ($(99.7 - 95) / 2$)
 *   Beyond $\mu + 3\sigma$: **0.15%**
 
 > **Shortcut:** Use the Empirical Rule for "clean" multiples of $\sigma$. If the value is not exactly 1, 2, or 3 standard deviations away, you **must** use the Z-table.

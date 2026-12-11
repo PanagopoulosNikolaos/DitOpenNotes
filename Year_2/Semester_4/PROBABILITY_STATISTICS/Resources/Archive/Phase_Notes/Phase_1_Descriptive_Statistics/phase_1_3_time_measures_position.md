@@ -7,13 +7,17 @@ Measures of position (or quantiles) are values that divide a sorted dataset into
 ## 1. Core Formulas (Time Context)
 
 ### Quantile Position (Ungrouped)
+
 $$P = \frac{k(n+1)}{N_{parts}}$$
+
 *   $k$: Quantile number (e.g., 1, 2, 3 for quartiles).
 *   $n$: Total number of observations.
 *   $N_{parts}$: 4 for quartiles, 100 for percentiles.
 
 ### Quantile Formula (Grouped Data)
+
 $$Q = L + \left( \frac{\text{Position} - F_{i-1}}{f_i} \right) \cdot w$$
+
 Where:
 *   **Position** = $\frac{k \cdot n}{4}$ for quartiles or $\frac{k \cdot n}{100}$ for percentiles.
 *   $L$ and $w$ are in the chosen time unit (e.g., ms, s).
@@ -66,6 +70,7 @@ Do not convert the **position** (which is a count), only the **value**.
 1.  Order: `10, 20, 30, 40, 50`. $n=5$.
 2.  Position $P = \frac{80(5+1)}{100} = 4.8$.
 3.  Interpolate between 4th (40 s) and 5th (50 s):
+
 $$P_{80} = 40 + 0.8 \cdot (50 - 40) = 40 + 8 = \mathbf{48\text{ s}}$$
 
 > **Interpretation:** 80% of executions completed within 48 seconds.
@@ -101,6 +106,7 @@ $$P_{80} = 40 + 0.8 \cdot (50 - 40) = 40 + 8 = \mathbf{48\text{ s}}$$
 **Problem:** Using results from Ex 3 and 4 ($Q_1=15.83\text{ ms},\ Q_3=33.33\text{ ms}$), find the $IQR$.
 
 **Solution:**
+
 $$IQR = Q_3 - Q_1 = 33.33 - 15.83 = \mathbf{17.50\text{ ms}}$$
 
 > **Interpretation:** The middle 50% of requests span 17.50 ms. A small IQR indicates consistent latency.
@@ -115,6 +121,7 @@ $$IQR = Q_3 - Q_1 = 33.33 - 15.83 = \mathbf{17.50\text{ ms}}$$
 1.  Position = $(10 \cdot 100)/100 = 10$.
 2.  $P_{10}$ class is $[0, 20)\text{ ms}$ since $15 \ge 10$.
 3.  $L=0,\ w=20,\ f_i=15,\ F_{i-1}=0$.
+
 $$P_{10} = 0 + \left( \frac{10 - 0}{15} \right) \cdot 20 = \frac{200}{15} \approx \mathbf{13.33\text{ ms}}$$
 
 > **Interpretation:** 10% of requests completed within 13.33 ms (the p10 latency).
@@ -140,8 +147,10 @@ Deciles divide into 10 parts. $D_7 = P_{70}$.
 
 **Solution:**
 Set $P_k = 45\text{ ms}$ and solve for $k$:
+
 $$45 = 40 + \left( \frac{\frac{k \cdot 50}{100} - 30}{10} \right) \cdot 10$$
 $$5 = 0.5k - 30 \Rightarrow 0.5k = 35 \Rightarrow k = 70$$
+
 The latency of 45 ms is at the **70th percentile** ($P_{70}$).
 
 > **Interpretation:** A request taking 45 ms is faster than 70% of all requests.
@@ -186,6 +195,7 @@ fivenum(latency_ms)
 ```
 
 **Expected output:**
+
 ```
 p50 (median): 142 ms
 p90: 190 ms

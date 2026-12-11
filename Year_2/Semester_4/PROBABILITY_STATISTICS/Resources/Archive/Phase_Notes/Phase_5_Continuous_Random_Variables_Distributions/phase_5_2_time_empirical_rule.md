@@ -9,12 +9,15 @@ The Empirical Rule (also known as the 3-Sigma Rule) provides quick estimates of 
 If continuous time duration $T$ follows a symmetric, bell-shaped distribution with mean $\mu_T$ and standard deviation $\sigma_T$:
 
 1. **68% Rule ($\pm 1\sigma_T$):** Approximately **68.27%** of all execution times fall within 1 standard deviation of the mean:
+
    $$\boxed{[\mu_T - \sigma_T, \mu_T + \sigma_T] \implies P(\mu_T - \sigma_T \le T \le \mu_T + \sigma_T) \approx 0.6827}$$
 
 2. **95% Rule ($\pm 2\sigma_T$):** Approximately **95.45%** of all execution times fall within 2 standard deviations of the mean:
+
    $$\boxed{[\mu_T - 2\sigma_T, \mu_T + 2\sigma_T] \implies P(\mu_T - 2\sigma_T \le T \le \mu_T + 2\sigma_T) \approx 0.9545}$$
 
 3. **99.7% Rule ($\pm 3\sigma_T$):** Approximately **99.73%** of all execution times fall within 3 standard deviations of the mean:
+
    $$\boxed{[\mu_T - 3\sigma_T, \mu_T + 3\sigma_T] \implies P(\mu_T - 3\sigma_T \le T \le \mu_T + 3\sigma_T) \approx 0.9973}$$
 
 ---
@@ -48,10 +51,14 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Apply 1-sigma bounds.**
+
   $$\text{Lower} = 150 - 20 = 130\text{ ms}$$
   $$\text{Upper} = 150 + 20 = 170\text{ ms}$$
+
 - **Step 2: WIP State.**
+
   $$[\mu_T - \sigma_T, \mu_T + \sigma_T] = [130, 170]$$
+
 - **Step 3: Final Result.**
   $68\%$ of request latencies lie between $130\text{ ms}$ and $170\text{ ms}$.
 
@@ -62,11 +69,14 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Express $600\text{ ms}$ in terms of $\sigma_T$.**
+
   $$600 = 500 + 2(50) = \mu_T + 2\sigma_T$$
+
 - **Step 2: WIP State.**
   Total outside area for $\pm 2\sigma_T = 100\% - 95.45\% = 4.55\%$.
   Upper tail area = $4.55\% / 2 = ?$
 - **Step 3: Final Result.**
+
   $$P(T > 600) \approx 2.28\%$$
 
 ---
@@ -76,9 +86,13 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Compute $3\sigma_T$ bound.**
+
   $$\text{Threshold} = 40 + 3(6) = 40 + 18$$
+
 - **Step 2: WIP State.**
+
   $$\text{Threshold} = 58\text{ ms}$$
+
 - **Step 3: Final Result.**
   Packets exceeding $58\text{ ms}$ are flagged. Only approx $0.135\%$ of normal packets exceed this duration.
 
@@ -89,12 +103,15 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Convert bounds to standard deviations.**
+
   $$1.1 = 2 - 3(0.3) = \mu_T - 3\sigma_T$$
   $$2.9 = 2 + 3(0.3) = \mu_T + 3\sigma_T$$
+
 - **Step 2: WIP State.**
   Proportion inside bounds $= 99.73\%$.
   Proportion outside bounds $= 100\% - 99.73\% = 0.27\% = 0.0027$.
 - **Step 3: Final Result.**
+
   $$\text{Expected count} = 10{,}000 \times 0.0027 = 27 \text{ requests}$$
 
 ---
@@ -108,8 +125,11 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 - **Step 2: WIP State.**
   Total area in $[\mu_T - 1\sigma_T, \mu_T + 1\sigma_T] = 68.27\%$.
   By symmetry around mean, half of this area lies in $[\mu_T, \mu_T + 1\sigma_T]$.
+
   $$\text{Area} = 68.27\% / 2 = ?$$
+
 - **Step 3: Final Result.**
+
   $$P(100 \le T \le 115) \approx 34.14\%$$
 
 ---
@@ -119,13 +139,18 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Decompose interval at the mean $\mu_T = 12$.**
+
   $$\text{Left half: } [10, 12] = [\mu_T - 1\sigma_T, \mu_T]$$
   $$\text{Right half: } [12, 16] = [\mu_T, \mu_T + 2\sigma_T]$$
+
 - **Step 2: WIP State.**
   Left area $= 68.27\% / 2 = 34.135\%$
   Right area $= 95.45\% / 2 = 47.725\%$
+
   $$\text{Total probability} = 34.135\% + 47.725\% = ?$$
+
 - **Step 3: Final Result.**
+
   $$P(10 \le T \le 16) \approx 81.86\%$$
 
 ---
@@ -135,10 +160,13 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Express $26\text{ min}$ in terms of $\sigma_T$.**
+
   $$26 = 30 - 1(4) = \mu_T - 1\sigma_T$$
+
 - **Step 2: WIP State.**
   Lower tail area $= (100\% - 68.27\%) / 2 = 31.73\% / 2 = ?$
 - **Step 3: Final Result.**
+
   $$P(T < 26) \approx 15.87\%$$
 
 ---
@@ -148,7 +176,9 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Compute lower bound.**
+
   $$\mu_T - 2\sigma_T = 10 - 2(6) = -2\text{ ms}$$
+
 - **Step 2: Evaluate physical validity.**
   Physical time $T$ cannot be negative ($T \ge 0$).
 - **Step 3: Final Result.**
@@ -161,9 +191,13 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: Apply 2-sigma rule.**
+
   $$\text{Range} = [\mu_T - 2\sigma_T, \mu_T + 2\sigma_T] = [8 - 2(1), 8 + 2(1)]$$
+
 - **Step 2: WIP State.**
+
   $$\text{Range} = [6\text{ ms}, 10\text{ ms}]$$
+
 - **Step 3: Final Result.**
   $95.45\%$ of writes occur between $6\text{ ms}$ and $10\text{ ms}$.
 
@@ -174,6 +208,7 @@ In performance engineering, high latency ($T > \mu_T + 2\sigma_T$) represents a 
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(42)
 mu_t <- 100
@@ -189,6 +224,7 @@ cat("Within 1 SD:", round(p1 * 100, 2), "%\n")
 cat("Within 2 SD:", round(p2 * 100, 2), "%\n")
 cat("Within 3 SD:", round(p3 * 100, 2), "%\n")
 ```
+
 - **Step 2: Execution Output.**
   `Within 1 SD: 68.25 %`
   `Within 2 SD: 95.44 %`

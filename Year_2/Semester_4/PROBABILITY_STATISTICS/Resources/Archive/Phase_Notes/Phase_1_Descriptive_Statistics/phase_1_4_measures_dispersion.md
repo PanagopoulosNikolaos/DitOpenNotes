@@ -7,13 +7,17 @@ Measures of dispersion (or variability) describe how "spread out" the values in 
 ## 1. Core Formulas
 
 ### Sample Variance ($s^2$)
+
 $$s^2 = \frac{\sum (x_i - \bar{x})^2}{n - 1} \quad \text{or} \quad s^2 = \frac{\sum f_i(x_i - \bar{x})^2}{n - 1}$$
 
 ### Shortcut Variance Formula (Grouped)
+
 $$s^2 = \frac{\sum f_i \cdot x_i^2 - \frac{(\sum f_i \cdot x_i)^2}{n}}{n - 1}$$
 
 ### Coefficient of Variation ($CV$)
+
 $$CV = \frac{s}{\bar{x}} \cdot 100\%$$
+
 *(Used to compare dispersion between datasets with different units or means.)*
 
 ---
@@ -55,6 +59,7 @@ $$CV = \frac{s}{\bar{x}} \cdot 100\%$$
 **Problem:** $\sum f_i(x_i - \bar{x})^2 = 610, n=10$. Find sample variance.
 
 **Solution:**
+
 $$s^2 = 610 / (10 - 1) = 610 / 9 \approx \mathbf{67.78}$$
 
 ---
@@ -63,6 +68,7 @@ $$s^2 = 610 / (10 - 1) = 610 / 9 \approx \mathbf{67.78}$$
 **Problem:** $\sum f_i x_i = 100, \sum f_i x_i^2 = 2500, n=5$. Find $s^2$.
 
 **Solution:**
+
 $$s^2 = \frac{2500 - \frac{100^2}{5}}{5 - 1} = \frac{2500 - 2000}{4} = \frac{500}{4} = \mathbf{125}$$
 
 ---

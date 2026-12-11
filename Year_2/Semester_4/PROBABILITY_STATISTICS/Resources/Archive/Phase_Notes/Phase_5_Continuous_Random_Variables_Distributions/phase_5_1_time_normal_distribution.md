@@ -37,7 +37,9 @@ $$P(T \le t) = P\left(Z \le \frac{t - \mu_T}{\sigma_T}\right) = \Phi(z)$$
 
 1. **Symmetry:** The density curve is symmetric around $t = \mu_T$. $P(T \le \mu_T) = P(T \ge \mu_T) = 0.5$.
 2. **Linear Transformation:** If $T \sim N(\mu_T, \sigma_T^2)$ is scaled by a constant factor $a$ (e.g., converting seconds to milliseconds via $a = 1000$) and shifted by $b$, then:
+
    $$Y = aT + b \sim N(a\mu_T + b, a^2 \sigma_T^2)$$
+
 3. **Probability of Exact Points:** For any continuous RV $T$, $P(T = t) = 0$ for any specific timestamp $t$. Probabilities are non-zero only over duration intervals $[t_1, t_2]$.
 
 ---
@@ -62,10 +64,15 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Compute z-score.**
+
   $$z = \frac{100 - 120}{15} = \frac{-20}{15} = -1.333$$
+
 - **Step 2: WIP State.**
+
   $$P(T \le 100) = \Phi(-1.33) \approx 0.0918$$
+
 - **Step 3: Final Result.**
+
   $$P(T \le 100) = 0.0918 \text{ (9.18\%)}$$
 
 ---
@@ -75,12 +82,17 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Compute z-scores for both endpoints.**
+
   $$z_1 = \frac{2.0 - 2.5}{0.4} = -1.25$$
   $$z_2 = \frac{3.1 - 2.5}{0.4} = +1.50$$
+
 - **Step 2: WIP State.**
+
   $$\Phi(1.50) = 0.9332, \quad \Phi(-1.25) = 0.1056$$
   $$P(2.0 \le T \le 3.1) = \Phi(1.50) - \Phi(-1.25) = 0.9332 - 0.1056$$
+
 - **Step 3: Final Result.**
+
   $$P(2.0 \le T \le 3.1) = 0.8276 \text{ (82.76\%)}$$
 
 ---
@@ -92,9 +104,12 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 - **Step 1: Find standard normal quantile $z_{0.99}$.**
   From z-tables, $\Phi(2.326) = 0.99$.
 - **Step 2: WIP State.**
+
   $$t_{99} = \mu_T + z_{0.99} \cdot \sigma_T = 50 + (2.326)(10)$$
   $$t_{99} = 50 + 23.26 = ?$$
+
 - **Step 3: Final Result.**
+
   $$t_{99} = 73.26\text{ ms}$$
 
 ---
@@ -104,12 +119,17 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Transform parameters.**
+
   $$\mu_{\text{ms}} = 12 \times 1000 = 12{,}000\text{ ms}$$
   $$\sigma_{\text{ms}} = 2 \times 1000 = 2{,}000\text{ ms}$$
+
 - **Step 2: WIP State.**
+
   $$z = \frac{15{,}000 - 12{,}000}{2{,}000} = \frac{3000}{2000} = 1.50$$
   $$P(T_{\text{ms}} > 15{,}000) = 1 - \Phi(1.50) = 1 - 0.9332$$
+
 - **Step 3: Final Result.**
+
   $$P(T_{\text{ms}} > 15{,}000) = 0.0668 \text{ (6.68\%)}$$
 
 ---
@@ -119,10 +139,15 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Calculate z-score.**
+
   $$z = \frac{60 - 45}{5} = 3.00$$
+
 - **Step 2: WIP State.**
+
   $$P(T > 60) = 1 - \Phi(3.00) = 1 - 0.99865$$
+
 - **Step 3: Final Result.**
+
   $$P(T > 60) = 0.00135 \text{ (0.135\%)}$$
 
 ---
@@ -132,11 +157,16 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Set up interval bounds.**
+
   $$z_1 = -0.5, \quad z_2 = +0.5$$
+
 - **Step 2: WIP State.**
+
   $$\Phi(0.5) = 0.6915, \quad \Phi(-0.5) = 0.3085$$
   $$P(\mu - 0.5\sigma \le T \le \mu + 0.5\sigma) = 0.6915 - 0.3085$$
+
 - **Step 3: Final Result.**
+
   $$P(\text{within } \pm 0.5\sigma) = 0.3830 \text{ (38.30\%)}$$
 
 ---
@@ -148,9 +178,12 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 - **Step 1: Identify outer tail areas.**
   Each tail contains $\frac{1 - 0.95}{2} = 0.025$. Thus $z_{0.975} = 1.96$.
 - **Step 2: WIP State.**
+
   $$c = z \cdot \sigma_T = 1.96 \times 20 = 39.2\text{ ms}$$
   $$\text{Interval} = [200 - 39.2, 200 + 39.2]$$
+
 - **Step 3: Final Result.**
+
   $$\text{Interval} = [160.8\text{ ms}, 239.2\text{ ms}]$$
 
 ---
@@ -160,12 +193,17 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Compute total mean and variance.**
+
   $$\mu_{\text{total}} = 30 + 50 = 80\text{ ms}$$
   $$\sigma_{\text{total}}^2 = 9 + 16 = 25 \implies \sigma_{\text{total}} = 5\text{ ms}$$
+
 - **Step 2: WIP State.**
+
   $$z = \frac{90 - 80}{5} = \frac{10}{5} = 2.00$$
   $$P(T_{\text{total}} \le 90) = \Phi(2.00) = 0.9772$$
+
 - **Step 3: Final Result.**
+
   $$P(T_{\text{total}} \le 90) = 0.9772 \text{ (97.72\%)}$$
 
 ---
@@ -175,11 +213,17 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 
 **Solution:**
 - **Step 1: Calculate z-score at $t = 0$.**
+
   $$z = \frac{0 - 10}{4} = -2.50$$
+
 - **Step 2: WIP State.**
+
   $$P(T < 0) = \Phi(-2.50) = 0.0062$$
+
 - **Step 3: Final Result.**
+
   $$P(T < 0) = 0.0062 \text{ (0.62\%)}$$
+
   *Conclusion:* Because $0.62\%$ is non-zero, $0.62\%$ of probability weight falls in physically impossible negative time. A truncated model should be considered if high precision is required.
 
 ---
@@ -191,6 +235,7 @@ When converting time units (e.g., seconds to milliseconds, $a = 1000$):
 - **Step 1: Identify parameters.**
   Mean `mean_t = 100`, Standard Deviation `sd_t = 8`.
 - **Step 2: R Code Implementation.**
+
 ```r
 # Parameters for response time in ms
 mean_t <- 100
@@ -204,6 +249,7 @@ cat("P(T <= 115 ms):", round(p_115, 4), "\n")
 p95_limit <- qnorm(p = 0.95, mean = mean_t, sd = sd_t)
 cat("95th percentile limit:", round(p95_limit, 2), "ms\n")
 ```
+
 - **Step 3: Output Execution.**
   `P(T <= 115 ms): 0.9699`
   `95th percentile limit: 113.16 ms`

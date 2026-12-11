@@ -28,6 +28,7 @@ Where:
 * $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ = binomial coefficient
 
 ### Mean and Variance of Active Time Slots
+
 $$\boxed{E[X] = n \cdot p}$$
 
 $$\boxed{V(X) = n \cdot p \cdot (1-p)}$$
@@ -66,6 +67,7 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 - **Two outcomes:** Error-free or Error. Passed.
 - **Constant $p$:** $p = 0.90$. Passed.
 - **Calculations:**
+
   $$E[X] = n \cdot p = 8 \cdot 0.90 = 7.2\text{ slots}$$
   $$V(X) = n \cdot p(1-p) = 8 \cdot 0.90 \cdot 0.10 = 0.72\text{ slots}^2$$
 
@@ -76,11 +78,16 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 
 **Solution:**
 - **Step 1: Set up PMF formula ($X \sim B(5, 0.20)$).**
+
   $$P(X=2) = \binom{5}{2} (0.20)^2 (0.80)^3$$
+
 - **Step 2: WIP State.**
+
   $$\binom{5}{2} = 10$$
   $$P(X=2) = 10 \cdot 0.04 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$(0.80)^3 = 0.512$$
   $$P(X=2) = 10 \cdot 0.04 \cdot 0.512 = 0.2048$$
 
@@ -91,10 +98,15 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 
 **Solution:**
 - **Step 1: Apply $P(X=0) = (1-p)^n$.**
+
   $$P(X=0) = \binom{6}{0} (0.05)^0 (0.95)^6 = 1 \cdot 1 \cdot (0.95)^6$$
+
 - **Step 2: WIP State.**
+
   $$(0.95)^6 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=0) = 0.7351 \text{ (73.51\%)}$$
 
 ---
@@ -104,10 +116,15 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 
 **Solution:**
 - **Step 1: Apply $P(X=n) = p^n$.**
+
   $$P(X=6) = \binom{6}{6} (0.05)^6 (0.95)^0 = (0.05)^6$$
+
 - **Step 2: WIP State.**
+
   $$(0.05)^6 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=6) = 0.000000015625 \text{ (Extremely unlikely)}$$
 
 ---
@@ -117,11 +134,16 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 
 **Solution:**
 - **Step 1: Apply complement rule.**
+
   $$P(X \ge 1) = 1 - P(X=0)$$
+
 - **Step 2: WIP State.**
   From Ex 3, $P(X=0) = 0.7351$.
+
   $$P(X \ge 1) = 1 - 0.7351 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X \ge 1) = 0.2649 \text{ (26.49\%)}$$
 
 ---
@@ -131,12 +153,17 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 
 **Solution:**
 - **Step 1: Sum $P(X=0) + P(X=1) + P(X=2)$.**
+
   $$P(X=0) = (0.70)^4 = 0.2401$$
   $$P(X=1) = \binom{4}{1}(0.30)^1(0.70)^3 = 4 \cdot 0.30 \cdot 0.343 = 0.4116$$
   $$P(X=2) = \binom{4}{2}(0.30)^2(0.70)^2 = 6 \cdot 0.09 \cdot 0.49 = 0.2646$$
+
 - **Step 2: WIP State.**
+
   $$P(X \le 2) = 0.2401 + 0.4116 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X \le 2) = 0.2401 + 0.4116 + 0.2646 = 0.9163$$
 
 ---
@@ -146,11 +173,17 @@ If network congestion causes $p$ to drop during peak hours (e.g., $p = 0.9$ in s
 
 **Solution:**
 - **Step 1: Set up mean equation.**
+
   $$E[X] = n \cdot p \implies 10 = n \cdot 0.25$$
+
 - **Step 2: WIP State.**
+
   $$n = \frac{10}{0.25} = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$n = 40 \text{ time slots}$$
+
   Variance: $V(X) = 40 \cdot 0.25 \cdot 0.75 = 7.5\text{ slots}^2$.
 
 ---
@@ -177,11 +210,16 @@ Sum check: $0.0625 + 0.2500 + 0.3750 + 0.2500 + 0.0625 = 1.0000$. Verified.
 
 **Solution:**
 - **Step 1: Evaluate $P(X=9)$ and $P(X=10)$.**
+
   $$P(X=9) = \binom{10}{9} (0.30)^9 (0.70)^1 = 10 \cdot (0.000019683) \cdot 0.70 = 0.0001378$$
   $$P(X=10) = \binom{10}{10} (0.30)^{10} (0.70)^0 = 1 \cdot (0.0000059049) \cdot 1 = 0.0000059$$
+
 - **Step 2: WIP State.**
+
   $$P(X > 8) = 0.0001378 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X > 8) = 0.0001378 + 0.0000059 = 0.0001437$$
 
 ---

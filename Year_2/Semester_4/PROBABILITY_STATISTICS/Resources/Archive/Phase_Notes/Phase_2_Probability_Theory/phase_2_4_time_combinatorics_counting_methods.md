@@ -55,11 +55,13 @@ $$P(n; n_1, n_2, \dots, n_k) = \frac{n!}{n_1! \cdot n_2! \dots n_k!}$$
 A combination is a selection without regard to order.
 
 ### 3.1 Combinations of Distinct Time Slots (Without Replacement)
+
 $$C(n, r) = \binom{n}{r} = \frac{n!}{r!(n-r)!}$$
 
 > **Time example:** Choose 3 time slots from 8 available slots for processing (order does not matter). $\binom{8}{3} = 56$ ways.
 
 ### 3.2 Combinations with Replacement
+
 $$C^{R}(n, r) = \binom{n + r - 1}{r} = \frac{(n + r - 1)!}{r!(n - 1)!}$$
 
 > **Time example:** Select 6 time intervals from 4 types (repetition allowed, order does not matter). $\binom{4+6-1}{6} = \binom{9}{6} = 84$ ways.
@@ -125,8 +127,11 @@ When computing $P(A) = |A|/|\Omega|$ for time-based problems, ensure both $|A|$ 
 - **Step 1: Identify the model.**
   We select 3 slots from 8, where order does not matter (maintenance is the same regardless of which slot is "first").
 - **Step 2: WIP State.**
+
   $$\binom{8}{3} = \frac{8!}{3! \cdot 5!} = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = \frac{336}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 6$$
   $$\text{Total ways} = \frac{336}{6} = 56 \text{ ways.}$$
 
@@ -158,8 +163,11 @@ When computing $P(A) = |A|/|\Omega|$ for time-based problems, ensure both $|A|$ 
 - **Step 1: Set up the partition.**
   This is a partition of $n=10$ objects into cells of sizes $r_1=5, r_2=3, r_3=2$.
 - **Step 2: WIP State.**
+
   $$\binom{10}{5, 3, 2} = \frac{10!}{5! \cdot 3! \cdot 2!} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5!}{5! \cdot (3 \cdot 2 \cdot 1) \cdot (2 \cdot 1)} = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 6 \cdot 2 = 12$$
   $$\text{Numerator} = 30240$$
   $$\text{Total ways} = \frac{30240}{12} = 2520 \text{ ways.}$$
@@ -175,8 +183,11 @@ When computing $P(A) = |A|/|\Omega|$ for time-based problems, ensure both $|A|$ 
   Total intervals $n = 10$.
   Frequencies: 1s (4), 2s (3), 5s (2), 10s (1).
 - **Step 2: WIP State.**
+
   $$\text{Total timelines} = \frac{10!}{4! \cdot 3! \cdot 2! \cdot 1!} = \frac{3\,628\,800}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 24 \cdot 6 \cdot 2 \cdot 1 = 288$$
   $$\text{Total timelines} = \frac{3\,628\,800}{288} = 12\,600 \text{ timelines.}$$
 
@@ -190,8 +201,11 @@ When computing $P(A) = |A|/|\Omega|$ for time-based problems, ensure both $|A|$ 
 - **Step 1: Identify circular permutation.**
   For circular permutations of $n$ distinct objects, fix one position to eliminate rotational equivalence, leaving $(n-1)!$ arrangements.
 - **Step 2: WIP State.**
+
   $$\text{Arrangements} = (6 - 1)! = ?!$$
+
 - **Step 3: Final Calculation.**
+
   $$5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120 \text{ ways.}$$
 
 > **Gotcha reminder:** On a circular timeline (24-hour shift cycle), rotations are identical. This is why we use $(n-1)!$ instead of $n!$.
@@ -206,8 +220,11 @@ When computing $P(A) = |A|/|\Omega|$ for time-based problems, ensure both $|A|$ 
 - **Step 1: Identify model parameters.**
   We are selecting $r = 6$ intervals from $n = 4$ types, where order does not matter and repetition is allowed.
 - **Step 2: WIP State.**
+
   $$\binom{n + r - 1}{r} = \binom{4 + 6 - 1}{6} = \binom{9}{6} = \frac{9!}{6! \cdot 3!} = \frac{9 \cdot 8 \cdot 7}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 3 \cdot 2 \cdot 1 = 6$$
   $$\text{Total ways} = \frac{504}{6} = 84 \text{ ways.}$$
 
@@ -222,8 +239,11 @@ When computing $P(A) = |A|/|\Omega|$ for time-based problems, ensure both $|A|$ 
   Any path requires exactly 5 Right (R) moves and 4 Up (U) moves, totaling $n = 9$ moves.
 - **Step 2: WIP State.**
   Choose which 5 of the 9 moves are R:
+
   $$\text{Paths} = \binom{9}{5} = \frac{9!}{5! \cdot 4!} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$\text{Denominator} = 4 \cdot 3 \cdot 2 \cdot 1 = 24$$
   $$\text{Total paths} = \frac{3024}{24} = 126 \text{ paths.}$$
 
@@ -269,6 +289,7 @@ factorial(6 - 1)
 ```
 
 **Expected output:**
+
 ```
 [1] 56        # choose(8, 3)
 [1] 60        # P(5, 3)
@@ -290,6 +311,6 @@ factorial(6 - 1)
 | "How many ways to choose $r$ intervals from $n$ types?" (repetition allowed) | Combination with replacement | $\binom{n+r-1}{r}$ |
 | "How many ways to distribute $n$ slots into groups?" | Multinomial | $\frac{n!}{r_1! \cdot r_2! \dots r_k!}$ |
 | "How many circular shift arrangements?" | Circular permutation | $(n-1)!$ |
-| "Probability of a time sum?" | Count favorable + total, then divide | $P = \frac{|A|}{|\Omega|}$ |
+| "Probability of a time sum?" | Count favorable + total, then divide | $P = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$ |
 
 > **Critical:** Always ask yourself: "Does the order of time slots matter?" If yes, use permutations. If no, use combinations. This single question resolves 90% of combinatorics confusion in time-based problems.

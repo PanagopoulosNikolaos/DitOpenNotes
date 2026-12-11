@@ -9,13 +9,20 @@ Data organization is the first step in descriptive statistics. It involves trans
 Before building a table, we must understand the four types of frequencies. The notation is identical to the general case, but the values $x_i$ now represent **time measurements** (e.g., seconds, milliseconds, nanoseconds).
 
 *   **Absolute Frequency ($f_i$):** The number of times a specific time value or time interval occurs. The sum of all absolute frequencies equals the total number of observations ($n$):
+
     $$\sum_{i=1}^{k} f_i = n$$
+
 *   **Relative Frequency ($h_i$):** The proportion or percentage of the total data that a time value represents:
+
     $$h_i = \frac{f_i}{n}$$
+
     The sum of all relative frequencies must always equal 1 (or 100%): $\sum h_i = 1$.
 *   **Cumulative Absolute Frequency ($F_i$):** The running total of absolute frequencies up to a certain point:
+
     $$F_i = f_1 + f_2 + \dots + f_i$$
+
 *   **Cumulative Relative Frequency ($H_i$):** The running total of relative frequencies:
+
     $$H_i = h_1 + h_2 + \dots + h_i \quad \text{or} \quad H_i = \frac{F_i}{n}$$
 
 > **Time-specific note:** Cumulative frequency is especially meaningful for duration data. $F_i$ tells us how many events took **at most** the upper boundary of class $i$ to complete. $H_i$ gives the proportion of events that finished within that time bound.
@@ -132,8 +139,10 @@ Intervals: $[150, 165)\text{ ms}$ and $[165, 180]\text{ ms}$.
 **Problem:** For $n=40$ execution time observations (in seconds), find the ideal number of classes $k$.
 
 **Solution:**
+
 $$k = 1 + 3.322 \cdot \log_{10}(40)$$
 $$k = 1 + 3.322 \cdot (1.602) \approx 1 + 5.32 = 6.32$$
+
 Rounding up, we use **7 classes**.
 
 > **Time note:** Once $k$ is determined, compute $w = R/k$ in the chosen time unit. If execution times range from $0.1\text{ s}$ to $2.5\text{ s}$, then $R = 2.4\text{ s}$ and $w = 2.4/7 \approx 0.343\text{ s}$. Rounding up to $0.35\text{ s}$ gives clean intervals.
@@ -146,6 +155,7 @@ Rounding up, we use **7 classes**.
 
 **Solution:**
 Since $F_3 = f_1 + f_2 + f_3$ and $F_2 = f_1 + f_2$:
+
 $$f_3 = F_3 - F_2 = 18 - 12 = 6$$
 
 **Interpretation:** 6 observations fell into the third time interval. If the third interval is $[200, 300)\text{ ms}$, then 6 requests had response times between 200 and 300 ms.

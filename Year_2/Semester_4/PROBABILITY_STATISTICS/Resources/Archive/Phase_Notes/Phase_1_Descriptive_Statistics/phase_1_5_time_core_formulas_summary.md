@@ -7,19 +7,27 @@ This file serves as a quick-reference guide for the mathematical foundation of D
 ## 1. Data Organization (Time Context)
 
 *   **Class Mark ($t_i$):**
+
     $$t_i = \frac{L_{inf} + L_{sup}}{2}$$
+
     *(Midpoint of a time interval, e.g., the midpoint of $[10, 20)\text{ ms}$ is $15\text{ ms}$.)*
 
 *   **Relative Frequency ($h_i$):**
+
     $$h_i = \frac{f_i}{n}$$
+
     *(Unit-independent: a proportion, not a time value.)*
 
 *   **Sturges' Rule (Number of Classes $k$):**
+
     $$k = 1 + 3.322 \cdot \log_{10}(n)$$
+
     *(Unit-independent: depends only on $n$, not on the time unit.)*
 
 *   **Class Width ($w$):**
+
     $$w = \frac{R}{k} = \frac{t_{max} - t_{min}}{k}$$
+
     *(In the chosen time unit. Always round up.)*
 
 ---
@@ -27,15 +35,21 @@ This file serves as a quick-reference guide for the mathematical foundation of D
 ## 2. Measures of Central Tendency (Time Context)
 
 *   **Mean ($\bar{t}$):**
+
     $$\bar{t} = \frac{\sum f_i \cdot t_i}{n}$$
+
     *(In the same time unit as $t_i$.)*
 
 *   **Median ($M_e$):**
+
     $$M_e = L + \left( \frac{\frac{n}{2} - F_{i-1}}{f_i} \right) \cdot w$$
+
     *(In the same time unit as $L$ and $w$.)*
 
 *   **Mode ($M_o$):**
+
     $$M_o = L + \left( \frac{f_i - f_{i-1}}{(f_i - f_{i-1}) + (f_i - f_{i+1})} \right) \cdot w$$
+
     *(In the same time unit as $L$ and $w$.)*
 
 > **Cyclic time warning:** The mean, median, and mode formulas above are valid only for **linear time data** (durations, timestamps relative to an epoch). For cyclic clock time, use the circular mean instead of the arithmetic mean.
@@ -45,7 +59,9 @@ This file serves as a quick-reference guide for the mathematical foundation of D
 ## 3. Measures of Position (Quantiles for Time Data)
 
 *   **General Percentile ($P_k$):**
+
     $$P_k = L + \left( \frac{\frac{k \cdot n}{100} - F_{i-1}}{f_i} \right) \cdot w$$
+
     *(In the same time unit as $L$ and $w$.)*
 
 *   **Quartiles:** Use $k=25$ for $Q_1$ (p25), $k=50$ for $Q_2$ (p50/median), and $k=75$ for $Q_3$ (p75).
@@ -57,23 +73,33 @@ This file serves as a quick-reference guide for the mathematical foundation of D
 ## 4. Measures of Dispersion (Time Context)
 
 *   **Sample Variance ($s^2$):**
+
     $$s^2 = \frac{\sum f_i \cdot (t_i - \bar{t})^2}{n - 1}$$
+
     *(In **squared time units**, e.g., $\text{ms}^2$, $\text{s}^2$.)*
 
 *   **Shortcut Variance Formula:**
+
     $$s^2 = \frac{\sum f_i \cdot t_i^2 - \frac{(\sum f_i \cdot t_i)^2}{n}}{n - 1}$$
+
     *(In **squared time units**.)*
 
 *   **Sample Standard Deviation ($s$):**
+
     $$s = \sqrt{s^2}$$
+
     *(In the **original time unit**, e.g., ms, s.)*
 
 *   **Range ($R$):**
+
     $$R = t_{max} - t_{min}$$
+
     *(In the original time unit.)*
 
 *   **Coefficient of Variation ($CV$):**
+
     $$CV = \frac{s}{\bar{t}} \cdot 100\%$$
+
     *(**Dimensionless** -- the time unit cancels out.)*
 
 ---

@@ -98,15 +98,19 @@ In time monitoring, "at least one timeout occurred" ($A \cup B$) includes the ca
 **Solution:**
 
 **Step 1:** Find the overlap region first.
+
 $$|F \cap P| = 15$$
 
 **Step 2:** Find "only fast":
+
 $$|F \cap P'| = |F| - |F \cap P| = 30 - 15 = 15$$
 
 **Step 3:** Find "only peak":
+
 $$|F' \cap P| = |P| - |F \cap P| = 25 - 15 = 10$$
 
 **Step 4:** Find "neither":
+
 $$|F' \cap P'| = 50 - 15 - 15 - 10 = 10$$
 
 **Filled Diagram regions:** Only Fast = 15, Both = 15, Only Peak = 10, Neither = 10. Total = 50. Verified.
@@ -276,6 +280,7 @@ cat("Total check:", only_F + only_P + both + neither, "\n")
 ```
 
 **Expected output:**
+
 ```
 Only Fast: 15
 Both: 15

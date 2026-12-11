@@ -17,6 +17,7 @@ Here, $T$ represents the **slot index of the first success**.
 * **Variance:** $V(T) = \frac{1-p}{p^2}$
 * **CDF:** $P(T \le k) = 1 - (1-p)^k$
 * **Complement Shortcut ("More than $k$ time slots"):**
+
   $$\boxed{P(T > k) = (1-p)^k}$$
 
 ### Definition B: Counting Failed Time Slots Before First Success ($k = 0, 1, 2, \dots$)
@@ -49,6 +50,7 @@ Because sampling is without replacement, time slot trials are **not independent*
 $$\boxed{P(X = k) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}}, \quad \max(0, n - (N - K)) \le k \le \min(n, K)}$$
 
 ### Mean and Variance
+
 $$E[X] = n \cdot \frac{K}{N}$$
 
 $$\boxed{V(X) = n \cdot \frac{K}{N} \cdot \left(1 - \frac{K}{N}\right) \cdot \left(\frac{N - n}{N - 1}\right)}$$
@@ -78,11 +80,16 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Use Definition A ($T \sim Geo(0.70)$).**
+
   $$P(T = 4) = (1 - 0.70)^{4-1} (0.70) = (0.30)^3 \cdot 0.70$$
+
 - **Step 2: WIP State.**
+
   $$(0.30)^3 = 0.027$$
   $$P(T = 4) = 0.027 \cdot 0.70 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T = 4) = 0.0189 \text{ (1.89\%)}$$
 
 ---
@@ -92,8 +99,11 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Apply $E[T] = 1/p$.**
+
   $$E[T] = \frac{1}{0.20} = 5\text{ time slots}$$
+
 - **Step 2: Variance.**
+
   $$V(T) = \frac{1 - 0.20}{(0.20)^2} = \frac{0.80}{0.04} = 20\text{ slots}^2$$
 
 ---
@@ -103,11 +113,16 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Use CDF formula $P(T \le k) = 1 - (1-p)^k$.**
+
   $$P(T \le 3) = 1 - (1 - 0.05)^3 = 1 - (0.95)^3$$
+
 - **Step 2: WIP State.**
+
   $$(0.95)^3 = 0.857375$$
   $$P(T \le 3) = 1 - 0.857375 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T \le 3) = 0.1426 \text{ (14.26\%)}$$
 
 ---
@@ -117,10 +132,15 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Apply complement shortcut $P(T > k) = (1-p)^k$.**
+
   $$P(T > 5) = (1 - 0.20)^5 = (0.80)^5$$
+
 - **Step 2: WIP State.**
+
   $$(0.80)^5 = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T > 5) = 0.3277 \text{ (32.77\%)}$$
 
 ---
@@ -130,10 +150,15 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Apply memoryless property.**
+
   $$P(T = 8 \mid T > 5) = P(T = 8 - 5) = P(T = 3)$$
+
 - **Step 2: WIP State.**
+
   $$P(T = 3) = (0.90)^{3-1} (0.10) = (0.90)^2 \cdot 0.10 = 0.81 \cdot 0.10$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T = 3) = 0.081 \text{ (8.1\%)}$$
 
 ---
@@ -143,11 +168,16 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Set up Hypergeometric PMF.**
+
   $$P(X = 3) = \frac{\binom{4}{3} \binom{48}{2}}{\binom{52}{5}}$$
+
 - **Step 2: WIP State.**
   $\binom{4}{3} = 4$, $\binom{48}{2} = \frac{48 \cdot 47}{2} = 1128$, $\binom{52}{5} = 2,598,960$.
+
   $$P(X=3) = \frac{4 \cdot 1128}{2,598,960} = \frac{4512}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=3) = \frac{4512}{2,598,960} \approx 0.001736$$
 
 ---
@@ -157,10 +187,15 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Set up PMF for $k=0$.**
+
   $$P(X=0) = \frac{\binom{4}{0} \binom{16}{5}}{\binom{20}{5}} = \frac{1 \cdot 4368}{15,504}$$
+
 - **Step 2: WIP State.**
+
   $$P(X=0) = \frac{4368}{15,504} = ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X=0) \approx 0.2817 \text{ (28.17\%)}$$
 
 ---
@@ -170,8 +205,11 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Step 1: Compute $E[X]$.**
+
   $$E[X] = n \cdot \frac{K}{N} = 5 \cdot \frac{4}{20} = 1.0\text{ log record}$$
+
 - **Step 2: Compute FPC and Variance.**
+
   $$\text{FPC} = \frac{N - n}{N - 1} = \frac{20 - 5}{20 - 1} = \frac{15}{19} \approx 0.7895$$
   $$V(X) = 5 \cdot \left(\frac{4}{20}\right) \cdot \left(1 - \frac{4}{20}\right) \cdot \left(\frac{15}{19}\right) = 1 \cdot 0.80 \cdot \frac{15}{19} = \frac{12}{19} \approx 0.6316$$
 
@@ -182,9 +220,13 @@ When auditing $n$ log entries from a daily batch of $N$ logs without replacement
 
 **Solution:**
 - **Exact Hypergeometric:**
+
   $$P(X=1) = \frac{\binom{100}{1} \binom{900}{9}}{\binom{1000}{10}} \approx 0.3899$$
+
 - **Binomial Approximation ($p = 100/1000 = 0.10$):**
+
   $$P(Y=1) = \binom{10}{1} (0.10)^1 (0.90)^9 = 10 \cdot 0.10 \cdot 0.38742 = 0.3874$$
+
 - **Conclusion:** Difference is only $0.3899 - 0.3874 = 0.0025$, confirming Binomial accuracy when $n/N = 0.01 \le 0.05$.
 
 ---

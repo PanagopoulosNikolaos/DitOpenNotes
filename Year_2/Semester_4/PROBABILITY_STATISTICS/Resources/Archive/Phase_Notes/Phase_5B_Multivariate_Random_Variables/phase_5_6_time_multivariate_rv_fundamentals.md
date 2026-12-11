@@ -10,8 +10,11 @@ For two continuous time random variables $T_1$ and $T_2$, the joint PDF $f_{T_1,
 
 1. **Non-negativity:** $f_{T_1, T_2}(t_1, t_2) \ge 0$ for all $(t_1, t_2) \in \mathbb{R}^2$.
 2. **Total Probability Normalization:**
+
    $$\boxed{\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f_{T_1, T_2}(t_1, t_2) \, dt_1 \, dt_2 = 1}$$
+
 3. **Region Probability:** The probability that $(T_1, T_2)$ falls within time region $R$ is:
+
    $$P((T_1, T_2) \in R) = \iint_R f_{T_1, T_2}(t_1, t_2) \, dt_1 \, dt_2$$
 
 ---
@@ -59,11 +62,16 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Set double integral equal to 1.**
+
   $$\int_{0}^{2} \int_{0}^{3} k t_1 t_2 \, dt_2 \, dt_1 = 1$$
+
 - **Step 2: WIP State.**
+
   $$k \left( \int_{0}^{2} t_1 dt_1 \right) \left( \int_{0}^{3} t_2 dt_2 \right) = k \left[ \frac{t_1^2}{2} \right]_0^2 \left[ \frac{t_2^2}{2} \right]_0^3$$
   $$k (2) (4.5) = 9k = 1$$
+
 - **Step 3: Final Result.**
+
   $$k = 1/9$$
 
 ---
@@ -73,9 +81,13 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Compute $f_{T_1}(t_1)$.**
+
   $$f_{T_1}(t_1) = \int_{0}^{3} \frac{1}{9} t_1 t_2 \, dt_2 = \frac{t_1}{9} \left[ \frac{t_2^2}{2} \right]_0^3 = \frac{t_1}{9} (4.5) = \frac{t_1}{2}, \quad 0 \le t_1 \le 2$$
+
 - **Step 2: Compute $f_{T_2}(t_2)$.**
+
   $$f_{T_2}(t_2) = \int_{0}^{2} \frac{1}{9} t_1 t_2 \, dt_1 = \frac{t_2}{9} \left[ \frac{t_1^2}{2} \right]_0^2 = \frac{2 t_2}{9}, \quad 0 \le t_2 \le 3$$
+
 - **Step 3: Final Result.**
   $f_{T_1}(t_1) = \frac{t_1}{2}$ for $0 \le t_1 \le 2$; $f_{T_2}(t_2) = \frac{2 t_2}{9}$ for $0 \le t_2 \le 3$.
 
@@ -86,9 +98,13 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Check $f_{T_1}(t_1) \cdot f_{T_2}(t_2)$.**
+
   $$f_{T_1}(t_1) \cdot f_{T_2}(t_2) = \left(\frac{t_1}{2}\right) \left(\frac{2 t_2}{9}\right) = \frac{t_1 t_2}{9}$$
+
 - **Step 2: Compare with joint PDF $f(t_1, t_2)$.**
+
   $$\frac{t_1 t_2}{9} = f_{T_1, T_2}(t_1, t_2)$$
+
 - **Step 3: Final Result.**
   Since product of marginals equals joint PDF and support is rectangular, $T_1$ and $T_2$ are independent.
 
@@ -99,10 +115,15 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Set up double integral.**
+
   $$P(T_1 \le 1, T_2 \le 2) = \int_{0}^{1} \int_{0}^{2} \frac{1}{9} t_1 t_2 \, dt_2 \, dt_1$$
+
 - **Step 2: WIP State.**
+
   $$\int_0^1 \frac{t_1}{9} dt_1 \times \int_0^2 t_2 dt_2 = \left[ \frac{t_1^2}{18} \right]_0^1 \times \left[ \frac{t_2^2}{2} \right]_0^2 = \frac{1}{18} \times 2$$
+
 - **Step 3: Final Result.**
+
   $$P(T_1 \le 1, T_2 \le 2) = \frac{1}{9} \approx 0.1111 \text{ (11.11\%)}$$
 
 ---
@@ -112,7 +133,9 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Compute $f_{T_2}(t_2)$ by integrating over $t_1 \in [0, t_2]$.**
+
   $$f_{T_2}(t_2) = \int_{0}^{t_2} 8 t_1 t_2 \, dt_1 = 8 t_2 \left[ \frac{t_1^2}{2} \right]_0^{t_2} = 4 t_2^3, \quad 0 \le t_2 \le 1$$
+
 - **Step 2: WIP State for independence.**
   Support is $0 \le t_1 \le t_2 \le 1$, which is triangular (non-rectangular).
 - **Step 3: Final Result.**
@@ -125,10 +148,15 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Formula for conditional density.**
+
   $$f_{T_1 \mid T_2}(t_1 \mid t_2) = \frac{f(t_1, t_2)}{f_{T_2}(t_2)} = \frac{8 t_1 t_2}{4 t_2^3} = \frac{2 t_1}{t_2^2}, \quad 0 \le t_1 \le t_2$$
+
 - **Step 2: Substitute $t_2 = 0.5$.**
+
   $$f_{T_1 \mid T_2}(t_1 \mid 0.5) = \frac{2 t_1}{(0.5)^2} = \frac{2 t_1}{0.25} = 8 t_1, \quad 0 \le t_1 \le 0.5$$
+
 - **Step 3: Final Result.**
+
   $$f_{T_1 \mid T_2}(t_1 \mid 0.5) = 8 t_1 \text{ for } 0 \le t_1 \le 0.5$$
 
 ---
@@ -138,11 +166,16 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Form joint PDF via independence.**
+
   $$f(t_1, t_2) = (2 e^{-2 t_1}) (3 e^{-3 t_2}) = 6 e^{-(2 t_1 + 3 t_2)}, \quad t_1, t_2 \ge 0$$
+
 - **Step 2: WIP State.**
+
   $$P(T_1 > 1, T_2 > 1) = P(T_1 > 1) \cdot P(T_2 > 1) = e^{-2(1)} \cdot e^{-3(1)} = e^{-5}$$
   $$e^{-5} \approx 0.006738$$
+
 - **Step 3: Final Result.**
+
   $$P(T_1 > 1, T_2 > 1) = 0.0067 \text{ (0.67\%)}$$
 
 ---
@@ -152,10 +185,15 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Set up double integral limits.**
+
   $$P(T_1 + T_2 \le 1) = \int_{0}^{1} \int_{0}^{1 - t_1} (1)(1) \, dt_2 \, dt_1$$
+
 - **Step 2: WIP State.**
+
   $$\int_{0}^{1} (1 - t_1) dt_1 = \left[ t_1 - \frac{t_1^2}{2} \right]_0^1 = 1 - 0.5 = 0.5$$
+
 - **Step 3: Final Result.**
+
   $$P(T_1 + T_2 \le 1) = 0.5 \text{ (50\%)}$$
 
 ---
@@ -165,12 +203,17 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: Apply Bivariate Normal conditional mean and variance formulas.**
+
   $$\mu_{2 \mid 1} = \mu_2 + \rho \frac{\sigma_2}{\sigma_1} (t_1 - \mu_1) = 80 + 0.6 \left(\frac{10}{5}\right) (60 - 50)$$
   $$\sigma_{2 \mid 1}^2 = \sigma_2^2 (1 - \rho^2) = 100 (1 - 0.36) = 64$$
+
 - **Step 2: WIP State.**
+
   $$\mu_{2 \mid 1} = 80 + 0.6 (2) (10) = 80 + 12 = 92\text{ ms}$$
   $$\sigma_{2 \mid 1} = \sqrt{64} = 8\text{ ms}$$
+
 - **Step 3: Final Result.**
+
   $$T_2 \mid (T_1 = 60) \sim N(92\text{ ms}, 64\text{ ms}^2)$$
 
 ---
@@ -180,6 +223,7 @@ When calculating joint probability bounds like $P(T_1 + T_2 \le 10)$, the integr
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(42)
 N <- 1000000
@@ -192,5 +236,6 @@ t2 <- rexp(N, rate = 3)
 p_sum_le_1 <- mean((t1 + t2) <= 1.0)
 cat("P(T1 + T2 <= 1.0 s):", round(p_sum_le_1, 4), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `P(T1 + T2 <= 1.0 s): 0.6001`

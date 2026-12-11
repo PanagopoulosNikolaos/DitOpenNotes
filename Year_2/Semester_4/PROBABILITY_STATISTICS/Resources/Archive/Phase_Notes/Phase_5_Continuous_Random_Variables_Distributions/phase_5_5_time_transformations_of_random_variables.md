@@ -9,6 +9,7 @@ In performance monitoring and system modeling, raw time metrics $T$ (e.g., laten
 For a continuous time random variable $T$ with PDF $f_T(t)$, expected value $E[T]$, and variance $V(T)$, let $Y = aT + b$ (where $a \neq 0$ and $b$ are constants).
 
 ### 1.1 Expectation, Variance, and PDF Transformation
+
 $$\boxed{E[Y] = a E[T] + b}, \quad \boxed{V(Y) = a^2 V(T)}, \quad SD(Y) = |a| SD(T)$$
 
 The PDF of the transformed time variable $Y$ is:
@@ -22,6 +23,7 @@ $$\boxed{f_Y(y) = \frac{1}{|a|} f_T\left( \frac{y - b}{a} \right)}$$
 If $Y = g(T)$ is a strictly monotonic (strictly increasing or decreasing) differentiable function over the support of continuous time RV $T$, then $T = g^{-1}(Y)$ is unique.
 
 ### 2.1 Transformation Formula via Jacobian / Derivative
+
 $$\boxed{f_Y(y) = f_T\left( g^{-1}(y) \right) \cdot \left| \frac{d}{dy} g^{-1}(y) \right|}$$
 
 Where $\left| \frac{d}{dy} g^{-1}(y) \right| = \frac{1}{|g'(t)|}$ is the absolute transformation scaling factor (1D Jacobian).
@@ -46,7 +48,9 @@ If $T$ is request processing time (in seconds/request), $Y = 1/T$ represents thr
 
 ### Gotcha 1: The Expectation Reciprocal Fallacy ($E[1/T] \neq 1/E[T]$)
 A common mistake in capacity planning is calculating average throughput as $1 / E[T]$. By Jensen's Inequality for convex function $g(x) = 1/x$ ($x > 0$):
+
 $$\boxed{E\left[\frac{1}{T}\right] > \frac{1}{E[T]}}$$
+
 Calculating throughput from average latency strictly underestimates true expected throughput!
 
 ### Gotcha 2: Forgetting the Derivative / Jacobian Derivative Term $\left|\frac{dt}{dy}\right|$
@@ -61,10 +65,15 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Express $t$ in terms of $y$ and find derivative.**
+
   $$y = \frac{t}{1000} \implies t = 1000 y, \quad \frac{dt}{dy} = 1000$$
+
 - **Step 2: Apply transformation formula.**
+
   $$f_Y(y) = f_T(1000y) \cdot |1000| = \left( 0.01 e^{-0.01(1000y)} \right) \cdot 1000$$
+
 - **Step 3: Final Result.**
+
   $$f_Y(y) = 10 e^{-10 y}, \quad y \ge 0 \quad (Y \sim \text{Exp}(\lambda = 10\text{ s}^{-1}))$$
 
 ---
@@ -74,12 +83,17 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Determine inverse function and domain.**
+
   $$y = \ln t \implies t = e^y, \quad \frac{dt}{dy} = e^y$$
+
   Domain: $t \in [1, e^2] \implies y \in [0, 2]$.
 - **Step 2: WIP State.**
   $f_T(t) = \frac{1}{e^2 - 1}$.
+
   $$f_Y(y) = f_T(e^y) \cdot |e^y| = \frac{e^y}{e^2 - 1}, \quad 0 \le y \le 2$$
+
 - **Step 3: Final Result.**
+
   $$f_Y(y) = \frac{e^y}{e^2 - 1} \text{ for } 0 \le y \le 2$$
 
 ---
@@ -89,12 +103,17 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Determine inverse function and domain.**
+
   $$y = 1/t \implies t = 1/y, \quad \left|\frac{dt}{dy}\right| = \left|-\frac{1}{y^2}\right| = \frac{1}{y^2}$$
+
   Domain: $t \in [0.5, 2.0] \implies y \in [0.5, 2.0]$.
 - **Step 2: WIP State.**
   $f_T(t) = \frac{1}{2.0 - 0.5} = \frac{1}{1.5} = \frac{2}{3}$.
+
   $$f_Y(y) = \frac{2}{3} \cdot \frac{1}{y^2} = \frac{2}{3 y^2}, \quad 0.5 \le y \le 2.0$$
+
 - **Step 3: Final Result.**
+
   $$f_Y(y) = \frac{2}{3 y^2} \text{ for } 0.5 \le y \le 2.0$$
 
 ---
@@ -104,11 +123,15 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Compute $E[T]$ and $1/E[T]$.**
+
   $$E[T] = \frac{0.5 + 2.0}{2} = 1.25\text{ seconds}$$
   $$\frac{1}{E[T]} = \frac{1}{1.25} = 0.8\text{ ops/second}$$
+
 - **Step 2: Compute $E[1/T]$ via integration.**
+
   $$E[Y] = \int_{0.5}^{2.0} \frac{1}{t} \cdot f_T(t) dt = \frac{2}{3} \int_{0.5}^{2.0} \frac{1}{t} dt = \frac{2}{3} [\ln t]_{0.5}^{2.0}$$
   $$E[Y] = \frac{2}{3} (\ln 2.0 - \ln 0.5) = \frac{2}{3} \ln(4) \approx \frac{2}{3} (1.38629) = 0.9242\text{ ops/second}$$
+
 - **Step 3: Final Result.**
   $E[1/T] = 0.9242 > 1/E[T] = 0.8000$, confirming Jensen's Inequality.
 
@@ -119,11 +142,16 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Find inverse function and derivative.**
+
   $$y = t^2 \implies t = \sqrt{y} = y^{1/2}, \quad \frac{dt}{dy} = \frac{1}{2\sqrt{y}}$$
+
   Domain: $t \in [0, 1] \implies y \in [0, 1]$.
 - **Step 2: Apply transformation formula.**
+
   $$f_Y(y) = f_T(\sqrt{y}) \cdot \frac{1}{2\sqrt{y}} = (2\sqrt{y}) \cdot \frac{1}{2\sqrt{y}} = 1$$
+
 - **Step 3: Final Result.**
+
   $$f_Y(y) = 1 \text{ for } 0 \le y \le 1 \quad (Y \sim U(0, 1))$$
 
 ---
@@ -133,10 +161,14 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Apply Log-Normal mean formula.**
+
   $$E[T] = \exp\left(\mu + \frac{\sigma^2}{2}\right)$$
+
 - **Step 2: WIP State.**
+
   $$\mu + \frac{\sigma^2}{2} = 3 + \frac{0.25}{2} = 3 + 0.125 = 3.125$$
   $$E[T] = e^{3.125} \approx 22.76$$
+
 - **Step 3: Final Result.**
   Expected real response time $E[T] \approx 22.76\text{ ms}$.
 
@@ -147,10 +179,14 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Identify $E[T]$ and $V[T]$.**
+
   $$E[T] = 5\text{ s}, \quad V(T) = \frac{(10 - 0)^2}{12} = \frac{100}{12} = 8.333\text{ s}^2$$
+
 - **Step 2: Apply linear transformation rules.**
+
   $$E[Y] = 2 E[T] + 5 = 2(5) + 5 = 15\text{ seconds}$$
   $$V(Y) = 2^2 V(T) = 4 \times 8.333 = 33.333\text{ seconds}^2$$
+
 - **Step 3: Final Result.**
   $E[Y] = 15\text{ s}$, $V(Y) = 33.33\text{ s}^2$.
 
@@ -162,7 +198,9 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 **Solution:**
 - **Step 1: Express $t = y/c$ and derivative $\frac{dt}{dy} = \frac{1}{c}$.**
 - **Step 2: Apply transformation formula.**
+
   $$f_Y(y) = f_T(y/c) \cdot \frac{1}{c} = \left( \lambda e^{-\lambda (y/c)} \right) \cdot \frac{1}{c} = \left(\frac{\lambda}{c}\right) e^{-(\lambda/c) y}$$
+
 - **Step 3: Final Result.**
   $f_Y(y)$ is the PDF of Exponential with rate parameter $\lambda / c$.
 
@@ -173,11 +211,16 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: Account for two branches ($t = \pm \sqrt{y}$).**
+
   $$F_Y(y) = P(T^2 \le y) = P(-\sqrt{y} \le T \le \sqrt{y}) = F_T(\sqrt{y}) - F_T(-\sqrt{y})$$
+
 - **Step 2: Differentiate with respect to $y$.**
+
   $$f_Y(y) = f_T(\sqrt{y}) \cdot \frac{1}{2\sqrt{y}} + f_T(-\sqrt{y}) \cdot \frac{1}{2\sqrt{y}} = \frac{1}{\sqrt{y}} f_T(\sqrt{y})$$
+
 - **Step 3: Final Result.**
   Since $f_T(t) = \frac{1}{\sigma \sqrt{2\pi}} e^{-t^2 / 2\sigma^2}$,
+
   $$f_Y(y) = \frac{1}{\sigma \sqrt{2\pi y}} e^{-y / 2\sigma^2}, \quad y > 0 \quad (Y \sim \sigma^2 \chi_1^2)$$
 
 ---
@@ -187,6 +230,7 @@ When transforming $f_T(t)$ to $f_Y(y)$, simply substituting $t = g^{-1}(y)$ into
 
 **Solution:**
 - **Step 1: R Script Setup.**
+
 ```r
 set.seed(123)
 mu_y <- 3
@@ -203,6 +247,7 @@ theo_mean <- exp(mu_y + (sd_y^2)/2)
 cat("Empirical E[T]:", round(emp_mean, 4), "\n")
 cat("Theoretical E[T]:", round(theo_mean, 4), "\n")
 ```
+
 - **Step 2: Execution Output.**
   `Empirical E[T]: 22.7582`
   `Theoretical E[T]: 22.7595`

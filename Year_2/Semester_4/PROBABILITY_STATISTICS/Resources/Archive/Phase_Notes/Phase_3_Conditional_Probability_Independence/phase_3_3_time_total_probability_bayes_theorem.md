@@ -52,8 +52,11 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
   - $P(B_3) = 0.20, P(A \mid B_3) = 0.01$
 - **Step 2: WIP State.**
   Apply Law of Total Probability:
+
   $$P(A) = (0.15 \cdot 0.40) + (0.05 \cdot 0.40) + (0.01 \cdot ?)$$
+
 - **Step 3: Final Calculation.**
+
   $$P(A) = 0.060 + 0.020 + 0.002 = 0.082 \text{ (8.2\%)}$$
 
 ---
@@ -63,10 +66,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Apply Bayes' Theorem.**
+
   $$P(B_1 \mid A) = \frac{P(A \mid B_1) P(B_1)}{P(A)}$$
+
 - **Step 2: WIP State.**
+
   $$P(B_1 \mid A) = \frac{0.15 \cdot 0.40}{0.082} = \frac{0.060}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(B_1 \mid A) = \frac{0.060}{0.082} \approx 0.7317 \text{ (73.17\%)}$$
 
 ---
@@ -76,10 +84,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Set up total probability.**
+
   $$P(L) = P(L \mid \text{Peak})P(\text{Peak}) + P(L \mid \text{Off-Peak})P(\text{Off-Peak})$$
+
 - **Step 2: WIP State.**
+
   $$P(L) = \left(0.03 \cdot \frac{2}{3}\right) + \left(0.006 \cdot \frac{1}{3}\right) = 0.020 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(L) = 0.020 + 0.002 = 0.022 \text{ (2.2\%)}$$
 
 ---
@@ -89,11 +102,16 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Calculate total failure probability $P(F)$.**
+
   $$P(F) = (0.08 \cdot 0.70) + (0.02 \cdot 0.30) = 0.056 + 0.006 = 0.062$$
+
 - **Step 2: WIP State.**
   Apply Bayes' Theorem:
+
   $$P(X \mid F) = \frac{P(F \mid X) P(X)}{P(F)} = \frac{0.056}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(X \mid F) = \frac{0.056}{0.062} \approx 0.9032 \text{ (90.32\%)}$$
 
 ---
@@ -103,10 +121,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Apply total probability formula.**
+
   $$P(>24\text{h}) = P(>24\text{h} \mid B_1)P(B_1) + P(>24\text{h} \mid B_2)P(B_2) + P(>24\text{h} \mid B_3)P(B_3)$$
+
 - **Step 2: WIP State.**
+
   $$P(>24\text{h}) = (0.10 \cdot 0.50) + (0.40 \cdot 0.30) + (0.90 \cdot ?)$$
+
 - **Step 3: Final Calculation.**
+
   $$P(>24\text{h}) = 0.050 + 0.120 + 0.180 = 0.350 \text{ (35.0\%)}$$
 
 ---
@@ -116,10 +139,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Set up Bayes' ratio.**
+
   $$P(B_3 \mid >24\text{h}) = \frac{P(>24\text{h} \mid B_3) P(B_3)}{P(>24\text{h})}$$
+
 - **Step 2: WIP State.**
+
   $$P(B_3 \mid >24\text{h}) = \frac{0.90 \cdot 0.20}{0.350} = \frac{0.180}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(B_3 \mid >24\text{h}) = \frac{0.180}{0.350} \approx 0.5143 \text{ (51.43\%)}$$
 
 ---
@@ -129,10 +157,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Sum partitioned probabilities.**
+
   $$P(L > 2\text{s}) = (0.05 \cdot 0.60) + (0.20 \cdot 0.30) + (0.80 \cdot 0.10)$$
+
 - **Step 2: WIP State.**
+
   $$P(L > 2\text{s}) = 0.030 + 0.060 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(L > 2\text{s}) = 0.030 + 0.060 + 0.080 = 0.170 \text{ (17.0\%)}$$
 
 ---
@@ -142,10 +175,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Compute total probability $P(T > 5\text{m})$.**
+
   $$P(T > 5\text{m}) = (0.90 \cdot 0.50) + (0.10 \cdot 0.30) + (0.30 \cdot 0.20) = 0.45 + 0.03 + 0.06 = 0.54$$
+
 - **Step 2: WIP State.**
+
   $$P(M \mid T > 5\text{m}) = \frac{P(T > 5\text{m} \mid M) P(M)}{P(T > 5\text{m})} = \frac{0.45}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(M \mid T > 5\text{m}) = \frac{0.45}{0.54} = \frac{5}{6} \approx 0.8333$$
 
 ---
@@ -155,10 +193,15 @@ Likelihood rates $P(A \mid B_k)$ must be normalized to identical time-window len
 
 **Solution:**
 - **Step 1: Total probability calculation.**
+
   $$P(T \le 100) = (0.95 \cdot 0.60) + (0.80 \cdot 0.40)$$
+
 - **Step 2: WIP State.**
+
   $$P(T \le 100) = 0.570 + ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T \le 100) = 0.570 + 0.320 = 0.890 \text{ (89.0\%)}$$
 
 ---

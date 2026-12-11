@@ -60,8 +60,11 @@ When calculating $P(A \cap B) / P(B)$, ensure both numerator and denominator tim
 - **Step 2: WIP State.**
   We seek $P(T > 24 \mid T > 10) = \frac{P(T > 24 \cap T > 10)}{P(T > 10)}$.
   Since $T > 24$ is a subset of $T > 10$, $P(T > 24 \cap T > 10) = P(T > 24) = 0.60$.
+
   $$P(T > 24 \mid T > 10) = \frac{0.60}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T > 24 \mid T > 10) = \frac{0.60}{0.85} \approx 0.7059$$
 
 ---
@@ -75,8 +78,11 @@ When calculating $P(A \cap B) / P(B)$, ensure both numerator and denominator tim
   - $B$: $T > 100$, so $P(B) = 1 - P(T \le 100) = 1 - 0.70 = 0.30$.
 - **Step 2: WIP State.**
   $P(A \cap B) = P(100 < T \le 300) = P(T \le 300) - P(T \le 100) = 0.95 - 0.70 = 0.25$.
+
   $$P(T \le 300 \mid T > 100) = \frac{0.25}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T \le 300 \mid T > 100) = \frac{0.25}{0.30} = \frac{5}{6} \approx 0.8333$$
 
 ---
@@ -97,8 +103,11 @@ Find the probability that an incident took more than 1 hour to resolve, given it
   Conditioning event: Night shift ($N$), with $n(N) = 80$.
   Target event: $> 1\text{ hr}$ during Night shift, with $n(>1\text{ hr} \cap N) = 40$.
 - **Step 2: WIP State.**
+
   $$P(>1\text{ hr} \mid N) = \frac{n(>1\text{ hr} \cap N)}{n(N)} = \frac{40}{?}$$
+
 - **Step 3: Final Calculation.**
+
   $$P(>1\text{ hr} \mid N) = \frac{40}{80} = 0.50$$
 
 ---
@@ -112,8 +121,11 @@ Find the probability that an incident took more than 1 hour to resolve, given it
   - $P(R_2 \mid R_1) = 0.95$
   - $P(R_3 \mid R_1 \cap R_2) = 0.90$
 - **Step 2: WIP State.**
+
   $$P(R_1 \cap R_2 \cap R_3) = P(R_1) \cdot P(R_2 \mid R_1) \cdot P(R_3 \mid R_1 \cap R_2) = 0.98 \cdot 0.95 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(R_1 \cap R_2 \cap R_3) = 0.98 \cdot 0.95 \cdot 0.90 = 0.8379$$
 
 ---
@@ -126,10 +138,15 @@ Find the probability that an incident took more than 1 hour to resolve, given it
   We want $P(T \le 100 \mid T > 50) = 1 - P(T > 100 \mid T > 50)$.
 - **Step 2: WIP State.**
   First compute survival conditional probability:
+
   $$P(T > 100 \mid T > 50) = \frac{P(T > 100)}{P(T > 50)} = \frac{0.45}{0.90} = 0.50$$
+
   Then compute complement:
+
   $$P(T \le 100 \mid T > 50) = 1 - ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T \le 100 \mid T > 50) = 1 - 0.50 = 0.50$$
 
 ---
@@ -142,8 +159,11 @@ Find the probability that an incident took more than 1 hour to resolve, given it
   Target: $P(T_A \le 50 \cap T_B \le 50)$.
 - **Step 2: WIP State.**
   Using the multiplication rule:
+
   $$P(T_A \le 50 \cap T_B \le 50) = P(T_A \le 50) \cdot P(T_B \le 50 \mid T_A \le 50) = 0.80 \cdot ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T_A \le 50 \cap T_B \le 50) = 0.80 \cdot 0.90 = 0.72$$
 
 ---
@@ -156,8 +176,11 @@ Find the probability that an incident took more than 1 hour to resolve, given it
   Given: $P(T > 500 \mid B) = 0.35$.
 - **Step 2: WIP State.**
   The complement event is $(T \le 500 \mid B)$:
+
   $$P(T \le 500 \mid B) = 1 - P(T > 500 \mid B) = 1 - ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T \le 500 \mid B) = 1 - 0.35 = 0.65$$
 
 ---
@@ -167,11 +190,16 @@ Find the probability that an incident took more than 1 hour to resolve, given it
 
 **Solution:**
 - **Step 1: Set up conditional expression.**
+
   $$P(T \le 100 \mid T > 80) = 1 - P(T > 100 \mid T > 80)$$
+
 - **Step 2: WIP State.**
+
   $$P(T > 100 \mid T > 80) = \frac{P(T > 100)}{P(T > 80)} = \frac{0.77}{0.88} = 0.875$$
   $$P(T \le 100 \mid T > 80) = 1 - ?$$
+
 - **Step 3: Final Calculation.**
+
   $$P(T \le 100 \mid T > 80) = 1 - 0.875 = 0.125 \text{ (12.5\%)}$$
 
 ---
@@ -185,6 +213,7 @@ Find the probability that an incident took more than 1 hour to resolve, given it
 - **Step 2: WIP State.**
   $P(\text{Failure}) = 1 - P(\text{Success}) = 1 - ?$.
 - **Step 3: Final Calculation.**
+
   $$P(\text{Failure}) = 1 - 0.765 = 0.235 \text{ (23.5\%)}$$
 
 ---
