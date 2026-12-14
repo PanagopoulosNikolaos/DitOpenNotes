@@ -29,9 +29,12 @@ site_cost: float = 85_000.0 # 85.000€/site, 5G gNodeB, antennas, mast/civil wo
 cpe_cost: float = 180.0 # 180€/CPE, 5G FWA router/outdoor unit, 1 per household
 
 # ========== FTTh PON/OLT Dimensioning Values ==========
-gpon_downstream_mbps: float = 2_488.0 # GPON downstream | GPON (ITU-T G.984)
-gpon_upstream_mbps: float = 1_244.0 # GPON upstream | GPON (ITU-T G.984)
-xgs_downstream_mbps: float = 8_500.0 # XGS-PON downstream | XGS-PON (ITU-T G.9807.1) 10Gbps 8.5 suable
+gpon_downstream_mbps: float = 2_488.0 # GPON downstream line rate per OLT PON port (2.488 Gbps, ITU-T G.984)
+gpon_upstream_mbps: float = 1_244.0 # GPON upstream line rate per OLT PON port (1.244 Gbps)
+max_pon_utilization: float = 0.80 # ASSUMPTION design ceiling on peak load / port capacity, 80% for QoS headroom
+pon_ports_per_line_card: int = 16 # ASSUMPTION 16-port GPON OLT line card, used only for OLT card count
+
+# Demands
 
 
 # Demand 1: Peak Traffic Demand & Sensitivity 10 <-> 40% Concurrency
@@ -63,7 +66,19 @@ def calcPeakDemand(households: int, target_rate: float, concurrency: float, area
 
 # Demand 2.1: FTTH PON/OLT Dimensioning
 def calcFtthDimensioning(households: int, split_ratios: list[int], target_rate: float, concurrency: float, gpon_downstream_mbps: float) -> pd.DataFrame:
+    """
+    Calculate the FTTH PON/OLT dimensioning based on the number of households,
+        split ratios, target rate, concurrency, and downstream bandwidth.
 
+    Parameters:
+        households (int): Number of potential subscribers (households).
+        split_ratios (list[int]): List of split ratios for the PON.
+        target_rate (float): Minimum throughput required per active user in Mbps.
+        concurrency (float): Fraction of active users pulling the target rate simultaneously at peak.
+        gpon_downstream_mbps (float): Downstream bandwidth of the GPON in Mbps.
+
+    Returns: DataFrame with the dimensioning results.
+    """
     c: np.array = np.atleast_1d(concurrency)
     rows: list[Unknown] = [] 
     for s in split_ratios:
@@ -80,5 +95,38 @@ def calcFtthDimensioning(households: int, split_ratios: list[int], target_rate: 
 
 
 # Demand 2.2: Optical Power Budget
-def calcOpticalBudget():
-    pass
+def calcFtthDimensioning(households: int, target_rate: float, concurrency: float | list[float],
+                         split_ratios: list[int] = split_ratios,
+                         pon_capacity_mbps: float = gpon_downstream_mbps) -> pd.DataFrame:
+    """
+    Dimension FTTH OLT PON ports and check per-port capacity for each split ratio.
+
+    Parameters:
+        households (int): Number of potential subscribers (households).
+        target_rate (float): Minimum throughput required per active user in Mbps.
+        concurrency (float | list[float]): Fraction of active users at peak (scalar or array).
+        split_ratios (list[int]): ONUs sharing one OLT PON port (1:S).
+        pon_capacity_mbps (float): Downstream line rate per PON port in Mbps.
+
+    Returns: Dataframe with (split_ratio, pon_ports, line_cards, concurrency,
+        active_per_pon, peak_load_mbps, peak_load_gbps, utilization, max_concurrency).
+    """
+    c = np.atleast_1d(concurrency)
+    rows = []
+    for split in split_ratios:
+        pon_ports = math.ceil(households / split)
+        line_cards = math.ceil(pon_ports / pon_ports_per_line_card)
+        for cc in c:
+            peak_load_mbps = split * cc * target_rate
+            rows.append({
+                "split_ratio": f"1:{split}",
+                "pon_ports": pon_ports,
+                "line_cards": line_cards,
+                "concurrency": cc,
+                "active_per_pon": split * cc,
+                "peak_load_mbps": peak_load_mbps,
+                "peak_load_gbps": peak_load_mbps / 1000,
+                "utilization": peak_load_mbps / pon_capacity_mbps,
+                "max_concurrency": pon_capacity_mbps / (split * target_rate),
+            })
+    return pd.DataFrame(rows)
