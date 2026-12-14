@@ -243,7 +243,72 @@ def calcCellsFromCapacity(households: int, target_rate: float,
     return pd.DataFrame(rows)
 
 
+# Demand 4: 5G Coverage estimate για cell radius (0.5, 1.0, 1.5)km και σύγκριση με capacity-driven cell count.
 
+def calcCoverageCells(area: float = area, radii_km: list[float] = cell_radius_scenarios, shape: str = "hex") -> pd.DataFrame:
+    """
+    Calculate the geometric lower bound of cells needed to cover the area.
 
+    Parameters:
+        area (float): Area to cover in km^2.
+        radii_km (list[float]): Cell radius scenarios in km.
+        shape (str): Shape of the cells ("hex" or "circle").
 
+    Returns: Dataframe with (radius_km, cell_area_km2, cells_exact, cells_coverage).
+    """
+    r = np.atleast_1d(radii_km).astype(float)
+    if shape == "hex":
+        cell_area = (3 * np.sqrt(3) / 2) * r ** 2  # A_hex = (3*sqrt(3)/2) * r^2
+    else:
+        cell_area = np.pi * r ** 2  # A_circle = pi * r^2, geometric lower bound
+    cells_exact = area / cell_area
+    return pd.DataFrame({
+        "radius_km": r,
+        "cell_area_km2": cell_area,
+        "cells_exact": cells_exact,
+        "cells_coverage": np.ceil(cells_exact).astype(int),
+    })
+    
+def calcCoverageVsCapacity(households: int, target_rate: float, concurrency: float,
+                           area: float = area,
+                           shape: str = "hex",
+                           sinr_db: list[float] = sinr_scenarios,
+                           radii_km: list[float] = cell_radius_scenarios,
+                           sectors_per_site: int = sectors_per_site) -> pd.DataFrame:
+    """
+    Compare coverage-driven and capacity-driven cell counts.
+
+    Parameters:
+        households (int): Number of potential subscribers (households).
+        target_rate (float): Throughput per active user in Mbps.
+        concurrency (float): Fraction of active users at peak.
+        area (float): Area to cover in km^2.
+        sinr_db (list[float]): SINR scenarios in dB.
+        radii_km (list[float]): Cell radius scenarios in km.
+        sectors_per_site (int): Cells (sectors) hosted by one physical site.
+
+    Returns: Dataframe with (sinr_db, radius_km, cells_capacity, cells_coverage,
+        cells_design, sites_design, binding_constraint, capacity_to_coverage_ratio,
+        capacity_equiv_radius_km).
+    """
+    cap = calcCellsFromCapacity(households, target_rate, concurrency, sinr_db)
+    cov = calcCoverageCells(area, radii_km, shape)
+    rows = []
+    for _, cr in cap.iterrows():
+        n_cap = int(cr["cells_required"])
+        for _, vr in cov.iterrows():
+            n_cov = int(vr["cells_coverage"])
+            n_design = max(n_cap, n_cov)  # N_design >= max(N_cap, N_cov)
+            rows.append({
+                "sinr_db": cr["sinr_db"],
+                "radius_km": vr["radius_km"],
+                "cells_capacity": n_cap,
+                "cells_coverage": n_cov,
+                "cells_design": n_design,
+                "sites_design": math.ceil(n_design / sectors_per_site),  # N_sites = ceil(N_design / sectors)
+                "binding_constraint": "capacity" if n_cap >= n_cov else "coverage",
+                "capacity_to_coverage_ratio": n_cap / n_cov,
+                "capacity_equiv_radius_km": math.sqrt(area / (math.pi * n_cap)),  # r_cap = sqrt(A / (pi * N_cap))
+            })
+    return pd.DataFrame(rows)
 
