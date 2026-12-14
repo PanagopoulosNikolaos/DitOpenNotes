@@ -27,6 +27,7 @@ sinr_scenarios: list[float] = [5.0, 10.0, 15.0] # SINR_dB scenarios: 5 dB poor (
 cell_radius_scenarios: list[float] = [0.5, 1.0, 1.5] # R in km, coverage radius per cell/site (0.5, 1.0, 1.5 km)
 site_cost: float = 85_000.0 # 85.000€/site, 5G gNodeB, antennas, mast/civil works and backhaul
 cpe_cost: float = 180.0 # 180€/CPE, 5G FWA router/outdoor unit, 1 per household
+sectors_per_site: int = 3 # 3 sectors per site
 
 # ========== FTTh PON/OLT Dimensioning Values ==========
 gpon_downstream_mbps: float = 2_488.0 # GPON downstream line rate per OLT PON port (2.488 Gbps, ITU-T G.984)
@@ -35,7 +36,7 @@ max_pon_utilization: float = 0.80 # ASSUMPTION design ceiling on peak load / por
 pon_ports_per_line_card: int = 16 # ASSUMPTION 16-port GPON OLT line card, used only for OLT card count
 
 # ========== FTTH Optical Power Budget Values (Demand 2.2) ==========
-fiber_distance_km: float = 20.0 # ASSUMPTION design reach per PON link, typical GPON max ~20 km
+fiber_distance_km: float = 8.0 # ASSUMPTION design reach per PON link
 fiber_attenuation_db_per_km: float = 0.35 # 0.35 dB/km at 1310 nm (upstream, worst-case)
 splitter_loss_db_by_split: dict[int, float] = {32: 17.0, 64: 20.5} # Insertion loss per passive splitter, 1:32 / 1:64
 num_connectors: int = 2 # OLT and ONU connector pair per link
@@ -166,3 +167,83 @@ def calcOpticalBudget(split_ratios: list[int] = split_ratios, fiber_distance_km:
             "passes_class_c_plus": margin_class_c_plus_db >= 0, # Pass if margin >= 0 dB
         })
     return pd.DataFrame(rows)
+
+
+# Demand 3: 5G Capacity per Cell & Capacity-Driven Cell Count
+
+# Demand 3.1: Capacity per Cell
+def calcCellCapacity(sinr_db: float | list[float] = sinr_scenarios,
+                     bandwidth_mhz: float = channel_bandwidth,
+                     efficiency: float = efficiency_factor) -> pd.DataFrame:
+    """
+    Calculate the Shannon-based capacity of one 5G cell (one sector, one carrier).
+
+    Parameters:
+        sinr_db (float | list[float]): SINR scenarios in dB.
+        bandwidth_mhz (float): Spectrum per cell in MHz.
+        efficiency (float): Implementation/overhead factor (eta).
+
+    Returns: Dataframe with (sinr_db, sinr_linear, spectral_efficiency_bps_hz,
+        cell_capacity_mbps, cell_capacity_gbps).
+    """
+    s: np.ndarray = np.atleast_1d(sinr_db).astype(float)
+    sinr_linear = 10 ** (s / 10)  # gamma = 10^(SINR_dB / 10), never feed dB into log2
+    spectral_eff = np.log2(1 + sinr_linear)  # log2(1 + gamma), bps/Hz
+    cell_capacity_mbps = efficiency * bandwidth_mhz * spectral_eff  # C_cell = eta * B * log2(1 + gamma)
+    return pd.DataFrame({
+        "sinr_db": s,
+        "sinr_linear": sinr_linear,
+        "spectral_efficiency_bps_hz": spectral_eff, 
+        "cell_capacity_mbps": cell_capacity_mbps, 
+        "cell_capacity_gbps": cell_capacity_mbps / 1000,
+    })
+
+
+# Demand 3.2: Capacity-Driven Cell Count
+def calcCellsFromCapacity(households: int, target_rate: float,
+                          concurrency: float | list[float],
+                          sinr_db: float | list[float] = sinr_scenarios,
+                          bandwidth_mhz: float = channel_bandwidth,
+                          efficiency: float = efficiency_factor,
+                          sectors_per_site: int = sectors_per_site) -> pd.DataFrame:
+    """
+    Calculate the number of cells (and sites) needed to carry the peak demand.
+
+    Parameters:
+        households (int): Number of potential subscribers (households).
+        target_rate (float): Throughput per active user in Mbps.
+        concurrency (float | list[float]): Fraction of active users at peak.
+        sinr_db (float | list[float]): SINR scenarios in dB.
+        bandwidth_mhz (float): Spectrum per cell in MHz.
+        efficiency (float): Implementation/overhead factor (eta).
+        sectors_per_site (int): Cells (sectors) hosted by one physical site.
+
+    Returns: Dataframe with (sinr_db, concurrency, peak_demand_mbps,
+        cell_capacity_mbps, cells_required, sites_required, cells_exact,
+        active_per_cell, cell_load_ratio).
+    """
+    _capacity = calcCellCapacity(sinr_db, bandwidth_mhz, efficiency)
+    demand = calcPeakDemand(households, target_rate, concurrency)
+    rows = []
+    for _, cr in _capacity.iterrows():
+        for _, dr in demand.iterrows():
+            cells_exact = dr["peak_demand_mbps"] / cr["cell_capacity_mbps"]  # D_peak / C_cell
+            cells_required = math.ceil(cells_exact)  # N_cap = ceil(D_peak / C_cell)
+            rows.append({
+                "sinr_db": cr["sinr_db"],
+                "concurrency": dr["concurrency"],
+                "peak_demand_mbps": dr["peak_demand_mbps"],
+                "cell_capacity_mbps": cr["cell_capacity_mbps"],
+                "cells_exact": cells_exact,
+                "cells_required": cells_required,
+                "sites_required": math.ceil(cells_required / sectors_per_site),  # N_sites = ceil(N_cap / sectors_per_site)
+                "active_per_cell": dr["active_users"] / cells_required,  # households sharing each cell at peak
+                "cell_load_ratio": dr["peak_demand_mbps"] / (cells_required * cr["cell_capacity_mbps"]),  # <= 1
+            })
+    return pd.DataFrame(rows)
+
+
+
+
+
+
