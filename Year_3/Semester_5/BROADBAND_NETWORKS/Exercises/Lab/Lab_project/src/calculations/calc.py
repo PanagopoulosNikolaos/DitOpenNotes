@@ -79,8 +79,7 @@ def calcPeakDemand(households: int, target_rate: float, concurrency: float, area
 # Demand 2: FTTH PON/OLT Dimensioning & Optical Power Budget
 
 # Demand 2.1: FTTH PON/OLT Dimensioning
-def calcFtthDimensioning(households: int, target_rate: float, concurrency: float | list[float],
-                         split_ratios: list[int] = split_ratios,
+def calcFtthDimensioning(households: int, target_rate: float, concurrency: float | list[float],split_ratios: list[int] = split_ratios,
                          pon_capacity_mbps: float = gpon_downstream_mbps) -> pd.DataFrame:
     """
     Dimension FTTH OLT PON ports and check per-port capacity for each split ratio.
@@ -172,8 +171,7 @@ def calcOpticalBudget(split_ratios: list[int] = split_ratios, fiber_distance_km:
 # Demand 3: 5G Capacity per Cell & Capacity-Driven Cell Count
 
 # Demand 3.1: Capacity per Cell
-def calcCellCapacity(sinr_db: float | list[float] = sinr_scenarios,
-                     bandwidth_mhz: float = channel_bandwidth,
+def calcCellCapacity(sinr_db: float | list[float] = sinr_scenarios,bandwidth_mhz: float = channel_bandwidth,
                      efficiency: float = efficiency_factor) -> pd.DataFrame:
     """
     Calculate the Shannon-based capacity of one 5G cell (one sector, one carrier).
@@ -200,11 +198,8 @@ def calcCellCapacity(sinr_db: float | list[float] = sinr_scenarios,
 
 
 # Demand 3.2: Capacity-Driven Cell Count
-def calcCellsFromCapacity(households: int, target_rate: float,
-                          concurrency: float | list[float],
-                          sinr_db: float | list[float] = sinr_scenarios,
-                          bandwidth_mhz: float = channel_bandwidth,
-                          efficiency: float = efficiency_factor,
+def calcCellsFromCapacity(households: int, target_rate: float,concurrency: float | list[float],sinr_db: float | list[float] = sinr_scenarios,
+                          bandwidth_mhz: float = channel_bandwidth,efficiency: float = efficiency_factor,
                           sectors_per_site: int = sectors_per_site) -> pd.DataFrame:
     """
     Calculate the number of cells (and sites) needed to carry the peak demand.
@@ -269,11 +264,8 @@ def calcCoverageCells(area: float = area, radii_km: list[float] = cell_radius_sc
         "cells_coverage": np.ceil(cells_exact).astype(int),
     })
     
-def calcCoverageVsCapacity(households: int, target_rate: float, concurrency: float,
-                           area: float = area,
-                           shape: str = "hex",
-                           sinr_db: list[float] = sinr_scenarios,
-                           radii_km: list[float] = cell_radius_scenarios,
+def calcCoverageVsCapacity(households: int, target_rate: float, concurrency: float,area: float = area,shape: str = "hex",
+                           sinr_db: list[float] = sinr_scenarios,radii_km: list[float] = cell_radius_scenarios,
                            sectors_per_site: int = sectors_per_site) -> pd.DataFrame:
     """
     Compare coverage-driven and capacity-driven cell counts.
@@ -312,3 +304,78 @@ def calcCoverageVsCapacity(households: int, target_rate: float, concurrency: flo
             })
     return pd.DataFrame(rows)
 
+
+
+# Demand 5: Simplified Cost Indicator (Semi-LeetCode Style)
+
+def calcFtthCost(households: int = households,split_ratios: list[int] = split_ratios,olt_port_cost: float = olt_port_cost,
+                 onu_cost: float = onu_cost,passive_cost_per_hh: float = fiber_deployment_cost_per_household) -> pd.DataFrame:
+    """
+    Calculate the simplified FTTH cost indicator for each split ratio.
+
+    Parameters:
+        households (int): Number of households (one ONU each).
+        split_ratios (list[int]): ONUs sharing one OLT PON port (1:S).
+        olt_port_cost (float): Cost per OLT PON port in EUR.
+        onu_cost (float): Cost per ONU in EUR.
+        passive_cost_per_hh (float): Assumed passive/fiber deployment cost per household in EUR.
+
+    Returns: Dataframe with (split_ratio, pon_ports, olt_cost_eur, onu_cost_eur,
+        passive_cost_eur, total_cost_eur, cost_per_household_eur).
+    """
+    rows = []
+    for split in split_ratios:
+        pon_ports = math.ceil(households / split)  # P_ports = ceil(N / S)
+        olt_total = pon_ports * olt_port_cost  # C_OLT = P_ports * c_port
+        onu_total = households * onu_cost  # C_ONU = N * c_ONU
+        passive_total = households * passive_cost_per_hh  # C_passive = N * c_passive (assumption)
+        total = olt_total + onu_total + passive_total  # C_FTTH = C_OLT + C_ONU + C_passive
+        rows.append({
+            "split_ratio": f"1:{split}",
+            "pon_ports": pon_ports,
+            "olt_cost_eur": olt_total,
+            "onu_cost_eur": onu_total,
+            "passive_cost_eur": passive_total,
+            "total_cost_eur": total,
+            "cost_per_household_eur": total / households,  # C_FTTH / N
+        })
+    return pd.DataFrame(rows)
+
+
+def calc5gCost(households: int = households,target_rate: float = target_rate,concurrency: float | list[float] = concurrency_baseline,
+               site_cost: float = site_cost,cpe_cost: float = cpe_cost,area: float = area,shape: str = "hex",
+               sinr_db: list[float] = sinr_scenarios,radii_km: list[float] = cell_radius_scenarios,
+               sectors_per_site: int = sectors_per_site) -> pd.DataFrame:
+    """
+    Calculate the simplified 5G FWA cost indicator per SINR, radius and concurrency.
+
+    Parameters:
+        households (int): Number of households (one CPE each).
+        target_rate (float): Throughput per active user in Mbps.
+        concurrency (float | list[float]): Fraction of active users at peak.
+        site_cost (float): Cost per site in EUR.
+        cpe_cost (float): Cost per CPE in EUR.
+        area (float): Area to cover in km^2.
+        shape (str): Cell shape for coverage ("hex" or "circle").
+        sinr_db (list[float]): SINR scenarios in dB.
+        radii_km (list[float]): Cell radius scenarios in km.
+        sectors_per_site (int): Cells (sectors) hosted by one site.
+
+    Returns: Dataframe with (concurrency, sinr_db, radius_km, cells_capacity,
+        cells_coverage, cells_design, sites_design, binding_constraint,
+        site_cost_eur, cpe_cost_eur, total_cost_eur, cost_per_household_eur).
+    """
+    frames = []
+    for cc in np.atleast_1d(concurrency):
+        df = calcCoverageVsCapacity(households, target_rate, float(cc), area, shape,
+                                    sinr_db, radii_km, sectors_per_site)
+        df.insert(0, "concurrency", float(cc))
+        frames.append(df)
+    out = pd.concat(frames, ignore_index=True)
+    out = out[["concurrency", "sinr_db", "radius_km", "cells_capacity", "cells_coverage",
+               "cells_design", "sites_design", "binding_constraint"]].copy()
+    out["site_cost_eur"] = out["sites_design"] * site_cost  # C_sites = N_sites * c_site
+    out["cpe_cost_eur"] = households * cpe_cost  # C_CPE = N * c_CPE
+    out["total_cost_eur"] = out["site_cost_eur"] + out["cpe_cost_eur"]  # C_5G = C_sites + C_CPE
+    out["cost_per_household_eur"] = out["total_cost_eur"] / households
+    return out
