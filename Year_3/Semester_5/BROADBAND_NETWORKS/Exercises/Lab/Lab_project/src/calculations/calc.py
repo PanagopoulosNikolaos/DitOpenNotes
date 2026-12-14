@@ -28,7 +28,13 @@ cell_radius_scenarios: list[float] = [0.5, 1.0, 1.5] # R in km, coverage radius 
 site_cost: float = 85_000.0 # 85.000€/site, 5G gNodeB, antennas, mast/civil works and backhaul
 cpe_cost: float = 180.0 # 180€/CPE, 5G FWA router/outdoor unit, 1 per household
 
+# ========== FTTh PON/OLT Dimensioning Values ==========
+gpon_downstream_mbps: float = 2_488.0 # GPON downstream | GPON (ITU-T G.984)
+gpon_upstream_mbps: float = 1_244.0 # GPON upstream | GPON (ITU-T G.984)
+xgs_downstream_mbps: float = 8_500.0 # XGS-PON downstream | XGS-PON (ITU-T G.9807.1) 10Gbps 8.5 suable
 
+
+# Demand 1: Peak Traffic Demand & Sensitivity 10 <-> 40% Concurrency
 def calcPeakDemand(households: int, target_rate: float, concurrency: float, area: float = 25.0) -> pd.DataFrame:
     """
     Calculate the peak demand in Mbps based on the number of households,
@@ -44,10 +50,35 @@ def calcPeakDemand(households: int, target_rate: float, concurrency: float, area
         peak_demand_gbps,
         traffic_density_gbps_per_km2)
     """
+    c: np.array = np.atleast_1d(concurrency)  # Ensure concurrency is an array 
     peak_demand_mbps: pd.DataFrame = pd.DataFrame({
-        "active_users": [households * concurrency], # N_active = N * C
-        "peak_demand_mbps": [households * concurrency * target_rate], # D_peak = N_active * R_user = N * C * R_user
-        "peak_demand_gbps": [households * concurrency * target_rate / 1000], # D_peak (Gbps) = D_peak (Mbps) / 1000
-        "traffic_density_gbps_per_km2": [households * concurrency * target_rate / 1000 / area] # Traffic density (Gbps/km^2) = D_peak (Gbps) / A
+        "active_users": [households * c], # N_active = N * C
+        "peak_demand_mbps": [households * c * target_rate], # D_peak = N_active * R_user = N * C * R_user
+        "peak_demand_gbps": [households * c * target_rate / 1000], # D_peak (Gbps) = D_peak (Mbps) / 1000
+        "traffic_density_gbps_per_km2": [households * c * target_rate / 1000 / area] # Traffic density (Gbps/km^2) = D_peak (Gbps) / A
     })
     return peak_demand_mbps
+
+# Demand 2: FTTH PON/OLT Dimensioning & Optical Power Budget
+
+# Demand 2.1: FTTH PON/OLT Dimensioning
+def calcFtthDimensioning(households: int, split_ratios: list[int], target_rate: float, concurrency: float, gpon_downstream_mbps: float) -> pd.DataFrame:
+
+    c: np.array = np.atleast_1d(concurrency)
+    rows: list[Unknown] = [] 
+    for s in split_ratios:
+        ports = math.ceil(households / s)
+        for cc in c:
+            load = s * cc * target_rate
+            rows.append({
+                "split_ratio": f"1:{s}", "olts_ports": ports,
+                "concurrency": cc, "peak_load_mbps": load,
+                "utilization": load / gpon_downstream_mbps,
+                "max_concurrency": gpon_downstream_mbps / (s * target_rate),
+            })
+    return pd.DataFrame(rows)
+
+
+# Demand 2.2: Optical Power Budget
+def calcOpticalBudget():
+    pass
