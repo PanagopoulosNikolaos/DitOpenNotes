@@ -33,6 +33,7 @@ This repository was cleaned up to reduce size. PDFs, compiled data, old commit h
 │   │   └── MATHEMATICAL ANALYSIS (101)
 │   └── Semester_2
 │       ├── C_PROGRAMMING_II (204)
+│       ├── ELECTROMAGNETICS (201)
 │       ├── DIGITAL_ELECTRONICS (205)
 │       ├── DISCRETE_MATHEMATICS (203)
 │       └── NETWORKING (202)
@@ -51,6 +52,13 @@ This repository was cleaned up to reduce size. PDFs, compiled data, old commit h
 │       └── PROBABILITY_STATISTICS (405)
 ├── Year_3
 │   ├── Semester_5
+│   │   ├── ALGORITHMS_AND_COMPLEXITY
+│   │   ├── ARTIFICIAL_INTELLIGENCE
+│   │   ├── BROADBAND_NETWORKS
+│   │   ├── DIGITAL_COMMUNICATIONS
+│   │   ├── EMBEDDED_SYSTEMS
+│   │   ├── README.md
+│   │   └── SOFTWARE_ENGINEERING
 │   └── Semester_6
 └── Year_4
     ├── Semester_7
